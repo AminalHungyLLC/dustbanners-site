@@ -1,7 +1,7 @@
 /* The Play It word panel (site r53a; Kyle, relayed by the Leader: "all of this should be on the sideboard for the desktop
    site", "that needs to be right next to the thing it's trying to help", "you can use the corkboard", "boards can be strung
    together with chain too", "i guess a link could have a repair in it").
-   Loaded in the head: it marks html.kb-words at once, so on desktop the CSS shows the panel and hides the inline "New here?"
+   Loaded in the head: it marks html.kb-words at once, so on desktop the CSS shows the panel and hides the inline #try-words
    box from the first paint (no doubled text). Without this script nothing changes (the page is as r52g).
    After load it keeps the panel level with "Try one turn" (its top on the heading's top), and redraws the two chains that
    hang it from the Keeper's-note board, to the real gap, whenever the layout moves (fonts, resize, the walkthrough growing).
@@ -111,9 +111,11 @@ if (typeof module === "object" && module.exports) module.exports = kbChain;
     }
     document.addEventListener("click", function (ev) {
       var a = ev.target.closest ? ev.target.closest('a[href="#try-words"]') : null;
-      if (a) toBoard(ev);
+      if (a) { openFold(); toBoard(ev); }
     });
-    if (location.hash === "#try-words") toBoard(null);
+    function openFold() { var d = inline && inline.querySelector("details"); if (d) d.open = true; }
+    window.addEventListener("hashchange", function () { if (location.hash === "#try-words") openFold(); });
+    if (location.hash === "#try-words") { openFold(); toBoard(null); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

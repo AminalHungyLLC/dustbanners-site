@@ -1,6 +1,6 @@
 /* Tap-to-define (site r52b, Sitewalk QA for the Leader, 2026-11-27; Kyle's Tent choice B).
    The words and their meanings come ONLY from window.DB_WORDS (js/words.js, built from tools/words-r1.json, the same
-   list as the "New here?" box). This file has no word list of its own.
+   list as the #try-words box). This file has no word list of its own.
    Each element with data-define="<section>" is part of a section. In each section, the first use of each word gets a
    dotted underline: a real <button> (Enter or Space opens it; Esc closes it and returns focus). One popup at a time;
    a tap or click outside closes it; it never runs off-screen. Sections whose text the walkthroughs redraw are marked

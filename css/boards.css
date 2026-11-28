@@ -136,7 +136,7 @@ html.anim .kb-stack .scrap:not(.in) { opacity: 1; translate: none; }
    the corkboard", "boards can be strung together with chain too", "i guess a link could have a repair in it").
    A second cork panel in the Play It margin, level with "Try one turn", hung from the Keeper's-note board by two chains
    (js/playwords.js draws them to the real gap). It shows only on desktop and only when js/playwords.js runs (html.kb-words),
-   and then the inline "New here?" box is hidden, so the text is never doubled. Without JS, the page is as r52g. The panel
+   and then the inline #try-words box is hidden, so the text is never doubled. Without JS, the page is as r52g. The panel
    has no crack and no repair (nothing on it is broken); one chain link is broken and repaired (REPAIRS-LORE r6). */
 .leaf > .kb-words-panel { display: none; }
 @media (min-width: 900px) { #play > .margin { grid-column: 2; grid-row: 1; } html.kb-words #play > .kb-words-panel { display: flex; visibility: hidden; } html.kb-words.kb-level #play > .kb-words-panel { visibility: visible; } html.kb-words #try-words { display: none; } }

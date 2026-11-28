@@ -714,3 +714,8 @@ footer.site .gate-btn:hover, footer.site .gate-btn:focus { background: var(--pan
   @keyframes puff-haze { 0% { opacity: 0; transform: translateX(-8%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(8%); } }
   @keyframes puff-specks { 0% { opacity: 0; transform: translate(-16px, 6px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(44px, -14px); } }
 }
+#try-words > details > summary { cursor: pointer; font-weight: bold; min-height: 24px; padding: 2px 0; }
+#try-words > details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+/* A link to #try-words lands the box with the "Try one turn" heading above it fully visible under the sticky header
+   (header 64px at 375px; scroll-padding-top 84px is added to this margin). */
+@media (max-width: 1060px) { #try-words { scroll-margin-top: 36px; } }
