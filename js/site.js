@@ -1,5 +1,5 @@
 /* Dustbanners site r43: the two switches (Light/Dark, Motion), the card Banner switch, the phone menu, and notes and bills that settle in once.
-   Same storage keys as the live site, so a visitor's earlier choices carry over. No outside scripts.
+   Same storage keys as the live site, so a visitor's earlier choices carry over. No outside scripts (r54a adds only the visit counter, a separate tag at the end of each page).
    r47: the saved choices are put back by js/prefs.js in <head>; the Banner switch also sits below the cards; whenSettled (window.DBN). */
 (function () {
   var root = document.documentElement;
@@ -170,5 +170,16 @@
   var em = $("email");
   if (em) [].slice.call(document.querySelectorAll('a[href="#signup"]')).forEach(function (go) {
     go.addEventListener("click", function () { setTimeout(function () { try { em.focus({ preventScroll: true }); } catch (e) { em.focus(); } }, 0); });
+  });
+})();
+
+/* r54a: the contact address is put together here from parts, so it is never written out in the page source (this hides it from email-scraping bots).
+   Without script the page shows "hello at dustbanners dot com" instead. */
+(function () {
+  [].slice.call(document.querySelectorAll("a.obf[data-u][data-d]")).forEach(function (a) {
+    var addr = a.getAttribute("data-u") + String.fromCharCode(64) + a.getAttribute("data-d");
+    var subj = a.getAttribute("data-s");
+    a.setAttribute("href", "mailto:" + addr + (subj ? "?subject=" + encodeURIComponent(subj) : ""));
+    if (!a.getAttribute("data-keep")) a.textContent = addr;
   });
 })();

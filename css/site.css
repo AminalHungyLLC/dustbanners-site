@@ -719,3 +719,4 @@ footer.site .gate-btn:hover, footer.site .gate-btn:focus { background: var(--pan
 /* A link to #try-words lands the box with the "Try one turn" heading above it fully visible under the sticky header
    (header 64px at 375px; scroll-padding-top 84px is added to this margin). */
 @media (max-width: 1060px) { #try-words { scroll-margin-top: 36px; } }
+a.obf:not([href]) { color: inherit; } /* r54a: the contact address before script builds it: plain text, not a dead link */
