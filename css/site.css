@@ -108,6 +108,8 @@ main { overflow-x: clip; } /* tilted notes and bills never cause sideways scroll
   text-decoration: none; font-family: "Archivo Black", Impact, sans-serif; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .btn:hover, .button:hover { text-decoration: underline; }
 .btn.quiet { background: var(--panel); color: var(--ink); }
+/* r61 (Kyle, 2026-12-12: "make it another button that says TRY A TURN", then "choice A"): the second hero button is the existing .btn.quiet look (panel color, ink text), so GET EMAIL NEWS stays the main one; both are at least 44 px tall. */
+.ctas .btn { min-height: 44px; box-sizing: border-box; }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 /* Phones: both hero buttons on one row, so the three rule lines stay on the first screen (review site-r41d N1). */
 @media (max-width: 480px) { .ctas { flex-wrap: nowrap; gap: 8px; } .ctas .btn { font-size: 13px; letter-spacing: .02em; padding: 12px 9px; flex: 1 1 auto; text-align: center; } }

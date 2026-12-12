@@ -32,7 +32,9 @@ if (typeof module === "object" && module.exports) module.exports = kbChain;
   if (typeof document === "undefined" || !document.documentElement || !document.querySelector) return;
   var root = document.documentElement;
   root.classList.add("kb-words");
-  var NS = "http://www.w3.org/2000/svg", PITCH = 11, MIN_GAP = 24;
+  // r61: MIN_GAP was 24. The panel no longer grows when a word is opened (the words open the page's pop-up, js/define.js), so
+  // the chains can hang longer: the panel is hung at least 72 px below the board above it.
+  var NS = "http://www.w3.org/2000/svg", PITCH = 11, MIN_GAP = 72;
   var whichChain = Math.random() < 0.5 ? 0 : 1, whereBroken = Math.random();
 
   function node(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
@@ -81,6 +83,25 @@ if (typeof module === "object" && module.exports) module.exports = kbChain;
     var board = play && play.querySelector(":scope > .margin:not(.kb-words-panel)"), svg = panel && panel.querySelector(".kb-chains");
     var inline = document.getElementById("try-words"), note = document.getElementById("try-words-board");
     if (!play || !panel || !head || !board || !svg) return;
+    // r61 (Kyle: "i kind of like it when you click or tap on a word when the box comes up, i don't know if the dropdown is necessary"):
+    // when the word list (js/words.js) and the pop-up script (js/define.js) are on the page, each word in the panel becomes a button.dw
+    // that opens the page's one pop-up, with the same words and text as the page text. The dropdown list stays in the page, hidden, and
+    // shows again if the pop-up script is not there. The panel then never changes height.
+    (function words() {
+      var list = note && note.querySelector(".kw-list");
+      if (!list || !window.DB_WORDS || !window.MutationObserver || !document.getElementById("dw-pop") || list.parentNode.querySelector(".kw-btns")) return;   // dw-pop is the pop-up js/define.js builds
+      var ul = document.createElement("ul"); ul.className = "kw-btns";
+      var items = list.querySelectorAll("details.kw[data-word]");
+      for (var i = 0; i < items.length; i++) {
+        var s = items[i].querySelector("summary"), li = document.createElement("li"), b = document.createElement("button");
+        if (!s) continue;
+        b.type = "button"; b.className = "dw"; b.textContent = s.textContent; b.setAttribute("data-word", items[i].getAttribute("data-word"));
+        b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "dw-pop"); b.setAttribute("aria-haspopup", "dialog");
+        li.appendChild(b); ul.appendChild(li);
+      }
+      if (!ul.firstChild) return;
+      list.parentNode.insertBefore(ul, list); list.hidden = true;
+    })();
     var tick = 0;
     function level() {
       tick = 0;
