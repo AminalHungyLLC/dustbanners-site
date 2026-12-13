@@ -501,13 +501,17 @@ form.signup input[type="email"] { font: inherit; padding: 11px 12px; border-radi
 .st-goal::before { content: ""; position: absolute; top: 0; left: 3px; border-style: solid; border-width: 5px 0 5px 9px; border-color: transparent transparent transparent var(--ink); }
 .st-nums { display: flex; flex-direction: column; gap: 2px; font-size: 16px; }
 .st-nums span { display: block; }
-.st-trend, .st-asof, .st-steps { font-size: 15px; color: var(--muted); }
+.st-trend, .st-steps { font-size: 15px; color: var(--muted); }
 .stat { font-size: 20px; color: var(--accent); }
 .status.compact { border: 0; padding: 0; margin: 10px 0 14px; background: none; }
 .status.compact .st-bar { margin-top: 10px; }
 .status.compact .st-nums { font-size: 15px; }
+.st-which { margin: 14px 0 0; font-size: 16px; }
+.st-list { margin: 6px 0 0; padding-left: 22px; font-size: 15px; color: var(--muted); }
+.st-list li { margin: 1px 0; }
+.st-list li[aria-current="step"] { color: var(--ink); }
 .bill .status.compact { margin: 8px 0 4px; }
-.bill .st-asof, .bill .st-trend, .bill .st-steps { color: var(--bill-muted); }
+.bill .st-trend, .bill .st-steps { color: var(--bill-muted); }
 .bill .st-fill { background: var(--bill-accent); }
 .bill .st-goal { background: var(--bill-ink); }
 .bill .st-goal::before { border-left-color: var(--bill-ink); }
