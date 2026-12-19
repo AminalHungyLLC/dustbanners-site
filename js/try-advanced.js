@@ -73,7 +73,7 @@
           hint: "Look at what each Unit on the map could still do this turn if it stays ready.",
           opts: [
             { t: "The Unit at Rusted Track", no: "That Unit never moved this turn and no enemy is there. Ready, it could Capture Rusted Track. Exhausted, it cannot." },
-            { t: "The Unit at your gate yard", no: "That Unit is the only one who can drive your Vehicle, and a driver must be ready." },
+            { t: "The Unit at your gate yard", no: "That Unit is the only one that can drive your Vehicle, and a driver must be ready." },
             { t: "Your Companion in your Campsite", ok: "Your Companion rests in your Campsite. Every Unit on the map stays ready. The enemy exhausts one of theirs too." },
             { t: "The Unit at The Lower Junction", no: "That Unit came there last turn, so it can attack there now. An exhausted Unit cannot attack." }] },
         { title: "Operations: the Move step",
@@ -82,7 +82,7 @@
           hint: "A Location the enemy controls becomes yours at the End of your turn if only your Units stand there. And a Unit that moves cannot Capture.",
           opts: [
             { t: "Move the Unit at Rusted Track to Mountain Road", no: "It would stand alone on Mountain Road, but a Unit that moves cannot Capture this turn. Rusted Track would stay nobody's." },
-            { t: "Drive the Vehicle two roads, to Mountain Road", ok: "Your Unit drives through Rusted Track to Mountain Road. Driving exhausts it. Only your Units stand on Mountain Road now, so a takeover starts. If only your Units stay there, with no enemy Unit, until the End of your turn, Mountain Road becomes yours." },
+            { t: "Drive the Vehicle two roads, to Mountain Road", ok: "Your Unit drives through Rusted Track to Mountain Road. Driving exhausts it. Only your Units stand on Mountain Road now, so a takeover starts. If only your Units stay there until the End of your turn, Mountain Road becomes yours." },
             { t: "Drive the Vehicle one road, to Rusted Track", no: "Then the Vehicle stops at Rusted Track, where your Unit already stands, and nothing new starts. A Vehicle can go up to two roads, and none of their Units stand on Mountain Road." }] },
         { title: "Operations: the Capture step",
           what: "You skip the Explore step. Exploring is another action that exhausts a Unit, and you still need your two ready Units: one at Rusted Track and one at The Lower Junction. Your Unit on Rusted Track did not move this turn.",
@@ -93,14 +93,14 @@
             { t: "Skip the Capture step", no: "Then Rusted Track stays nobody's, and your ready Unit does nothing." },
             { t: "Capture Rusted Track", ok: "Your Unit exhausts and takes Rusted Track, with its Capture Reward. It is yours now." }] },
         { title: "Conflict",
-          what: "Your Unit at The Lower Junction has 5 Attack and Overrun: damage left over after it defeats a Guard goes on to the Location or Leader the Guard protected. Their Guard there has 2 Health. You can make one attack.",
+          what: "Your Unit at The Lower Junction has 5 Attack and Overrun. With Overrun, damage left over after it defeats a Guard goes on to the Location or Leader that Guard protected. Their Guard there has 2 Health. You can make one attack.",
           ask: "What does your Unit attack?",
           hint: "Overrun sends extra damage on to the Location the defender was protecting.",
           opts: [
             { t: "Go back to the Move step and move your Unit first", no: "You cannot. As the game’s rule book says, “Do each phase in order. You cannot go back to an earlier phase.”" },
-            { t: "Attack The Lower Junction itself", ok: "If their Guard defends the Location, your 5 damage defeats it and Overrun sends the other 3 on. If it does not, all 5 hit the Location. Either way, with its 2 damage, the Location has no Durability left. It now belongs to nobody, and its damage is removed." },
+            { t: "Attack The Lower Junction itself", ok: "If their Guard defends the Location, your 5 damage defeats that Guard and Overrun sends the other 3 on. If not, all 5 hit the Location. Either way, with its 2 damage, the Location has no Durability left. It now belongs to nobody, and its damage is removed." },
             { t: "Skip the attack", no: "Then The Lower Junction keeps 3 Durability, and their Guard stays." }] }],
-      end: "Your takeover of Mountain Road finishes: it is yours. You took 2 Locations this turn, and The Lower Junction belongs to nobody now. If their Guard defended, it is gone and your Unit is the only one there: if it stays alone, you take The Lower Junction over at the End of your next turn." },
+      end: "Your takeover of Mountain Road finishes: it is yours. You took 2 Locations this turn, and The Lower Junction belongs to nobody now. If their Guard defended the Location, that Guard is gone. Your Unit is the only one there. If your Unit stays alone, you take The Lower Junction over at the End of your next turn." },
 
     { name: "Hold the line", you: 1, round: 5, theirs: true,
       goal: "Your goal: keep Rusted Track yours through the enemy's attack.",
@@ -112,21 +112,21 @@
       phase: [4, 4, 5],
       steps: [
         { title: "Their Conflict: Guards",
-          what: "Their turn. Their Frontier card was Hidden Supplies, so you Generated 1 Supply on their turn. Now both of their Units attack at Rusted Track. Each of their Units has 3 Attack and 3 Health. One attacks your Unit, which has 2 Health and 1 Retaliation (the damage it deals back when attacked). The other attacks Rusted Track itself. Rusted Track has 4 Durability and already 2 damage. Your Guard there has 4 Health and 2 Retaliation.",
-          ask: "What does your Guard defend?",
+          what: "Their turn. Their Frontier card was Hidden Supplies, so you Generated 1 Supply on their turn. Two enemy Units attack at Rusted Track. Each has 3 Attack and 3 Health. One attacks your Unit. Your Unit has 2 Health and 1 Retaliation (the damage it deals back when attacked). The other attacks Rusted Track itself. Rusted Track has 4 Durability and 2 damage already. Your Guard stands there too, with 4 Health and 2 Retaliation.",
+          ask: "What should your Guard defend?",
           hint: "Count what each target can take. A Location with no Durability left belongs to nobody.",
           opts: [
-            { t: "Guard your Unit", no: "Your Unit would live, but the Location would take 3 more damage: 5, more than its 4 Durability. Rusted Track would belong to nobody." },
-            { t: "Guard Rusted Track", ok: "Your Guard defends the Location and exhausts. Your Unit, attacked with no Guard, defends itself." },
-            { t: "Declare no Guard", no: "Then the Location takes 3 and runs out of Durability, and your Unit is defeated too." }] },
+            { t: "Defend your Unit", no: "Your Unit would live, but the Location would take 3 more damage: 5, more than its 4 Durability. Rusted Track would belong to nobody." },
+            { t: "Defend Rusted Track", ok: "Your Guard defends the Location and exhausts. Nothing protects your Unit, so it defends itself." },
+            { t: "Defend nothing", no: "Then the Location takes 3 and runs out of Durability, and your Unit is defeated too." }] },
         { title: "Their Conflict: the second response window",
-          what: "Guards are declared. Now comes the second response window: a pause where each player can play a card. You hold a Tactic, a one-time card, that costs 2: one defending Unit or Companion gets +1 Retaliation until combat ends. You kept 1 Supply at the End of your turn, and you Generated 1 more, so you have 2.",
+          what: "Defenders are declared. Now comes the second response window: a pause where each player can play a card. You hold a Tactic, a one-time card that costs 2. It gives one defending Unit or Companion +1 Retaliation until combat ends. You kept 1 Supply from your turn and Generated 1 more, so you have 2.",
           ask: "What do you do?",
           hint: "Retaliation is dealt at the same time as their damage. Which of their Units can you defeat?",
           opts: [
-            { t: "Play the Tactic on your Unit", no: "Your Unit would hit back for 2. The Unit attacking it has 3 Health, so it lives, and your Guard's 2 does not defeat the other one either." },
+            { t: "Play the Tactic on your Unit", no: "Your Unit would hit back for 2. The enemy Unit attacking it has 3 Health and lives. Your Guard's 2 does not defeat the other Unit either." },
             { t: "Keep the Supply", no: "Then your Guard hits back for only 2, and the Unit attacking the Location lives. Your 2 Supply does nothing now, and the 1 you Generated is lost at the End of this turn anyway." },
-            { t: "Play the Tactic on your Guard", ok: "Your Guard now has 3 Retaliation. It takes 3 damage and lives, with 4 Health. It hits back for 3 and defeats the Unit attacking the Location. Your Unit takes 3 and is defeated, after hitting back for 1." }] }],
+            { t: "Play the Tactic on your Guard", ok: "Your Guard now has 3 Retaliation. It has 4 Health, so it takes 3 damage and lives. It hits back for 3 and defeats the Unit attacking the Location. Your Unit takes 3 and is defeated, after hitting back for 1." }] }],
       end: "Rusted Track is still yours, with no new damage. You lost a Unit, and they lost one. At the End, damage on Units is removed; the Location keeps its 2 damage. Your Guard readies at the start of your turn." },
 
     { name: "Break their Leader", you: 2, round: 8, theirs: false,
@@ -139,7 +139,7 @@
       phase: [4, 4, 4],
       steps: [
         { title: "Conflict starts: Mountain lion",
-          what: "This turn's Frontier card was a lean week: each player lost 1 Supply. They have no Supply left, so they cannot pay for a card in your attack. A mountain lion is still in play from an earlier turn: at the start of each player's Conflict, that player picks one of their Units or Companions on the map, and it and the lion hit each other. The lion has 4 Attack. Your Unit at their gate yard (you took it over) has 5 Attack, Overrun and 4 Health. Your Unit at The Lower Junction has 2 Attack and 3 Health.",
+          what: "This turn's Frontier card was a lean week: each player lost 1 Supply. They have no Supply left, so they cannot pay for a card in your attack. A mountain lion is still in play from an earlier turn. At the start of each player's Conflict, that player picks one of their Units or Companions on the map. It and the lion hit each other. The lion has 4 Attack. Your Unit at their gate yard (you took it over) has 5 Attack, Overrun and 4 Health. Your Unit at The Lower Junction has 2 Attack and 3 Health.",
           ask: "Which of your Units fights the lion?",
           hint: "Only a Unit at their gate yard can attack their Leader in their Campsite, and only while you control that gate yard.",
           opts: [
@@ -152,7 +152,7 @@
           hint: "Overrun sends extra damage on to the Location or Leader the defender was protecting.",
           opts: [
             { t: "Attack with your Unit from The Lower Junction", no: "That Unit fought the mountain lion and was defeated, so it cannot attack." },
-            { t: "Attack their Leader", ok: "If their Companion Guards their Leader, your 5 damage defeats it (3 Health) and Overrun sends the other 2 on to their Leader. If it does not, all 5 hit their Leader. Either way, their Leader had 2 Health left, so it is defeated. The game ends at once: you win." },
+            { t: "Attack their Leader", ok: "If their Companion defends their Leader, your 5 damage defeats the Companion (3 Health) and Overrun sends the other 2 on to their Leader. If not, all 5 hit their Leader. Either way, their Leader had 2 Health left, so it is defeated. The game ends at once: you win." },
             { t: "Attack their gate yard", no: "Their gate yard is yours now. You can attack a Location only if it is not yours." }] }],
       end: "You broke their Leader. That is one of the two ways to win; the other is to hold all 9 Locations at the end of a turn." }
   ];
