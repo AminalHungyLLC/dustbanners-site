@@ -163,6 +163,19 @@ td:first-child{color:var(--soft);width:3.5em}
 td:last-child{text-align:right;color:var(--teal)}
 tr.me td{color:var(--gold);animation:blink .8s steps(1) 4}
 .empty{color:var(--soft);font-weight:700;font-size:14px}
+.board h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wbtn{min-height:36px;padding:0 12px;border-radius:8px;border:2px solid var(--teal);background:transparent;font:10px var(--px);color:var(--teal);cursor:pointer}
+.wintro{margin-top:12px;color:var(--soft);font-weight:700;font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
+.wlink{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;border:2px solid var(--teal);font:13px var(--px);color:var(--teal);text-decoration:none}
+.privlink{background:none;border:0;color:var(--soft);font:12px var(--px);text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
+.privbox ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5;font-weight:700}
+.privbox p{font-size:14px;line-height:1.5;word-break:break-word}
+.wlink2{color:var(--teal)}
+.wmsg{min-height:1.2em;max-width:300px;text-align:center;color:var(--gold);font-weight:700;font-size:14px;line-height:1.3}
+.wpick{display:flex;flex-direction:column;align-items:center;gap:8px}
+.wnote{max-width:280px;text-align:center;color:var(--soft);font:10px/1.5 var(--px)}
+.wslots{display:flex;gap:10px}
+.wslot{width:56px;height:56px;border-radius:8px;border:2px solid var(--gold);background:var(--panel);font:22px var(--px);color:var(--gold);cursor:pointer}
 /* game chrome */
 .hud{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 8px}
 .hud .big{font:22px/1.2 var(--px);color:var(--ink)}
@@ -416,6 +429,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
     <div class="sec">FREE PLAY</div>
     <div class="modes" id="modes"></div>
     <div class="foot" id="foot"></div>
+    <div class="foot"><button class="privlink" id="privbtn">Privacy</button></div>
   </section>
 
   <section class="screen scroll" id="scores"></section>
@@ -471,6 +485,11 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'6.2',date:'DEC 20, 2026',big:true,lead:'THE WORLD BOARD',items:[
+   'New WORLD top 100 for each scored game. See how you stack up against players everywhere',
+   'After a game, tap SEND TO WORLD to share your 3 letters and score. Nothing is sent unless you tap it',
+   'No names, no emails and no tracking. Only 3 letters and a score. Rude letters are blocked',
+   'If the world board cannot be reached, the game keeps working and your scores stay safe']},
  {v:'6.1',date:'DEC 20, 2026',big:true,lead:'THE TROPHY ROOM IS OPEN',items:[
    'New TROPHIES room: every game has a trophy that upgrades from bronze to silver, gold, platinum and diamond',
    'Each upgrade has a shiny flash, a silly line and bonus tickets. Your old scores count right away',
@@ -898,6 +917,82 @@ const CATS=[
 const MID=id=>ALL.find(x=>x.id===id);
 const fmt=(m,s)=>m.low?Number(s).toFixed(2)+'s':String(s);
 
+/* world board (6.2): opt-in. Nothing leaves this device unless the player taps SEND TO WORLD.
+   Only the game, 3 letters and the score are sent. No names, no emails. */
+const WORLD={on:true,api:'https://aminals-arcade-world.aminalhungy-status.workers.dev',page:'https://dustbanners.com/arcade/'};
+const WBLOCK='ASS SEX FUK FCK FUC FUQ FUX FKU FKN DIK DCK CUM TIT FAG FGT NIG NGR KKK WTF SHT SHI CNT CUN TWT HOE HOR XXX JIZ GAY DYK KYS RPE SLT BCH POO FRT SUX SUK PUS VAG NAZ'.split(' ');
+const WLEET={'0':['O'],'1':['I','L'],'3':['E'],'4':['A'],'5':['S'],'7':['T'],'8':['B'],'9':['G'],'@':['A'],'$':['S']};
+function wRude(raw){
+  let cs=[''];
+  for(const ch of String(raw).toUpperCase()){const o=WLEET[ch]||[ch];const nx=[];cs.forEach(c=>o.forEach(x=>nx.push(c+x)));cs=nx}
+  return cs.some(c=>WBLOCK.includes(c));
+}
+const wOK=m=>!!m&&!m.noscore&&!m.hungy&&!m.daily;
+function wInit(){const n=String(save.name||'').toUpperCase();return /^[A-Z]{3}$/.test(n)&&!wRude(n)?n:''}
+function wFetch(path,opt){
+  const ac=typeof AbortController==='function'?new AbortController():null;
+  const t=setTimeout(()=>{if(ac)ac.abort()},8000);
+  return fetch(WORLD.api+path,Object.assign({mode:'cors',credentials:'omit',cache:'no-store'},ac?{signal:ac.signal}:{},opt||{}))
+    .then(r=>r.json().then(j=>({st:r.status,j})),()=>{throw new Error('net')}).finally(()=>clearTimeout(t));
+}
+function wSent(m){return (save.wsent&&save.wsent[m.id])||null}
+function wSend(m,score,btn,msg){
+  const ini=wInit();
+  if(!ini){wPick(m,score,btn,msg);return}
+  if(btn.dataset.busy||btn.dataset.sent)return;
+  btn.dataset.busy='1';btn.disabled=true;msg.textContent='Sending...';
+  wFetch('/scores/'+m.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({i:ini,s:score})}).then(({st,j})=>{
+    btn.disabled=false;delete btn.dataset.busy;
+    if(st===200&&j&&j.ok){
+      if(j.flagged){msg.textContent='Thanks! That score is too big for the world board, so it stays on this device.';return}
+      if(!save.wsent)save.wsent={};save.wsent[m.id]={i:ini,s:score};store();
+      msg.textContent=j.rank?'YOU ARE #'+j.rank+' IN THE WORLD! Great job!':'Sent! Not in the top 100 this time. Keep going!';
+      btn.dataset.sent='1';btn.textContent='SEE WORLD BOARD';btn.onclick=()=>{show('scores');wView(m)};
+      if(j.rank)bigCheer('WORLD #'+j.rank+'!');
+    }else if(st===422){msg.textContent='Those initials cannot go on the world board. Pick new ones.';wPick(m,score,btn,msg,true)}
+    else if(st===429){msg.textContent='Whoa, fast! Wait a minute and tap again.'}
+    else msg.textContent='The world board is resting right now. Your score is safe here. Try again later!';
+  },()=>{btn.disabled=false;delete btn.dataset.busy;msg.textContent='Cannot reach the world board right now. Your score is safe here. Try again later!'});
+}
+function wPick(m,score,btn,msg,force){
+  const old=document.getElementById('wpick');if(old)old.remove();
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const cur=(wInit()&&!force?wInit():'AAA').split('');
+  const box=document.createElement('div');box.id='wpick';box.className='wpick';
+  box.innerHTML='<div class="wnote">PICK 3 LETTERS FOR THE WORLD BOARD. TAP A LETTER TO CHANGE IT.</div><div class="wslots">'+[0,1,2].map(i=>`<button class="wslot" data-i="${i}" aria-label="Letter ${i+1}">${cur[i]}</button>`).join('')+'</div><button class="go" id="wgo">SEND</button>';
+  btn.parentNode.insertBefore(box,btn.nextSibling);
+  box.querySelectorAll('.wslot').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;cur[i]=L[(L.indexOf(cur[i])+1)%26];b.textContent=cur[i];blip(600+i*120,.05)}));
+  box.querySelector('#wgo').addEventListener('click',()=>{
+    const n=cur.join('');
+    if(wRude(n)){msg.textContent='Those letters cannot go on the world board. Try others!';return}
+    save.name=n;store();box.remove();wSend(m,score,btn,msg);
+  });
+}
+function drawPrivacy(){
+  show('scores');$('title').textContent='PRIVACY';
+  const send=WORLD.on?'Nothing is sent anywhere unless you tap SEND TO WORLD. That sends only your 3 letters, the game and the score.':'Nothing is sent anywhere from this page. The world board is on the website.';
+  $('scores').innerHTML=`<div class="board privbox"><h3>PRIVACY</h3><ul><li>Scores, tickets and prizes stay in this browser on this device.</li><li>${send}</li><li>Opening the WORLD board loads the top scores from our score server.</li><li>No names, emails, ads, tracking or cookies.</li><li>Fonts load from Google Fonts.</li><li>Kids can play. There is no chat and no free text.</li></ul><p>Questions? See the site's privacy page: <a class="wlink2" href="https://dustbanners.com/privacy.html" target="_blank" rel="noopener">https://dustbanners.com/privacy.html</a></p></div>`;
+}
+$('privbtn').addEventListener('click',drawPrivacy);
+function wView(m){
+  const el=$('scores');$('title').textContent='WORLD TOP 100';
+  const head=`<div class="board"><h3>WORLD: ${esc(m.name)}</h3><div id="wbody" class="empty">Loading the world board...</div></div><div class="btns"><button class="alt" id="wback">BACK TO MY SCORES</button></div>`;
+  el.innerHTML=head;el.scrollTop=0;
+  $('wback').addEventListener('click',()=>{$('title').textContent='HI-SCORES';drawScores()});
+  const body=$('wbody');
+  wFetch('/scores/'+m.id).then(({st,j})=>{
+    if(st!==200||!j||!Array.isArray(j.scores))throw new Error('bad');
+    if(!j.scores.length){body.innerHTML='No world scores yet. Be the first!';return}
+    const me=wSent(m);let mark=-1;
+    if(me)mark=j.scores.findIndex(e=>e.i===me.i&&Number(e.s)===Number(me.s));
+    body.className='';
+    body.innerHTML='<table>'+j.scores.map((e,i)=>`<tr class="${i===mark?'me':''}"><td>${i+1}.</td><td>${esc(e.i)}${i===mark?' (YOU)':''}</td><td>${esc(fmt(m,e.s))}</td></tr>`).join('')+'</table>';
+  }).catch(()=>{
+    body.innerHTML='The world board is resting right now. Your own scores still work!<div class="btns" style="margin-top:12px"><button class="alt" id="wretry">TRY AGAIN</button></div>';
+    $('wretry').addEventListener('click',()=>wView(m));
+  });
+}
+
 /* high-score tables: top 5 per game, three characters each */
 const hk=m=>m.daily?'daily:'+today():m.id;
 function table(m){
@@ -928,14 +1023,18 @@ function drawMenu(){
   $('modes').innerHTML=CATS.map(([name,ids])=>`<div class="cat">${name}</div>`+ids.map(id=>card(MID(id))).join('')).join('');
   const s=(save.last===today()||save.last===yesterday())?save.streak:0;
   $('streak').innerHTML=s?`<b>${s}</b> day${s>1?'s':''} in a row`:'Play a round to start a streak';
-  $('foot').textContent=save.plays?`${save.plays} round${save.plays>1?'s':''} played. Scores stay on this device.`:'Scores stay on this device.';
+  const stay=WORLD.on?'Scores stay on this device unless you send them to the world board.':'Scores stay on this device.';
+  $('foot').textContent=save.plays?`${save.plays} round${save.plays>1?'s':''} played. ${stay}`:stay;
   $('vertag').textContent='V'+VERSION;drawTrophyBtns();
   $('tixtag').innerHTML=TIX+'<span>'+save.tix+'</span>';$('prizebtn').setAttribute('aria-label','Prizes, '+save.tix+' tickets');
   $('newdot').hidden=save.seen===VERSION;
   $('newsbtn').setAttribute('aria-label',"What's new, version "+VERSION+(save.seen===VERSION?'':', new'));
 }
 function drawScores(){
-  $('scores').innerHTML=[...RUNS.filter(m=>!m.hungy),...MODES.filter(m=>!m.noscore)].map(m=>`<div class="board"><h3>${m.daily?'DAILY (TODAY)':m.name}</h3>${tableHTML(m)}</div>`).join('');
+  const top=WORLD.on?'<div class="wintro">Tap WORLD on a game to see the top 100 players everywhere.</div>'
+    :`<div class="wintro"><a class="wlink" id="wlink" href="${WORLD.page}" target="_blank" rel="noopener">WORLD BOARD</a><div>Opens dustbanners.com/arcade, where the world top 100 lives.</div></div>`;
+  $('scores').innerHTML=top+[...RUNS.filter(m=>!m.hungy),...MODES.filter(m=>!m.noscore)].map(m=>`<div class="board"><h3><span>${m.daily?'DAILY (TODAY)':m.name}</span>${WORLD.on&&wOK(m)?`<button class="wbtn" data-w="${m.id}">WORLD</button>`:''}</h3>${tableHTML(m)}</div>`).join('');
+  $('scores').querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>wView(MID(b.dataset.w))));
 }
 function drawNews(){
   $('news').innerHTML=`<p class="newsintro">You're on version ${esc(VERSION)}. Newest first.</p>`+
@@ -1289,7 +1388,8 @@ function results(m,score,label,hl){
   if(le){n=le.n;rec=le.pb;if(hl===0){n+=10;save.tix+=10;rec=true;store()}}
   if(rec)cheer=m.daily?'THE DAILY':m.name;
   c.innerHTML=`${rec?`<svg class="mini" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy')}</svg>`:''}<p>${esc(label)}</p><div class="score">${esc(fmt(m,score))}</div>${n?`<div class="earn">${TIX}+${n} TICKETS</div>`:''}${tableHTML(m,hl)}
-   <div class="btns"><button class="go" id="again">PLAY AGAIN</button><button class="alt" id="other">OTHER GAMES</button></div>`;
+   <div class="btns"><button class="go" id="again">PLAY AGAIN</button>${WORLD.on&&wOK(m)&&score>0?'<button class="alt wsend" id="wsend">SEND TO WORLD</button><div class="wmsg" id="wmsg" role="status"></div>':''}<button class="alt" id="other">OTHER GAMES</button></div>`;
+  if($('wsend'))$('wsend').addEventListener('click',()=>{if(!$('wsend').dataset.sent)wSend(m,score,$('wsend'),$('wmsg'))});
   $('again').addEventListener('click',()=>open(m.id));
   $('other').addEventListener('click',()=>{stopAll();show('menu')});
   keyHandler=null;
