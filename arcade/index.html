@@ -297,6 +297,59 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
  .stage{align-self:center;width:calc(100% - 24px);max-width:var(--sw);margin:0 auto 12px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* trophy room (6.1) */
+.topbar .trophy-btn{min-height:44px;width:100%;background:#9b7bff;color:#1a1030;border:2px solid #4b2fb0;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:4px}
+.topbar .chest-btn{min-height:44px;width:100%;background:var(--panel2);color:var(--soft);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px}
+.chest-btn span{font-size:11px;color:var(--soft)}
+.topbar .chest-btn.rdy{background:var(--gold);color:#2a1712;border-color:#7a3a10;animation:trbob 1.3s ease-in-out infinite}
+.chest-btn.rdy span{color:#2a1712}
+@keyframes trbob{50%{transform:translateY(-3px)}}
+.trbar{height:16px;background:#120e16;border:2px solid var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+.trbar i{display:block;height:100%;background:linear-gradient(90deg,#c9803c,#ffc23d,#8af4ff,#9b7bff);transition:width .6s}
+.trsum{font:12px/1.6 var(--px);color:var(--soft);text-align:center;margin:0}
+.trhead{margin-top:8px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:8px 6px 0;flex:none}
+.tro{background:none;border:0;border-bottom:9px solid #6b3a1f;box-shadow:0 2px 0 #3a2012;color:var(--ink);font:11px/1.45 var(--px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;min-height:136px;cursor:pointer}
+.tro.wide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:14px;min-height:80px}
+.tro .tsv{width:52px;height:56px;flex:0 0 auto}
+.tro.wide .tsv{width:60px;height:64px}
+.tro .tn{text-align:center;word-break:break-word;max-width:100%}
+.tro .tt{color:var(--gold);text-align:center;word-break:break-word;max-width:100%}
+.tro.t0 .tt{color:var(--soft)}
+.tsv.lk{filter:brightness(0) opacity(.3)}
+.tro:focus-visible,.tcard .big-btn:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.tro.t5 .tsv{animation:trglow 2.4s ease-in-out infinite}
+@keyframes trglow{50%{filter:drop-shadow(0 0 6px #8af4ff)}}
+.tmodal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:70;padding:16px}
+.tmodal[hidden]{display:none}
+.tcard{background:var(--panel);border:3px solid var(--gold);border-radius:10px;padding:14px;max-width:380px;width:100%;max-height:92%;overflow:auto;text-align:center;font:12px/1.7 var(--px);color:var(--ink);box-shadow:0 6px 0 #000}
+.tcard .tsv{width:80px;height:88px}
+.tcard h3{font:14px/1.5 var(--px);color:var(--gold);margin:6px 0}
+.tcard p{margin:6px 0}
+.tcard .big-btn{width:100%;margin-top:10px;background:var(--teal);color:#0d2422;min-height:44px;font-size:12px}
+.tl{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.tl span{border:2px solid var(--line);padding:4px 5px;border-radius:3px;font-size:11px;color:var(--soft)}
+.tl span.on{border-color:var(--gold);color:var(--gold)}
+.tpop{position:fixed;left:50%;top:calc(130px + env(safe-area-inset-top));transform:translate(-50%,-20px) scale(.9);width:min(88vw,340px);background:#2a1712;color:var(--ink);border:3px solid var(--gold);border-radius:10px;padding:10px 12px;font:11px/1.6 var(--px);text-align:left;opacity:0;pointer-events:none;z-index:62;box-shadow:0 5px 0 #000,0 0 22px rgba(255,194,61,.7);display:flex;gap:10px;align-items:center;transition:opacity .25s,transform .25s;overflow:hidden}
+.tpop.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.tpop .tsv{width:46px;height:50px;flex:0 0 auto}
+.tpop.on .tsv{animation:trpop .7s}
+.tpop b{display:block;color:var(--gold);font-weight:400;font-size:13px;margin-bottom:2px}
+.tpop .tpay{color:var(--gold);display:inline-flex;align-items:center;gap:4px}
+.tpop .tpay svg{width:15px;height:10px}
+.tpop.lucky{border-color:#ff5a3c}
+.tpop::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.tpop.on::after{animation:trshine 1.1s .15s 1 forwards}
+@keyframes trpop{0%{transform:scale(.3) rotate(-20deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}
+@keyframes trshine{to{transform:translateX(120%)}}
+.tro.fill{pointer-events:none;cursor:default}
+.tcard .big{font-size:14px;color:var(--gold);display:flex;justify-content:center;align-items:center;gap:6px}.tcard .big svg{width:21px;height:14px}
+.tcard.party .tsv{animation:trpop .8s}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:8px;height:8px;animation:trfall 2.6s linear infinite}
+@keyframes trfall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (min-width:700px){.shelf{grid-template-columns:repeat(6,minmax(0,1fr))}.tro{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.tcard.party .tsv,.tpop::after,.tpop .tsv,.tro .tsv,.chest-btn,.trbar i{animation:none!important;transition:none!important}.tpop.on::after{transform:none;opacity:.22}}
 </style>
 </head>
 <body>
@@ -353,6 +406,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
         <button class="big-btn news-btn" id="newsbtn">WHAT'S NEW <span class="ver" id="vertag"></span><span class="newdot" id="newdot" hidden>NEW</span></button>
         <button class="big-btn prizes-btn" id="prizebtn" aria-label="Prizes">PRIZES <span id="tixtag"></span></button>
       </div>
+      <div class="row2">
+        <button class="big-btn trophy-btn" id="trbtn">TROPHIES <span id="trtag"></span></button>
+        <button class="big-btn chest-btn" id="chestbtn">FREE CHEST</button>
+      </div>
     </div>
     <div class="streak" id="streak"></div>
     <div class="runs" id="runs"></div>
@@ -369,6 +426,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 
   <section class="screen scroll" id="shop"></section>
 
+  <section class="screen scroll" id="trophies"></section>
+
   <section class="screen" id="play">
     <div class="hud"><div><div class="lab" id="hl1">SCORE</div><div class="big" id="hv1">0</div></div><div style="text-align:right"><div class="lab" id="hl2">HI</div><div class="big" id="hv2">0</div></div></div>
     <div class="bar" id="bar"><i id="bari"></i></div>
@@ -383,6 +442,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 </main>
 </div>
 <div class="banner" id="banner" role="status"></div>
+<div class="tpop" id="tpop" role="status" aria-live="polite"></div>
+<div class="tmodal" id="tmodal" hidden><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-label="Trophy details"></div></div>
 
 <script>
 {
@@ -393,7 +454,10 @@ let newPlayer=true;
 try{const raw=localStorage.getItem(KEY);if(raw){newPlayer=false;save=Object.assign(save,JSON.parse(raw))}}catch(e){}
 if(newPlayer){save.sound=false;save.music=false}
 save.best=save.best||{};save.hi=save.hi||{};
-function normSave(){save.tix=Math.max(0,save.tix|0);if(!save.own||typeof save.own!=='object')save.own={};if(typeof save.ship!=='string')save.ship='';if(typeof save.car!=='string')save.car=''}
+function normSave(){save.tix=Math.max(0,save.tix|0);if(!save.own||typeof save.own!=='object')save.own={};if(typeof save.ship!=='string')save.ship='';if(typeof save.car!=='string')save.car='';
+  if(!save.trophy||typeof save.trophy!=='object')save.trophy={};const T=save.trophy;
+  if(!T.t||typeof T.t!=='object')T.t={};if(!T.ms||typeof T.ms!=='object')T.ms={};
+  Object.keys(T.t).forEach(k=>{T.t[k]=Math.max(0,Math.min(5,T.t[k]|0))});T.welcome=T.welcome?1:0;if(typeof T.chest!=='string')T.chest='';T.chestD=Math.max(0,T.chestD|0);T.chestN=T.chestN|0;T.lucky=T.lucky|0}
 normSave();
 let pendingGift=0;
 if(!save.tixGift){pendingGift=20+Math.min(300,save.plays|0);save.tix+=pendingGift;save.tixGift=1;try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
@@ -407,6 +471,11 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'6.1',date:'DEC 20, 2026',big:true,lead:'THE TROPHY ROOM IS OPEN',items:[
+   'New TROPHIES room: every game has a trophy that upgrades from bronze to silver, gold, platinum and diamond',
+   'Each upgrade has a shiny flash, a silly line and bonus tickets. Your old scores count right away',
+   'Milestone trophies for games played, tickets earned, badges and daily streaks',
+   'A FREE CHEST on the menu once a day, and a LUCKY bonus now and then after a game']},
  {v:'6.0.1',date:'DEC 20, 2026',lead:'MORE RAINBOWS',items:[
    'New rainbow prizes: RAINBOW fur for Aminal, a RAINBOW score trail and a RAINBOW theme',
    'In Aminal Hungy a rainbow sometimes shows up in the sky. Run under it for a RAINBOW SNACK of bonus tickets',
@@ -860,7 +929,7 @@ function drawMenu(){
   const s=(save.last===today()||save.last===yesterday())?save.streak:0;
   $('streak').innerHTML=s?`<b>${s}</b> day${s>1?'s':''} in a row`:'Play a round to start a streak';
   $('foot').textContent=save.plays?`${save.plays} round${save.plays>1?'s':''} played. Scores stay on this device.`:'Scores stay on this device.';
-  $('vertag').textContent='V'+VERSION;
+  $('vertag').textContent='V'+VERSION;drawTrophyBtns();
   $('tixtag').innerHTML=TIX+'<span>'+save.tix+'</span>';$('prizebtn').setAttribute('aria-label','Prizes, '+save.tix+' tickets');
   $('newdot').hidden=save.seen===VERSION;
   $('newsbtn').setAttribute('aria-label',"What's new, version "+VERSION+(save.seen===VERSION?'':', new'));
@@ -952,7 +1021,7 @@ $('pause').addEventListener('click',()=>pauseGame());
 $('back').addEventListener('click',()=>{stopAll();show('menu')});
 
 function show(which){
-  ['menu','scores','news','stats','shop','play'].forEach(s=>$(s).classList.toggle('on',s===which));
+  ['menu','scores','news','stats','shop','trophies','play'].forEach(s=>$(s).classList.toggle('on',s===which));
   $('back').hidden=which==='menu';$('snd').hidden=which==='menu';$('pause').hidden=true;musicSong(which==='play'?1:0);
   document.querySelector('header').hidden=which==='menu';
   if(which==='menu'){$('title').textContent='';drawMenu()}
@@ -960,6 +1029,7 @@ function show(which){
   if(which==='news'){$('title').textContent="WHAT'S NEW";drawNews();$('news').scrollTop=0}
   if(which==='stats'){$('title').textContent='STATS';drawStats();$('stats').scrollTop=0}
   if(which==='shop'){$('title').textContent='PRIZES';drawShop();$('shop').scrollTop=0}
+  if(which==='trophies'){$('title').textContent='TROPHIES';drawTrophies();$('trophies').scrollTop=0}
   if(which==='menu'&&cheer){const c=cheer;cheer=null;setTimeout(()=>{mascSay('NEW RECORD IN '+c+'!','happy',4500);setTimeout(mascHop,700)},250)}
 }
 function markPlayed(){
@@ -1056,7 +1126,7 @@ function wireBackup(){
     Object.keys(save).forEach(k=>delete save[k]);Object.assign(save,{best:{},hi:{},name:'',streak:0,last:'',plays:0,sound:false},o);normSave();save.tixGift=1;if(!THEMES[save.theme|0]||!ownTheme(save.theme|0))save.theme=0;
     Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,{games:{},time:0,bestLevel:0,daily:0,tops:0,maxStack:0,dj:false,bestStreak:save.streak||0},o.stats||{});save.stats=ST;
     store();drawSnd();drawMus();drawTheme();if(save.music&&!wasMusic)musicStart();if(!save.music)musicStop();
-    drawStats();msg('Restored. Your scores are back.');
+    trophyRestore();drawStats();msg('Restored. Your scores are back.');
   });
 }
 function drawStats(){
@@ -1210,7 +1280,7 @@ function finish(m,score,label){
   if(pb)save.best[m.id]=score;
   let earn=m.run?Math.min(60,3+Math.floor(score/150)):3;if(m.daily)earn+=5;if(pb&&had)earn+=5;
   save.tix+=earn;lastEarn={n:earn,pb:pb&&had};
-  store();
+  store();trAfter();
   if(qualifies(m,score))initials(m,score,label);else results(m,score,label,-1);
 }
 function results(m,score,label,hl){
@@ -2794,7 +2864,7 @@ function startHungy(m){
         $('pause').hidden=true;const bonus=Math.floor(r.dist/25),earn=r.tix+bonus;save.tix+=earn;
         const prevBest=ST.hungyBest|0;ST.hungyBest=Math.max(prevBest,r.dist);ST.hungyTix=(ST.hungyTix|0)+earn;ST.hungyRuns=(ST.hungyRuns|0)+1;ST.snacks=(ST.snacks|0)+(r.snacks|0);ST.hBest=Math.max(ST.hBest|0,r.secs|0);ST.hBestSnacks=Math.max(ST.hBestSnacks|0,r.snacks|0);
         const gs=gstat('hungy');gs.plays++;if(playStart){const d=(now()-playStart)/1000;gs.time+=d;ST.time+=d;playStart=now()}
-        markPlayed();store();clearStage();
+        markPlayed();store();clearStage();trAfter();
         const best=r.dist>prevBest;
         c.hidden=false;c.classList.remove('init');
         c.innerHTML=`<svg class="mini" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG(best?'happy':'')}</svg>
@@ -2891,10 +2961,200 @@ function ripple(){
   return {get:()=>({score:0,count:0})};
 }
 
+/* ---------- trophy room (6.1) ----------
+   One trophy per scored game, five tiers (BRONZE to DIAMOND). A tier needs a score goal AND enough rounds.
+   Tiers only go up and each pays once. Everything lives under save.trophy. */
+const LUCKY_P=1/8;
+const TR_PLAYS=[1,2,4,8,20];
+const TR_PAY=[10,20,40,80,150];
+const TR_TIERS=[['BRONZE','#c9803c','#7a4418'],['SILVER','#d5dbe6','#7d8794'],['GOLD','#ffc23d','#a8741a'],['PLATINUM','#a9eef5','#3b8d9c'],['DIAMOND','#8af4ff','#7a5cff']];
+/* score goals [bronze (just finish one round), silver, gold, platinum, diamond]; for timed games (low) the goal is a time in seconds, smaller is better.
+   Aminal Hungy goals are the longest run in seconds. */
+const TR_GOALS={
+ hungy:[1,20,60,150,360],
+ pop:[1,100,250,600,1500],odd:[1,5,10,20,40],dash:[999,50,38,28,18],snap:[1,15,30,70,160],pairs:[999,70,50,35,22],
+ catch:[1,15,30,60,120],flip:[1,100,150,220,250],words:[1,15,30,60,120],echo:[1,4,7,11,20],aim:[1,40,100,250,550],
+ plane:[1,30,80,200,500],boat:[1,30,80,200,500],stack:[1,10,20,40,100],reflex:[1,10,20,40,80],rhythm:[1,30,80,180,400],
+ maze:[1,30,80,180,400],paddle:[1,100,250,600,1500],lanes:[1,30,80,200,500],hills:[1,100,250,600,1400],drift:[1,30,80,180,400],
+ meteor:[1,10,25,60,150],rope:[1,20,50,120,260],slide:[999,100,70,50,28],lander:[1,60,150,350,800],
+ hoops:[1,8,16,28,52],kick:[1,8,16,28,52],derby:[1,12,30,70,150],golf:[1,20,35,55,80],bowl:[1,60,100,160,260],puck:[1,8,16,28,52]};
+const TR_IDS=Object.keys(TR_GOALS);
+const TR_LINES=[
+ ['Your cat is mildly impressed.','Bronze! Bread starts as dough too.','Tiny trophy, big smile!'],
+ ['So shiny you can see your snack in it.','Your trophy did a happy wiggle.','Fancy spoons are jealous.'],
+ ['Aminal is telling everyone about you.','Even the pigeons clap.','Golden! Please do not bite it.'],
+ ['Very fancy! Pinky up!','The snacks all bow to you.','So shiny that robots need sunglasses.'],
+ ['You are a legend. Sign autographs!','Aminal fainted from awe.','The whole arcade is cheering.']];
+const TR_LUCKY=['A four-leaf clover fell on your head.','Your socks are very lucky today.','A tiny rainbow sneezed tickets.','The ticket fairy waved at you.'];
+const TR_MS=[];
+[[10,15],[50,40],[100,80],[250,150],[500,300]].forEach(([n,p])=>TR_MS.push({k:'pl'+n,grp:'GAMES PLAYED',name:n+' GAMES',pay:p,to:n,val:()=>save.plays|0,unit:'games played'}));
+[[500,30],[2000,60],[5000,120],[10000,250]].forEach(([n,p])=>TR_MS.push({k:'tx'+n,grp:'TICKETS EARNED IN TOTAL',name:n+' TICKETS',pay:p,to:n,val:()=>(save.tix|0)+(ST.spent|0),unit:'tickets earned'}));
+[[10,25],[25,60],[50,120]].forEach(([n,p])=>TR_MS.push({k:'bd'+n,grp:'BADGES OWNED',name:n+' BADGES',pay:p,to:n,val:()=>Object.keys(save.badges||{}).length,unit:'badges'}));
+[[3,15],[7,40],[30,100]].forEach(([n,p])=>TR_MS.push({k:'sk'+n,grp:'DAILY STREAK',name:n+'-DAY STREAK',pay:p,to:n,val:()=>ST.bestStreak|0,unit:'days in a row'}));
+const TR_MAX=TR_IDS.length*5+TR_MS.length;
+const trLow=id=>!!(MID(id)&&MID(id).low);
+const trVal=id=>id==='hungy'?((ST.hBest|0)||((ST.hungyRuns|0)||(ST.games.hungy&&ST.games.hungy.plays)?0:null)):(save.best[id]==null?null:+save.best[id]);
+function trPlays(id){const g=ST.games[id];let n=g?g.plays|0:0;if(id==='hungy')n=Math.max(n,ST.hungyRuns|0);if(n<1&&trVal(id)!=null)n=1;return n}
+function trTier(id){
+  const v=trVal(id),th=TR_GOALS[id],low=trLow(id),pl=trPlays(id);
+  if(v==null||pl<1)return 0;
+  const sT=Math.max(1,th.filter(t=>low?v<=t:v>=t).length),pT=TR_PLAYS.filter(n=>pl>=n).length;
+  return Math.min(sT,pT);
+}
+/* find tiers and milestones that are newly earned; pay each exactly once (stored tier only goes up) */
+function trCheck(){
+  const T=save.trophy,ev=[];let pay=0,more=true,guard=0;
+  TR_IDS.forEach(id=>{const t=trTier(id),old=T.t[id]|0;if(t>old){let p=0;for(let i=old;i<t;i++)p+=TR_PAY[i];T.t[id]=t;pay+=p;save.tix+=p;ev.push({id,tier:t,pay:p})}});
+  while(more&&guard++<10){more=false;
+    TR_MS.forEach(d=>{if(!T.ms[d.k]&&d.val()>=d.to){T.ms[d.k]=1;pay+=d.pay;save.tix+=d.pay;ev.push({ms:d,pay:d.pay});more=true}})}
+  return {ev,pay};
+}
+function trCount(){const T=save.trophy;return TR_IDS.reduce((a,id)=>a+(T.t[id]|0),0)+TR_MS.filter(d=>T.ms[d.k]).length}
+function trophyWelcome(){
+  const T=save.trophy;if(T.welcome)return;
+  const r=trCheck();T.welcome=1;store();
+  if(r.pay>0)setTimeout(()=>trWelcomeCard(r),3400);
+}
+/* restoring a backup code never pays: tiers and milestones are marked as already paid */
+function trophyRestore(){
+  checkBadges();const T=save.trophy;
+  TR_IDS.forEach(id=>{const t=trTier(id);if(t>(T.t[id]|0))T.t[id]=t});
+  for(let g=0;g<10;g++)TR_MS.forEach(d=>{if(!T.ms[d.k]&&d.val()>=d.to)T.ms[d.k]=1});
+  T.welcome=1;store();
+}
+function trWelcomeCard(r){
+  const n=r.ev.filter(e=>!e.ms).reduce((a,e)=>a+e.tier,0),m=r.ev.filter(e=>e.ms).length;
+  $('tcard').className='tcard party';
+  $('tcard').innerHTML=`${trSVG(3,'hungy')}<h3>WELCOME TO THE TROPHY ROOM!</h3><p>Your old scores earned ${n} trophy upgrade${n===1?'':'s'} and ${m} milestone${m===1?'':'s'}.</p><p class="big">${TIX}+${r.pay} TICKETS</p><p>Play more to fill every shelf!</p><button class="big-btn" id="tclose">YAY!</button>`;
+  $('tmodal').hidden=false;$('tclose').focus();$('tclose').addEventListener('click',trClose);
+  jingle();buzz(30);setTimeout(()=>blip(1319,.12),400);
+  const c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');
+  c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffc23d','#3fd0c0','#ff5a3c','#9b7bff','#8af4ff'][i%5]};animation-delay:${(i%7)*.15}s"></i>`).join('');
+  $('tmodal').appendChild(c);setTimeout(()=>c.remove(),4500);
+}
+/* art: a pixel cup (tier 1 to 5), or a rosette for milestones; locked ones are a dark silhouette */
+function trSVG(tier,id,ms){
+  if(ms){const on=!!tier;return `<svg class="tsv ${on?'':'lk'}" viewBox="0 0 44 48" shape-rendering="crispEdges" aria-hidden="true"><g stroke="#2a1712" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke"><polygon points="12,28 20,28 18,46 14,41 8,44" fill="#ff5a3c"/><polygon points="24,28 32,28 36,44 30,41 26,46" fill="#ff5a3c"/><circle cx="22" cy="19" r="15" fill="#3fd0c0"/><circle cx="22" cy="19" r="9" fill="#ffc23d"/><polygon points="22,12 24,17 29,17 25,20 27,25 22,22 17,25 19,20 15,17 20,17" fill="#fff3c4" stroke-width="1.5"/></g></svg>`}
+  const c=TR_TIERS[Math.max(0,tier-1)],m=id&&MID(id);
+  let emb='';if(tier&&m&&m.icon)emb=m.icon.replace('<svg ','<svg x="15" y="9" width="14" height="14" ');
+  const extra=(tier>=2?`<rect x="9" y="27" width="26" height="3" fill="${c[2]}" stroke="none"/>`:'')+(tier>=4?`<path d="M38 3 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#fff" stroke-width="1.2"/>`:'')+(tier>=5?`<path d="M6 36 l1 2.5 2.5 1 -2.5 1 -1 2.5 -1 -2.5 -2.5 -1 2.5 -1z" fill="#d9c9ff" stroke-width="1"/>`:'');
+  return `<svg class="tsv ${tier?'':'lk'}" viewBox="0 0 44 48" shape-rendering="crispEdges" aria-hidden="true">
+   <path d="M10 9 H4 V16 Q4 24 12 24 M34 9 H40 V16 Q40 24 32 24" fill="none" stroke="#2a1712" stroke-width="6.5" stroke-linejoin="round"/>
+   <path d="M10 9 H4 V16 Q4 24 12 24 M34 9 H40 V16 Q40 24 32 24" fill="none" stroke="${c[1]}" stroke-width="2.5" stroke-linejoin="round"/>
+   <g stroke="#2a1712" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">
+    <path d="M9 4 H35 V17 Q35 31 22 33 Q9 31 9 17 Z" fill="${c[1]}"/><rect x="19" y="33" width="6" height="6" fill="${c[1]}"/><rect x="11" y="39" width="22" height="6" fill="${c[2]}"/>${extra}</g>
+   <rect x="13" y="7" width="3" height="12" fill="#fff" opacity=".55"/>${emb}</svg>`;
+}
+function trGoalText(id,i){const t=TR_GOALS[id][i];if(i===0)return 'Finish one round';return id==='hungy'?'Run for '+t+' seconds':trLow(id)?'Finish in '+t+' seconds or less':'Score '+t+' or more'}
+/* announcements: one at a time at the top, with a shine; reduced motion keeps a still glow */
+const trQ=[];let trBusy=false;
+function trPush(o){
+  if(trQ.length>=3){const l=trQ[trQ.length-1];l.n=(l.n||1)+1;l.pay+=o.pay;l.svg=trSVG(3,null,true);l.title='AND '+(l.n-0)+' MORE UPGRADES!';l.line='So many shiny things!';l.cls='';return}
+  trQ.push(o);if(!trBusy)trNext()}
+function trNext(){
+  const o=trQ.shift();if(!o){trBusy=false;return}
+  trBusy=true;const p=$('tpop');
+  p.className='tpop'+(o.cls?' '+o.cls:'');
+  p.innerHTML=`${o.svg}<div><b>${esc(o.title)}</b>${esc(o.line)}${o.pay>0?`<br><span class="tpay">${TIX}+${o.pay} TICKETS</span>`:''}</div>`;
+  void p.offsetWidth;p.classList.add('on');jingle();buzz(15);
+  try{if($('play').classList.contains('on')){const r=fxSize();sparks(r.width/2,r.height*.3,o.cls?24:34,240)}}catch(e){}
+  setTimeout(()=>{p.classList.remove('on');setTimeout(trNext,300)},2900);
+}
+const trPick=a=>a[Math.floor(Math.random()*a.length)];
+function trAnnounce(r){
+  r.ev.forEach(e=>{
+    if(e.ms)trPush({svg:trSVG(1,null,true),title:'MILESTONE! '+e.ms.name,line:trPick(['Look at you go!','Your shelf just got shinier.','That is a lot of fun!']),pay:e.pay});
+    else{const m=MID(e.id);trPush({svg:trSVG(e.tier,e.id),title:TR_TIERS[e.tier-1][0]+' '+m.name+'!',line:trPick(TR_LINES[e.tier-1]),pay:e.pay})}});
+}
+/* runs after any finished round or Aminal Hungy run */
+function trAfter(){
+  checkBadges();
+  trAnnounce(trCheck());
+  if(Math.random()<LUCKY_P){
+    const n=10+Math.floor(Math.random()*21);save.tix+=n;save.trophy.lucky=(save.trophy.lucky|0)+1;
+    trPush({svg:trSVG(3,null,true),title:'LUCKY! +'+n+' TICKETS',line:trPick(TR_LUCKY),pay:n,cls:'lucky'});
+  }
+  store();
+}
+/* the daily chest: once per calendar day on this device (uses the same today() as streaks) */
+const dnum=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const chestReady=()=>dnum()>(save.trophy.chestD|0);
+function trCheapPrize(){
+  const pool=[],lim=90;
+  THEMES.forEach((t,i)=>{if(t[2]&&t[2]<=lim&&!ownTheme(i))pool.push(['th'+i,t[0]+' THEME'])});
+  SHIPS.forEach(x=>{if(x.cost&&x.cost<=lim&&!save.own['sh:'+x.id])pool.push(['sh:'+x.id,x.name+' SHIP'])});
+  CARS.forEach(x=>{if(x.cost&&x.cost<=lim&&!save.own['car:'+x.id])pool.push(['car:'+x.id,x.name+' CAR'])});
+  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&x.cost<=lim&&!save.own[S.k+':'+x.id])pool.push([S.k+':'+x.id,x.name])}));
+  return pool.length?trPick(pool):null;
+}
+function chestOpen(){
+  if(!chestReady()){blip(220,.1,'triangle');return}
+  const T=save.trophy;T.chest=today();T.chestD=dnum();T.chestN=(T.chestN|0)+1;
+  const prize=Math.random()<CHEST_PRIZE_P?trCheapPrize():null;let n=0;
+  if(prize){save.own[prize[0]]=1}else{n=15+Math.floor(Math.random()*31);save.tix+=n}
+  store();drawMenu();
+  const box=`<svg class="tsv" viewBox="0 0 44 48" shape-rendering="crispEdges" aria-hidden="true"><g stroke="#2a1712" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke"><rect x="5" y="18" width="34" height="24" fill="#a8541f"/><path d="M5 18 Q5 6 22 6 Q39 6 39 18Z" fill="#c9803c"/><rect x="19" y="20" width="6" height="8" fill="#ffc23d"/></g></svg>`;
+  trPush({svg:box,title:prize?'CHEST PRIZE!':'DAILY CHEST!',line:prize?'You found: '+prize[1]+'!':trPick(['The chest burped out tickets!','Surprise! Tickets, no strings.','It was hiding in there all day.']),pay:n,cls:'lucky'});
+  checkBadges();trAnnounce(trCheck());store();
+}
+const CHEST_PRIZE_P=.1;
+/* the room */
+function drawTrophyBtns(){
+  const n=trCount();
+  $('trtag').textContent=n+'/'+TR_MAX;
+  const b=$('chestbtn'),r=chestReady();
+  b.classList.toggle('rdy',r);b.innerHTML=r?'FREE CHEST<span>OPEN IT!</span>':'FREE CHEST<span>BACK TOMORROW</span>';
+  b.setAttribute('aria-label',r?'Free daily chest, ready to open':'Free daily chest, already opened today. Come back tomorrow');
+  $('trbtn').setAttribute('aria-label','Trophies, '+n+' of '+TR_MAX);
+}
+function drawTrophies(){
+  trAnnounce(trCheck());store();
+  const T=save.trophy,n=trCount(),pct=Math.round(n/TR_MAX*100);
+  const tile=id=>{const m=MID(id),t=T.t[id]|0;return `<button class="tro t${t}${id==='hungy'?' wide':''}" data-k="${id}" aria-label="${esc(m.name)} trophy, ${t?TR_TIERS[t-1][0]:'locked'}. Tap for details">${trSVG(t,id)}<span class="tn">${esc(m.name)}</span><span class="tt">${t?TR_TIERS[t-1][0]:'PLAY TO UNLOCK'}</span></button>`};
+  const cols=innerWidth>=700?6:3,pad=(n,s)=>s&&n%cols?'<div class="tro fill" aria-hidden="true"></div>'.repeat(cols-n%cols):'';
+  const shelf=(title,ids)=>`<div class="sec">${title}</div><div class="shelf">${ids.map(tile).join('')}${pad(ids.length,ids.length>1)}</div>`;
+  const grps=[...new Set(TR_MS.map(d=>d.grp))];
+  $('trophies').innerHTML=`<div class="board trhead"><div class="trbar" role="progressbar" aria-valuemin="0" aria-valuemax="${TR_MAX}" aria-valuenow="${n}" aria-label="Trophy room filled"><i style="width:${pct}%"></i></div><p class="trsum">${n} OF ${TR_MAX} TIERS EARNED (${pct}%)</p></div>
+   <p class="newsintro">Play more and score higher to upgrade a trophy: bronze, silver, gold, platinum, diamond. Every upgrade pays tickets. Tap a trophy for its next goal.</p>
+   ${shelf('AMINAL HUNGY',['hungy'])}
+   ${CATS.filter(c=>c[0]!=='TOYS').map(([nm,ids])=>shelf(nm,ids)).join('')}
+   <div class="sec">MILESTONES</div>
+   ${grps.map(g=>`<div class="cat">${g}</div><div class="shelf">${TR_MS.filter(d=>d.grp===g).map((d,_i,arr)=>{const on=!!T.ms[d.k];return `<button class="tro t${on?1:0}" data-k="ms:${d.k}" aria-label="${esc(d.name)} milestone, ${on?'earned':'locked'}. Tap for details">${trSVG(on?1:0,null,true)}<span class="tn">${esc(d.name)}</span><span class="tt">${on?'EARNED':'+'+d.pay+' TICKETS'}</span></button>`}).join('')}${pad(TR_MS.filter(d=>d.grp===g).length,1)}</div>`).join('')}`;
+}
+function trDetail(key){
+  const T=save.trophy;let h;
+  if(key.startsWith('ms:')){
+    const d=TR_MS.find(x=>x.k===key.slice(3)),on=!!T.ms[d.k],v=Math.min(d.val(),d.to);
+    h=`${trSVG(on?1:0,null,true)}<h3>${esc(d.name)}</h3><p>${on?'EARNED! You got '+d.pay+' tickets.':'Reach '+d.to+' '+d.unit+' for '+d.pay+' bonus tickets.'}</p><div class="trbar"><i style="width:${Math.round(v/d.to*100)}%"></i></div><p>${v} OF ${d.to} ${d.unit.toUpperCase()}</p>`;
+  }else{
+    const id=key,m=MID(id),t=T.t[id]|0,th=TR_GOALS[id],low=trLow(id),v=trVal(id),pl=trPlays(id);
+    const ladder=th.map((x,i)=>`<span class="${t>i?'on':''}">${TR_TIERS[i][0]}<br>${i===0?'PLAY':low||id==='hungy'?x+'s':x}</span>`).join('');
+    let body;
+    if(t>=5)body=`<p>TOP TROPHY! Nowhere left to climb. You are a legend.</p>`;
+    else{
+      const goal=th[t],need=TR_PLAYS[t],sf=v==null?0:low?Math.min(1,goal/v):Math.min(1,v/goal),pf=Math.min(1,pl/need),f=Math.min(sf,pf);
+      const bestTxt=v==null?'NO SCORE YET':id==='hungy'?v+' SECONDS':low?v.toFixed(2)+'s':v;
+      body=`<p>${t?'TIER: '+TR_TIERS[t-1][0]:'LOCKED. Play to unlock!'}</p><p>NEXT GOAL (${TR_TIERS[t][0]}): ${trGoalText(id,t)}, in ${need} round${need>1?'s':''} or more. Pays ${TR_PAY[t]} tickets.</p>
+       <div class="trbar"><i style="width:${Math.round(f*100)}%"></i></div><p>BEST: ${bestTxt}<br>ROUNDS: ${pl} OF ${need}</p>`;
+    }
+    h=`${trSVG(t,id)}<h3>${esc(m.name)}</h3>${body}<div class="tl">${ladder}</div>`;
+  }
+  $('tcard').innerHTML=h+`<button class="big-btn" id="tclose">CLOSE</button>`;
+  $('tmodal').hidden=false;$('tclose').focus();$('tclose').addEventListener('click',trClose);
+}
+let trCols=innerWidth>=700?6:3;
+window.addEventListener('resize',()=>{const c=innerWidth>=700?6:3;if(c!==trCols){trCols=c;if($('trophies').classList.contains('on'))drawTrophies()}});
+function trClose(){$('tmodal').hidden=true;$('tcard').className='tcard'}
+$('trbtn').addEventListener('click',()=>show('trophies'));
+$('chestbtn').addEventListener('click',chestOpen);
+$('trophies').addEventListener('click',e=>{const b=e.target.closest('.tro');if(b){blip(660,.05);trDetail(b.dataset.k)}});
+$('tmodal').addEventListener('pointerdown',e=>{if(e.target===$('tmodal'))trClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tmodal').hidden)trClose()});
+
 const GAMES={pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,golf,bowl,puck,wrap,talk,ripple};
 const hot=window.claude?.hot;
 if(hot){hot.snapshot(()=>({}));hot.ready(()=>{})}
-$('snd').hidden=true;store();drawMenu();checkBadges();
+$('snd').hidden=true;store();checkBadges();trophyWelcome();drawMenu();
 (function boot(){
   const b=document.createElement('div');b.id='boot';b.setAttribute('role','dialog');b.setAttribute('aria-label',"Starting Aminal's Arcade. Tap to skip.");
   b.innerHTML=`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy')}</svg><h1 id="bootname"></h1><div class="ld"><i id="bootld"></i></div><div class="coin">INSERT COIN</div><small>TAP TO SKIP</small>`;
