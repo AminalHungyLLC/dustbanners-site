@@ -479,7 +479,7 @@ const VERSIONS=[
    'Score backup on the Stats page: make a code to keep in Notes, and paste it back to restore your scores, badges and settings']},
  {v:'4.4',date:'DEC 19, 2026',items:[
    'More music: each theme now has its own track, with a calmer menu loop and a faster in-game loop',
-   'Classic plays Pocket Arcade, Green Screen plays Terminal, Amber plays Sunset, Neon plays Night Drive and Ice plays Snowfall',
+   'Classic plays Pocket Arcade, Green Screen plays Terminal, Amber plays Sunset, Neon plays Night Drive and Cold plays Snowfall',
    'Switching the theme switches the music, and shows the track name when music is on']},
  {v:'4.3',date:'DEC 19, 2026',items:[
    'All the menu buttons moved to the top: Random, Hi-Scores, Stats, Sound, Music, Theme and What\'s new',
@@ -500,7 +500,7 @@ const VERSIONS=[
    'Brick Break: bounce a ball off your paddle to break the wall',
    'Stats page with rounds, time played, streaks, best arcade run and plays for each game',
    'Badges for milestones like a 7-day streak, shown on the Stats page',
-   'Themes: Classic, Green Screen, Amber, Neon and Ice',
+   'Themes: Classic, Green Screen, Amber, Neon and Cold',
    'Pause button at the top during play. The game also pauses if you leave the page']},
  {v:'3.3',date:'DEC 19, 2026',items:[
    'Ripples: the Add button drops more of the drifting pieces. They stay on the board, even next time you open it, and Clear goes back to the start',
@@ -1023,7 +1023,7 @@ const BADGES=[
  ['t_derby','DERBY KING','Take the top spot in Home Run Derby',()=>!!(ST.topG&&ST.topG.derby)],
  ['t_golf','PUTT PRO','Take the top spot in Mini Golf',()=>!!(ST.topG&&ST.topG.golf)],
  ['t_bowl','PIN PRO','Take the top spot in Bowling',()=>!!(ST.topG&&ST.topG.bowl)],
- ['t_puck','ICE KING','Take the top spot in Puck Shot',()=>!!(ST.topG&&ST.topG.puck)],
+ ['t_puck','PUCK KING','Take the top spot in Puck Shot',()=>!!(ST.topG&&ST.topG.puck)],
  ['skins','SKIN COLLECTOR','Own every ship color and car skin',()=>SHIPS.concat(CARS).every(x=>!x.cost||save.own[(SHIPS.includes(x)?'sh:':'car:')+x.id])],
  ['closet','WARDROBE','Own every Aminal hat and outfit',()=>HATS.every(x=>!x.cost||save.own['hat:'+x.id])&&FITS.every(x=>!x.cost||save.own['fit:'+x.id])],
  ['h60','ONE MINUTE MUNCH','Last 60 seconds in Aminal Hungy',()=>(ST.hBest|0)>=60],
