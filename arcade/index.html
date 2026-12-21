@@ -553,6 +553,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 @keyframes dusty{from{background-position:0 0}to{background-position:100% 0}}
 #app[data-th=space] #menu.on::before{background-image:radial-gradient(1.6px 1.6px at 22px 30px,#fff 55%,transparent 60%),radial-gradient(1.4px 1.4px at 90px 80px,#cfe0ff 55%,transparent 60%),radial-gradient(2px 2px at 140px 20px,#fff 55%,transparent 60%),radial-gradient(1.4px 1.4px at 60px 150px,#ffe9b0 55%,transparent 60%);background-size:170px 180px;opacity:.8;animation:twink 4s ease-in-out infinite alternate}
 @keyframes twink{from{opacity:.35}to{opacity:.85}}
+/* 7.1: still patterns for the two new themes. Nothing blinks */
+#app[data-th=chrome] #menu.on::before,#app[data-th=glow] #menu.on::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:4}
+#app[data-th=chrome] #menu.on::before{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 70px,rgba(255,255,255,.07) 90px,rgba(255,255,255,0) 110px 160px)}
+#app[data-th=glow] #menu.on::before{background-image:linear-gradient(65deg,transparent 47%,rgba(255,90,60,.06) 47% 53%,transparent 53%),linear-gradient(115deg,transparent 47%,rgba(63,208,192,.06) 47% 53%,transparent 53%);background-size:74px 74px,118px 118px}
+/* 7.1: a quiet COMING SOON... card fills an empty spot, so no row of games or prizes has a hole */
+.mode.soon,.pgrid:has(>.prize:last-child:nth-child(odd))::after{background:none;border:2px dashed var(--line);border-radius:8px;box-shadow:none;color:var(--soft);font:11px/1.6 var(--px);text-align:center;display:flex;align-items:center;justify-content:center;cursor:default}
+.mode.soon:active{transform:none;box-shadow:none}
+.pgrid:has(>.prize:last-child:nth-child(odd))::after{content:"COMING SOON..."}
+.mode.soon.t3{display:none}
+@media (min-width:700px){.mode.soon.t2{display:none}.mode.soon.t3{display:flex}}
 #app[data-th=hc]{--bg:#000;--panel:#000;--panel2:#0d0d0d;--ink:#fff;--soft:#fff;--main:#000;--teal:#ffe600;--gold:#ffe600;--line:#fff}
 #app[data-th=hc] button,#app[data-th=hc] .board,#app[data-th=hc] .prize,#app[data-th=hc] .rules,#app[data-th=hc] .hero{outline:3px solid #fff;outline-offset:-3px}
 #app[data-th=hc] .go,#app[data-th=hc] .big-btn.on{background:#ffe600;color:#000}
@@ -809,6 +819,12 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.1.0',date:'DEC 21, 2026',lead:'TWO NEW THEMES',items:[
+   'CHROME HEART theme: shiny pink chrome, with a dark dance song',
+   'GLOW STICK theme: bright party colors, with a fast song',
+   'Get them in PRIZES for 100 tickets each. The song comes with the theme',
+   'Two new Aminal colors to match: CHROME and GLOW',
+   'All the game cards on the home screen are the same shape now, with no gaps']},
  {v:'7.0.9',date:'DEC 21, 2026',lead:'ODD ONE HAS AN END',items:[
    'ODD ONE gives you 3 wrong taps, and lives no longer come back. Rounds now come to an end',
    'ODD ONE keeps adding more squares as you go, up to 8 by 8 on a phone',
@@ -1198,7 +1214,13 @@ const NEWX=[
   {bpm:122,prog:[52,50,48,55],minor:[0,0,0,0],pat:[0,2,1,2,3,2,1,3],lead:'triangle',lv:.05,bass:'sine',bv:.045,gap:[3,7],spark:1}]},
  {name:'HIGH CONTRAST',songs:[
   {bpm:118,prog:[48,48,55,53],minor:[0,1,0,1],pat:[0,3,0,3,2,3,1,3],lead:'square',lv:.024,drive:true,bv:.045,kick:.07,hat:true},
-  {bpm:146,prog:[48,48,55,53],minor:[0,1,0,1],pat:[0,3,2,3,0,3,1,2],lead:'square',lv:.024,drive:true,bv:.045,kick:.07,hat:true}]}];
+  {bpm:146,prog:[48,48,55,53],minor:[0,1,0,1],pat:[0,3,2,3,0,3,1,2],lead:'square',lv:.024,drive:true,bv:.045,kick:.07,hat:true}]},
+ {name:'CHROME HEART',songs:[
+  {bpm:114,prog:[50,46,43,45],minor:[1,0,1,0],pat:[0,3,1,0,2,0,3,2],gap:[3],lead:'sawtooth',lv:.012,drive:true,bv:.05,kick:.07,nhat:true,drone:true,sweep:true},
+  {bpm:130,prog:[50,46,43,45],minor:[1,0,1,0],pat:[0,3,1,0,2,0,3,2],gap:[3],lead:'sawtooth',lv:.012,drive:true,bv:.05,kick:.07,nhat:true,drone:true,sweep:true}]},
+ {name:'GLOW STICK',songs:[
+  {bpm:126,prog:[52,48,45,47],minor:[1,0,1,1],pat:[3,1,2,0,3,2,1,2],lead:'square',lv:.02,bass:'sawtooth',bv:.03,kick:.07,hat:true,nhat:true,sweep:true,spark:1},
+  {bpm:142,prog:[52,48,45,47],minor:[1,0,1,1],pat:[3,1,2,0,3,2,1,2],lead:'square',lv:.02,bass:'sawtooth',bv:.03,kick:.07,hat:true,nhat:true,sweep:true,spark:1}]}];
 /* the song a theme plays: themes 0 to 4 keep the old songs, 5 to 11 use NEWM, 12 to 18 use NEWT */
 const themeTrack=i=>i>=19?NEWX[(i-19)%NEWX.length]:i>=12?NEWT[(i-12)%NEWT.length]:i>=5?NEWM[(i-5)%NEWM.length]:TRACKS[i%TRACKS.length];
 /* the player's pick: 'match' (the theme's song), 'th:N' (the song of theme N, if owned) or 'mu:ID' (a bought bonus song) */
@@ -1254,7 +1276,8 @@ const THEMES=[['CLASSIC',''],['GREEN SCREEN','grayscale(1) sepia(1) hue-rotate(6
  ['SUNSET','sepia(.45) hue-rotate(-28deg) saturate(1.9)',100],['OCEAN','hue-rotate(185deg) saturate(.85) brightness(1.05)',100],['FOREST','sepia(.5) hue-rotate(60deg) saturate(1.7)',100],
  ['RETRO TV','grayscale(1) sepia(.35) contrast(1.45) brightness(.95)',120],['BERRY','hue-rotate(255deg) saturate(1.6)',120],['LAVA','sepia(1) hue-rotate(-40deg) saturate(4) brightness(.92)',150],
  ['SEPIA','sepia(.9) contrast(1.05)',90],['GRAPE SODA','hue-rotate(250deg) saturate(1.5)',100],['SUNRISE','hue-rotate(-15deg) saturate(1.5) brightness(1.1)',100],['RAINBOW','',120],
- ['HOLIDAY','hue-rotate(150deg) saturate(.6) brightness(1.12)',0,'holiday'],['DUST STORM','sepia(.6) hue-rotate(-18deg) saturate(1.3) brightness(.95)',100,'dust'],['SPACE','hue-rotate(215deg) saturate(1.1) brightness(.78) contrast(1.1)',100,'space'],['PASTEL','saturate(.55) brightness(1.18) contrast(.92)',100,'pastel'],['HIGH CONTRAST','',0,'hc']];
+ ['HOLIDAY','hue-rotate(150deg) saturate(.6) brightness(1.12)',0,'holiday'],['DUST STORM','sepia(.6) hue-rotate(-18deg) saturate(1.3) brightness(.95)',100,'dust'],['SPACE','hue-rotate(215deg) saturate(1.1) brightness(.78) contrast(1.1)',100,'space'],['PASTEL','saturate(.55) brightness(1.18) contrast(.92)',100,'pastel'],['HIGH CONTRAST','',0,'hc'],
+ ['CHROME HEART','grayscale(1) sepia(.55) hue-rotate(285deg) saturate(1.7) contrast(1.1) brightness(1.05)',100,'chrome'],['GLOW STICK','hue-rotate(75deg) saturate(1.9) brightness(1.05)',100,'glow']];
 const RBTH=18;
 const ownTheme=i=>!THEMES[i][2]||!!save.own['th'+i];
 if(!THEMES[save.theme|0]||!ownTheme(save.theme|0))save.theme=0;
@@ -1283,7 +1306,7 @@ const CARS=[{id:'',name:'STOCK',b:'',t:'',cost:0},{id:'fire',name:'FIRE',b:'#ff3
 const shipColor=()=>(SHIPS.find(x=>x.id===save.ship&&(!x.cost||save.own['sh:'+x.id]))||SHIPS[0]).c;
 const carSkin=()=>CARS.find(x=>x.id===save.car&&(!x.cost||save.own['car:'+x.id]))||CARS[0];
 /* 6.0 prizes: fur, hats, outfits, ball skins, score trails, sound packs */
-const FURS=[{id:'',name:'MINT',c:'#3fd0c0',cost:0},{id:'sun',name:'SUNNY',c:'#ffc23d',cost:50},{id:'berry',name:'BERRY',c:'#ff6f91',cost:50},{id:'grape',name:'GRAPE',c:'#a58bff',cost:60},{id:'sky',name:'SKY',c:'#6fb8ff',cost:60},{id:'lime',name:'LIME',c:'#8ad13f',cost:60},{id:'snow',name:'SNOW',c:'#f6ede4',cost:80},{id:'gum',name:'BUBBLEGUM',c:'#ff7ad9',cost:30},{id:'lemon',name:'LEMON',c:'#ffe066',cost:30},{id:'cherry',name:'CHERRY',c:'#d62839',cost:40},{id:'rainbow',name:'RAINBOW',c:'rainbow',cost:90}];
+const FURS=[{id:'',name:'MINT',c:'#3fd0c0',cost:0},{id:'sun',name:'SUNNY',c:'#ffc23d',cost:50},{id:'berry',name:'BERRY',c:'#ff6f91',cost:50},{id:'grape',name:'GRAPE',c:'#a58bff',cost:60},{id:'sky',name:'SKY',c:'#6fb8ff',cost:60},{id:'lime',name:'LIME',c:'#8ad13f',cost:60},{id:'snow',name:'SNOW',c:'#f6ede4',cost:80},{id:'gum',name:'BUBBLEGUM',c:'#ff7ad9',cost:30},{id:'chrome',name:'CHROME',c:'#b9c2d6',cost:50},{id:'glow',name:'GLOW',c:'#7dff5a',cost:50},{id:'lemon',name:'LEMON',c:'#ffe066',cost:30},{id:'cherry',name:'CHERRY',c:'#d62839',cost:40},{id:'rainbow',name:'RAINBOW',c:'rainbow',cost:90}];
 const HC={K:'#1a1424',R:'#ff3b3b',Y:'#ffc23d',W:'#ffffff',N:'#8c5426',D:'#120e16',U:'#3a6bff',S:'#9fe8ff',P:'#ff7ad9',V:'#9b7bff'};
 const HATS=[{id:'',name:'NO HAT',cost:0,y:0,rows:[]},
  {id:'party',name:'PARTY HAT',cost:40,y:0,rows:[".......YY.......","......KRRK......",".....KYRRYK.....","....KRRYYRRK...."]},
@@ -1662,13 +1685,11 @@ const bestLine=m=>m.hungy?(ST.hungyBest?'BEST RUN '+ST.hungyBest+' M. '+(ST.hung
 
 function drawMenu(){try{drawStart();const a0=document.activeElement;if(!a0||a0===document.body)$('startbtn').focus({preventScroll:true})}catch(e){}
   $('runs').innerHTML=[...RUNS.filter(m=>!m.hungy),...RUNS.filter(m=>m.hungy)].map(m=>`<button class="run ${m.daily?'daily':''}${m.hungy?' hungy':''}" data-m="${m.id}">${m.icon}<div><h3>${m.name}</h3><small>${m.tip}</small><span class="best">${bestLine(m)}</span></div></button>`).join('');
-  /* 7.0.1: on a 2-column phone menu, the last game of an odd group fills the row, so no empty spot is left */
-  const twoCol=(()=>{try{return !matchMedia('(min-width:700px)').matches}catch(e){return true}})();
-  const card=(m,fill)=>(m.noscore||(fill&&twoCol))
-      ?`<button class="mode wide" data-m="${m.id}">${m.icon}<div><h3>${m.name}</h3><small>${m.tip}</small>${m.noscore?'':`<span class="best">${bestLine(m)}</span>`}</div></button>`
-      :`<button class="mode" data-m="${m.id}">${m.icon}<h3>${m.name}</h3><small>${m.tip}</small><span class="best">${bestLine(m)}</span></button>`;
+  /* 7.1: every game is the same upright card. Empty spots get COMING SOON...: .t2 shows on the 2-column phone menu, .t3 on the 3-column iPad menu */
+  const card=m=>`<button class="mode" data-m="${m.id}">${m.icon}<h3>${m.name}</h3><small>${m.tip}</small>${m.noscore?'':`<span class="best">${bestLine(m)}</span>`}</button>`;
+  const soon=(c,k)=>`<div class="mode soon ${c}">COMING SOON...</div>`.repeat(k);
   /* 7.0.6: games A to Z inside each category; the category order stays as it is */
-  $('modes').innerHTML=CATS.map(([name,ids0])=>{const ids=ids0.slice().sort((a,b)=>MID(a).name.localeCompare(MID(b).name));return [name,ids]}).map(([name,ids])=>`<div class="cat">${name}</div>`+ids.map((id,i)=>card(MID(id),ids.length%2===1&&i===ids.length-1)).join('')).join('');
+  $('modes').innerHTML=CATS.map(([name,ids])=>`<div class="cat">${name}</div>`+ids.slice().sort((x,y)=>MID(x).name.localeCompare(MID(y).name)).map(id=>card(MID(id))).join('')+soon('t2',ids.length%2)+soon('t3',(3-ids.length%3)%3)).join('');
   const s=(save.last===today()||save.last===yesterday())?save.streak:0;
   $('streak').innerHTML=s?`<b>${s}</b> day${s>1?'s':''} in a row`:'Play a round to start a streak';
   const stay=WORLD.on?'Scores stay on this device unless you send them to the world board.':'Scores stay on this device.';
