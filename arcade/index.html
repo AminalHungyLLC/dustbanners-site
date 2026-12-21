@@ -809,6 +809,9 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.0.7',date:'DEC 21, 2026',lead:'SOUND WAKES UP',items:[
+   'If you left SOUND or MUSIC on, they now start again with your first tap. No need to switch them off and back on',
+   'Phones keep sound quiet until you touch the screen, so the first tap is what wakes it']},
  {v:'7.0.6',date:'DEC 21, 2026',lead:'ONE HOME SCREEN',items:[
    'Everything is on the home screen now. The STUFF page is gone',
    'START RANDOM GAME and FREE BOX sit side by side at the top',
@@ -1064,8 +1067,24 @@ function drawSnd(){const b=$('snd');b.innerHTML=sndIcon(save.sound);b.setAttribu
 const toggleSnd=()=>{save.sound=!save.sound;store();drawSnd();blip(660,.1)};
 $('snd').addEventListener('click',toggleSnd);
 $('snd2').addEventListener('click',toggleSnd);
-// iPhone only lets sound start from a touch, so wake the audio on the first touch when sound is on
-document.addEventListener('pointerdown',()=>{if(!save.sound&&!save.music)return;try{if(!ac)ac=new AC();if(ac.state!=='running')ac.resume()}catch(e){}if(save.music&&!mus.timer)musicStart()},true);
+// iPhone only lets sound start from a touch, so wake the audio on the first touch when sound is on.
+// 7.0.7: a phone may count only a finished tap (touchend or click), not pointerdown, and audio made while the page
+// loaded can stay asleep. So listen for every kind of tap, play one silent sound to wake the speaker, and restart the
+// music once the audio is really awake. Sound and music now work after a reload with no need to switch them off and on.
+function wakeAudio(){
+  if(!save.sound&&!save.music)return;
+  try{
+    if(!ac)ac=new AC();
+    if(ac.state!=='running'){
+      const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0);
+      const p=ac.resume();
+      const go=()=>{if(save.music&&ac.state==='running'){musicStop();musicStart()}};
+      if(p&&p.then)p.then(go,()=>{});else go();
+    }
+  }catch(e){}
+  if(save.music&&!mus.timer)musicStart();
+}
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wakeAudio,true));
 
 /* music: chiptune loops made in the page, separate from sound effects */
 const mus={timer:0,next:0,step:0,song:0};
