@@ -876,6 +876,9 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.3.1',date:'DEC 21, 2026',lead:'SMALL FIXES',items:[
+   'The MYSTERY BOX tells you how many prizes are left, and says ALL YOURS when you have them all',
+   'On iPhone, the home screen app should now fill the whole screen']},
  {v:'7.3.0',date:'DEC 21, 2026',lead:'TWO NEW GAMES',items:[
    'New in LEARN: CLOCK SHOP. Set clocks and read clocks. No timer, and every right answer scores',
    'New puzzle: SNACK SWEEPER. Open the snacks and use the number clues to dodge the stinky socks',
@@ -1848,19 +1851,21 @@ function kindHint(id){
   const g=ok[Math.floor(Math.random()*ok.length)].name;
   return ['TRY '+g+' AND WATCH THE TOP','PLAY FOR ABOUT A MINUTE. SOMEONE WILL PEEK IN','A FULL FREE BOX MAY HIDE ONE','SEE A GLOW AT THE TOP? TAP IT'][hintN++%4]}
 const AMI_CAP=0;
-function mystery(){
+function boxPool(){
   const pool=[];
   THEMES.forEach((t,i)=>{if(!ownTheme(i))pool.push(['th'+i,t[0]])});
   SHIPS.forEach(x=>{if(x.cost&&!save.own['sh:'+x.id])pool.push(['sh:'+x.id,x.name+' SHIP'])});
   CARS.forEach(x=>{if(x.cost&&!save.own['car:'+x.id])pool.push(['car:'+x.id,x.name+' CAR'])});
   SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!x.box&&!save.own[S.k+':'+x.id])pool.push([S.k+':'+x.id,x.name])}));
-  if(!pool.length)return null;const w=pool[Math.floor(Math.random()*pool.length)];save.own[w[0]]=1;return w[1]}
+  return pool}
+function mystery(){const pool=boxPool();if(!pool.length)return null;const w=pool[Math.floor(Math.random()*pool.length)];save.own[w[0]]=1;return w[1]}
 function drawShop(){
+  const boxLeft=boxPool().length;
   const st=(own,use,cost)=>use?['use','IN USE']:own?['','USE']:save.tix>=cost?['can',cost+' TICKETS']:['lock',cost+' TICKETS'];
   const item=(key,name,pv,own,use,cost)=>{const [c,t]=st(own,use,cost);return `<button class="prize ${c}" data-k="${key}">${pv}<span>${esc(name)}</span><b>${t}</b></button>`};
   $('shop').innerHTML=`<div class="tixline">${TIX}<span>${save.tix}</span></div>
    <p class="newsintro">Every round earns tickets: 3 a round, 5 more for a personal best and 10 more for a new top score. Arcade runs earn more the further you get.</p>
-   <div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${MYST} TICKETS</b></button><p class="mysnote">A random prize you don't have yet.</p></div>
+   <div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${!boxLeft?'':save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${boxLeft?MYST+' TICKETS':'ALL YOURS!'}</b></button><p class="mysnote">${boxLeft?"A random prize you don't have yet. "+boxLeft+' left.':'You have every prize from this box! Next, save up for the Aminals and special outfits below.'}</p></div>
    <div class="sec">KINDS OF AMINAL</div><div class="pgrid">${AKINDS.filter(k=>k.id).map(k=>item('kd:'+k.id,k.name,`<span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span>`,akFound(k.id),curKind().id===k.id,KPRICE[k.id])).join('')}</div>
    <div class="sec">THEMES</div><div class="pgrid">${THEMES.map((t,i)=>item('th:'+i,t[0],`<span class="sw${i===RBTH?' rbsw':''}" style="filter:${t[1]||'none'}"></span>`,ownTheme(i),(save.theme|0)===i,t[2]||0)).join('')}</div>
    <div class="sec">SHIP COLORS: METEOR DODGE</div><div class="pgrid">${SHIPS.map(x=>item('sh:'+x.id,x.name,`<span class="pv">${shipPV(x.c)}</span>`,!x.cost||!!save.own['sh:'+x.id],shipColor()===x.c,x.cost)).join('')}</div>
@@ -1878,6 +1883,7 @@ $('shop').addEventListener('click',e=>{
       save.tix-=price;ST.spent=(ST.spent|0)+price;(save.kinds=save.kinds||{})[id]=1;jingle();banner('NEW KIND: '+k.name+'!');const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
     save.akind=save.akind===id?'':id;blip(700,.06);store();mascDraw();drawShop();checkBadges();return}
   if(kind==='mys'){
+    if(!boxPool().length){blip(660,.06);return}
     if(save.tix<MYST){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(MYST-save.tix)+' MORE';return}
     const before=save.tix;save.tix-=MYST;const got=mystery();
     if(!got){save.tix=before;banner('YOU OWN EVERYTHING IN THE BOX! NO TICKETS SPENT')}else{ST.spent=(ST.spent|0)+MYST;ST.mystery=(ST.mystery|0)+1;banner('MYSTERY PRIZE: '+got+'!')}
@@ -1908,6 +1914,12 @@ $('shop').addEventListener('click',e=>{
 $('pause').addEventListener('click',()=>pauseGame());
 $('back').addEventListener('click',()=>{stopAll();show('menu')});
 
+/* 7.3.1: only in the iPhone and iPad home-screen app, and only when the page really is shorter than the screen */
+function fillScreen(){try{
+  const d=document.documentElement,p=innerHeight>innerWidth,full=p?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),gap=full-innerHeight;
+  const on=navigator.standalone===true&&gap>8&&gap<90,h=on?full+'px':'';
+  d.style.height=h;document.body.style.height=h;$('app').style.height=h}catch(e){}}
+fillScreen();addEventListener('resize',fillScreen);addEventListener('orientationchange',()=>setTimeout(fillScreen,300));
 function show(which){
   ['menu','scores','news','stats','shop','songs','trophies','stuff','aminalroom','play'].forEach(s=>$(s).classList.toggle('on',s===which));
   $('back').hidden=which==='menu';$('snd').hidden=which==='menu';$('pause').hidden=true;musicSong(which==='play'?1:0);
