@@ -621,7 +621,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .h6four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .h6three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .topbar .h6 .big-btn,.topbar .h6 .set-btn{margin:0;width:100%;min-height:54px;font-size:10px;line-height:1.4;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;border-radius:10px}
-.topbar .h6 .set-btn b{display:block;font-size:9px;color:var(--gold);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .h6 .set-btn b{display:block;font-size:9px;line-height:1.35;color:var(--gold);max-width:100%;overflow-wrap:anywhere}
+.topbar .h6 .set-btn[aria-pressed=true] b{color:#0d2422}
 .topbar .h6 .big-btn span{font-size:9px}
 .topbar .h6 .big-btn:not(.rdy):not(.prizes-btn){background-color:var(--panel2);color:var(--ink);border:2px solid var(--line)}
 .topbar .h6 .big-btn:not(.rdy):not(.prizes-btn) span{color:var(--gold)}
@@ -834,6 +835,13 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.2.1',date:'DEC 21, 2026',lead:'A PRICE FOR EVERY AMINAL',items:[
+   'Every kind of Aminal is in PRIZES now. CAT is 100 tickets, and the prices climb all the way to UNICORN at 20000',
+   'You can still find them all for free in the games. Need a hint? Open YOUR AMINAL and tap any ? on the shelf',
+   'The special outfits have prices too, from GOALIE MASK at 500 to RAINBOW SCARF at 2500. A FULL free box can still hold one',
+   'ODD ONE is harder: the shades keep getting closer, you have 2 lives, and 10 right in a row wins a lost life back. It is a new version, so it starts a fresh best score',
+   'The SOUND, MUSIC and SONG buttons are easier to read',
+   'If you own everything in the MYSTERY BOX, it no longer spends or gives tickets']},
  {v:'7.2.0',date:'DEC 21, 2026',lead:'BEAT MAKER',items:[
    'New toy: BEAT MAKER. Tap squares to make your own song, then press PLAY',
    'Change the MOOD, the SPEED and the VOICE, or tap SURPRISE ME for a new beat',
@@ -1373,14 +1381,14 @@ HATS.push(
  {id:'rcap',name:'RAIDERS CAP',cost:35,y:0,rows:[".....KRRRRK.....","....KRRRRRRK....","....KRRYYRRRRK..","....KKKKKKKKKK.."]},
  {id:'wcap',name:'WARDENS CAP',cost:35,y:0,rows:[".....KUUUUK.....","....KUUUUUUK....","....KUUWWUUUUK..","....KKKKKKKKKK.."]});
 FITS.push(
- {id:'rjer',name:'RAIDERS JERSEY',cost:BOX,y:9,rows:["..RRRYRRRRYRRR..","..RRRRRRRRRRRR..","..RRRRRYYRRRRR.."]},
- {id:'wjer',name:'WARDENS JERSEY',cost:BOX,y:9,rows:["..UUUWUUUUWUUU..","..UUUUUUUUUUUU..","..UUUUUWWUUUUU.."]},
- {id:'gmask',name:'GOALIE MASK',cost:BOX,y:7,rows:["..KWWKWWKWWKWK..","..KWWKWWKWWKWK.."]},
+ {id:'rjer',name:'RAIDERS JERSEY',cost:750,box:1,y:9,rows:["..RRRYRRRRYRRR..","..RRRRRRRRRRRR..","..RRRRRYYRRRRR.."]},
+ {id:'wjer',name:'WARDENS JERSEY',cost:750,box:1,y:9,rows:["..UUUWUUUUWUUU..","..UUUUUUUUUUUU..","..UUUUUWWUUUUU.."]},
+ {id:'gmask',name:'GOALIE MASK',cost:500,box:1,y:7,rows:["..KWWKWWKWWKWK..","..KWWKWWKWWKWK.."]},
  {id:'goggles',name:'PILOT GOGGLES',cost:45,y:4,rows:["KYYYYYYYYYYYYYYK","..KSSK....KSSK..","..KSSK....KSSK.."]},
- {id:'scuba',name:'SCUBA MASK',cost:BOX,y:4,rows:["..KKKKK..KKKKK..",".KSSSSSKKSSSSSK.",".KSSSSSKKSSSSSK.",".KKKKKKKKKKKKKK."]},
+ {id:'scuba',name:'SCUBA MASK',cost:1000,box:1,y:4,rows:["..KKKKK..KKKKK..",".KSSSSSKKSSSSSK.",".KSSSSSKKSSSSSK.",".KKKKKKKKKKKKKK."]},
  {id:'jetp',name:'JETPACK',cost:60,y:9,behind:1,rows:["RR............RR","YY............YY","RR............RR"]},
- {id:'rscarf',name:'RAINBOW SCARF',cost:BOX,y:10,rows:["..RYYGGBBVVRYG..","..........RY...."]},
- {id:'bee',name:'BEE SUIT',cost:BOX,y:9,rows:["..YYKYYKYYKYY...","..KKYYKKYYKKY...","..YYKYYKYYKYY..."]});
+ {id:'rscarf',name:'RAINBOW SCARF',cost:2500,box:1,y:10,rows:["..RYYGGBBVVRYG..","..........RY...."]},
+ {id:'bee',name:'BEE SUIT',cost:1500,box:1,y:9,rows:["..YYKYYKYYKYY...","..KKYYKKYYKKY...","..YYKYYKYYKYY..."]});
 /* kinds: a different body look in the same pixel style. Rows replace the base grid; fur, hats and outfits still apply. */
 const AKINDS=[
  {id:'',name:'AMINAL'},
@@ -1409,7 +1417,7 @@ function trCheapPrize(){
   THEMES.forEach((t,i)=>{if(!ownTheme(i))pool.push(['th'+i,t[0]])});
   SHIPS.forEach(x=>{if(x.cost&&x.cost<BOX&&!save.own['sh:'+x.id])pool.push(['sh:'+x.id,x.name+' SHIP'])});
   CARS.forEach(x=>{if(x.cost&&x.cost<BOX&&!save.own['car:'+x.id])pool.push(['car:'+x.id,x.name+' CAR'])});
-  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!save.own[S.k+':'+x.id]){pool.push([S.k+':'+x.id,x.name]);if(x.cost>=BOX){pool.push([S.k+':'+x.id,x.name]);pool.push([S.k+':'+x.id,x.name])}}}));
+  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!save.own[S.k+':'+x.id]){pool.push([S.k+':'+x.id,x.name]);if(x.box){pool.push([S.k+':'+x.id,x.name]);pool.push([S.k+':'+x.id,x.name])}}}));
   const kd=giveKindMaybe();if(kd)return ['kind:'+kd.id,kd.name+' KIND'];
   if(!pool.length)return null;return pool[Math.floor(Math.random()*pool.length)]}
 const giveKindMaybe=()=>Math.random()<.4?giveKind(true):null;
@@ -1523,7 +1531,7 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><ellipse cx="26" cy="30" rx="14" ry="11" fill="#ffc23d"/><rect x="18" y="20" width="5" height="20" fill="#2a2132"/><rect x="29" y="20" width="5" height="20" fill="#2a2132"/><ellipse cx="18" cy="16" rx="8" ry="6" fill="#bfe6ff"/><ellipse cx="34" cy="16" rx="8" ry="6" fill="#bfe6ff"/></svg>'},
  {id:'pop',name:'BUBBLE POP',tip:'Pop what floats up. Quick pops build a combo.',hud:'SCORE',end:'POINTS THIS ROUND',
   icon:'<svg viewBox="0 0 52 52"><circle cx="22" cy="30" r="16" fill="#ff5a3c"/><rect x="12" y="20" width="7" height="7" fill="#fff" opacity=".85"/><circle cx="40" cy="14" r="9" fill="#3fd0c0"/><rect x="35" y="9" width="4" height="4" fill="#fff"/></svg>'},
- {id:'odd',lives:3,grace:1500,name:'ODD ONE',tip:'3 wrong taps and the round ends. One tile is a different shade. Find it. It gets harder slowly, and the odd tile glows softly if you get stuck.',hud:'FOUND',end:'ODD TILES FOUND',
+ {id:'odd',lives:2,cap:2,grace:1500,name:'ODD ONE',tip:'2 wrong taps and the round ends. Get 10 right in a row to win a life back. One tile is a different shade. Find it. The shades get closer and closer. If you get stuck early on, the odd tile glows softly.',hud:'FOUND',end:'ODD TILES FOUND',
   icon:'<svg viewBox="0 0 52 52"><rect x="4" y="4" width="20" height="20" rx="3" fill="#0b8e86"/><rect x="28" y="4" width="20" height="20" rx="3" fill="#0b8e86"/><rect x="4" y="28" width="20" height="20" rx="3" fill="#0b8e86"/><rect x="28" y="28" width="20" height="20" rx="3" fill="#3fd0c0"/></svg>'},
  {id:'dash',name:'NUMBER DASH',tip:'Tap 1 to 16 in order. Lowest time wins.',low:true,hud:'TIME',end:'SECONDS TO TAP ALL 16',
   icon:'<svg viewBox="0 0 52 52"><rect x="3" y="3" width="46" height="46" rx="6" fill="#ffc23d"/><text x="26" y="33" text-anchor="middle" font-family="&quot;Press Start 2P&quot;,monospace" font-size="13" fill="#2a1712">123</text></svg>'},
@@ -1777,20 +1785,33 @@ const SHOPS=[
  {k:'snd',title:'SOUND PACKS',list:SOUNDS,f:'pack',pv:sndPV},
  {k:'mu',title:'BONUS MUSIC',list:MUS,f:'track',pv:muPV}];
 const MYST=60;
+/* 7.2.1: every kind of Aminal has a price, from the easy CAT up to the UNICORN. All of them can still be found for free in the games */
+const KPRICE={cat:100,dog:250,bun:500,fox:1000,bear:2000,pan:3500,frog:5000,peng:7500,owl:10000,dino:15000,uni:20000};
+/* a big price (500 or more) asks for a second tap within 4 seconds, so nobody spends a pile of tickets by accident */
+function sureTap(b,cost){if(cost<500||b.dataset.sure)return true;const l=b.querySelector('b');b.dataset.sure='1';l.textContent='TAP AGAIN TO BUY';blip(660,.06);setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;l.textContent=cost+' TICKETS'}},4000);return false}
+/* hints for a kind that is not found yet. Each tap on a ? gives the next one, and one names a real game he visits */
+let hintN=0;
+function kindHint(id){
+  if(id==='uni'){const need=8-Object.keys(save.kinds||{}).length;return need>0?'I AM RARE. FIND '+need+' MORE KIND'+(need>1?'S':'')+' FIRST':'I AM READY. LOOK FOR ME IN THE GAMES'}
+  const ok=MODES.filter(m=>!m.noscore&&!NOAMI.has(m.id)&&save.best[m.id]!=null);
+  if(!ok.length)return 'PLAY A GAME TO GET A BEST SCORE FIRST';
+  const g=ok[Math.floor(Math.random()*ok.length)].name;
+  return ['TRY '+g+' AND WATCH THE TOP','PLAY FOR ABOUT A MINUTE. SOMEONE WILL PEEK IN','A FULL FREE BOX MAY HIDE ONE','SEE A GLOW AT THE TOP? TAP IT'][hintN++%4]}
 const AMI_CAP=0;
 function mystery(){
   const pool=[];
   THEMES.forEach((t,i)=>{if(!ownTheme(i))pool.push(['th'+i,t[0]])});
   SHIPS.forEach(x=>{if(x.cost&&!save.own['sh:'+x.id])pool.push(['sh:'+x.id,x.name+' SHIP'])});
   CARS.forEach(x=>{if(x.cost&&!save.own['car:'+x.id])pool.push(['car:'+x.id,x.name+' CAR'])});
-  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&x.cost<BOX&&!save.own[S.k+':'+x.id])pool.push([S.k+':'+x.id,x.name])}));
+  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!x.box&&!save.own[S.k+':'+x.id])pool.push([S.k+':'+x.id,x.name])}));
   if(!pool.length)return null;const w=pool[Math.floor(Math.random()*pool.length)];save.own[w[0]]=1;return w[1]}
 function drawShop(){
-  const st=(own,use,cost)=>use?['use','IN USE']:own?['','USE']:cost>=BOX?['lock','BOX PRIZE']:save.tix>=cost?['can',cost+' TICKETS']:['lock',cost+' TICKETS'];
+  const st=(own,use,cost)=>use?['use','IN USE']:own?['','USE']:save.tix>=cost?['can',cost+' TICKETS']:['lock',cost+' TICKETS'];
   const item=(key,name,pv,own,use,cost)=>{const [c,t]=st(own,use,cost);return `<button class="prize ${c}" data-k="${key}">${pv}<span>${esc(name)}</span><b>${t}</b></button>`};
   $('shop').innerHTML=`<div class="tixline">${TIX}<span>${save.tix}</span></div>
    <p class="newsintro">Every round earns tickets: 3 a round, 5 more for a personal best and 10 more for a new top score. Arcade runs earn more the further you get.</p>
    <div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${MYST} TICKETS</b></button><p class="mysnote">A random prize you don't have yet.</p></div>
+   <div class="sec">KINDS OF AMINAL</div><div class="pgrid">${AKINDS.filter(k=>k.id).map(k=>item('kd:'+k.id,k.name,`<span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span>`,akFound(k.id),curKind().id===k.id,KPRICE[k.id])).join('')}</div>
    <div class="sec">THEMES</div><div class="pgrid">${THEMES.map((t,i)=>item('th:'+i,t[0],`<span class="sw${i===RBTH?' rbsw':''}" style="filter:${t[1]||'none'}"></span>`,ownTheme(i),(save.theme|0)===i,t[2]||0)).join('')}</div>
    <div class="sec">SHIP COLORS: METEOR DODGE</div><div class="pgrid">${SHIPS.map(x=>item('sh:'+x.id,x.name,`<span class="pv">${shipPV(x.c)}</span>`,!x.cost||!!save.own['sh:'+x.id],shipColor()===x.c,x.cost)).join('')}</div>
    <div class="sec">CAR SKINS: LANE DODGE, HILL HOPPER, DRIFT TRACK</div><div class="pgrid">${CARS.map(x=>item('car:'+x.id,x.name,`<span class="pv">${carPV(x)}</span>`,!x.cost||!!save.own['car:'+x.id],carSkin()===x,x.cost)).join('')}</div>
@@ -1799,14 +1820,22 @@ function drawShop(){
 $('shop').addEventListener('click',e=>{
   const b=e.target.closest('.prize');if(!b)return;
   const [kind,id]=b.dataset.k.split(':');let name,cost,own,key;
+  if(kind==='kd'){
+    const k=AKINDS.find(v=>v.id===id),price=KPRICE[id];
+    if(!akFound(id)){
+      if(save.tix<price){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(price-save.tix)+' MORE';return}
+      if(!sureTap(b,price))return;
+      save.tix-=price;ST.spent=(ST.spent|0)+price;(save.kinds=save.kinds||{})[id]=1;jingle();banner('NEW KIND: '+k.name+'!');const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
+    save.akind=save.akind===id?'':id;blip(700,.06);store();mascDraw();drawShop();checkBadges();return}
   if(kind==='mys'){
     if(save.tix<MYST){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(MYST-save.tix)+' MORE';return}
     const before=save.tix;save.tix-=MYST;const got=mystery();
-    if(!got){save.tix=before+40;banner('YOU OWN EVERYTHING! +40 TICKETS')}else{ST.spent=(ST.spent|0)+MYST;ST.mystery=(ST.mystery|0)+1;banner('MYSTERY PRIZE: '+got+'!')}
+    if(!got){save.tix=before;banner('YOU OWN EVERYTHING IN THE BOX! NO TICKETS SPENT')}else{ST.spent=(ST.spent|0)+MYST;ST.mystery=(ST.mystery|0)+1;banner('MYSTERY PRIZE: '+got+'!')}
     jingle();const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>burstAt(r.left+r.width/2,r.top),200);store();drawShop();checkBadges();return}
   const S=SHOPS.find(v=>v.k===kind);
   if(S){const x=S.list.find(v=>v.id===id);name=x.name;cost=x.cost;key=kind+':'+id;own=!cost||!!save.own[key];
-    if(!own){if(cost>=BOX){blip(220,.12,'triangle');banner('BOX PRIZE: wait for a FULL box');return}if(save.tix<cost){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(cost-save.tix)+' MORE';return}
+    if(!own){if(save.tix<cost){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(cost-save.tix)+' MORE';return}
+      if(!sureTap(b,cost))return;
       save.tix-=cost;ST.spent=(ST.spent|0)+cost;save.own[key]=1;jingle();banner('UNLOCKED: '+name);const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
     save[S.f]=id;
     if(kind==='mu')save.song=id?'mu:'+id:'match';
@@ -2132,7 +2161,7 @@ function open(id){
       onTick:st=>{if(!m.low)$('hv1').textContent=st.score},
       onEnd:(st,c,left,el)=>{if(m.cu){const done=st.count>=m.cu.n;let v=st.score;if(done){const sr=cuStars(m,el),bn=cuBonus(sr);v+=bn;$('hv1').textContent=v;FXJ.great(cuStr(sr)+' +'+bn);toast(cuFmt(el)+'  '+cuStr(sr),1600);ST.cu=ST.cu||{};const b=ST.cu[m.id];if(!b||sr>b.s||(sr===b.s&&el<b.t))ST.cu[m.id]={t:Math.round(el*10)/10,s:sr};store()}else toast('GOOD TRY!',900);timers.push(setTimeout(()=>finish(m,v,m.end),done?1700:300));return}const v=m.low?+el.toFixed(2):st.score;if(m.low)$('hv1').textContent=v.toFixed(2);timers.push(setTimeout(()=>finish(m,v,m.end),300))}};
       if(m.lives&&(id!=='derby'||ST.lgMode==='derby')){let lv=m.lives;const bar=document.createElement('div');bar.className='stagebar livebar';const drawL=()=>{bar.innerHTML=heartsN(lv,m.lives)};drawL();
-        const GR=m.grace||0;let gU=0,earnN=0,lastC=0;o.miss=()=>{if(!G.live||lv<=0)return;const t=performance.now();if(t<gU)return;if(GR){gU=t+GR;bar.classList.add('gr');setTimeout(()=>bar.classList.remove('gr'),GR)}lv--;drawL();FXJ.bad();buzz([20,40,20]);if(lv<=0){sadTone();toast('OUT OF LIVES',1100);timers.push(setTimeout(()=>o.done&&o.done(),900))}};o.life=()=>{if(!G.live||lv<=0||lv>=LIFE_CAP)return false;lv++;drawL();lifePop(lv>m.lives);return true};if(m.earn){const oT=o.onTick;o.onTick=st=>{oT&&oT(st);const c=st.count|0;if(c>lastC){earnN+=c-lastC;if(earnN>=m.earn){earnN=0;o.life()}}lastC=c}}
+        const GR=m.grace||0;let gU=0,earnN=0,lastC=0;o.miss=()=>{if(!G.live||lv<=0)return;const t=performance.now();if(t<gU)return;if(GR){gU=t+GR;bar.classList.add('gr');setTimeout(()=>bar.classList.remove('gr'),GR)}lv--;drawL();FXJ.bad();buzz([20,40,20]);if(lv<=0){sadTone();toast('OUT OF LIVES',1100);timers.push(setTimeout(()=>o.done&&o.done(),900))}};o.life=()=>{if(!G.live||lv<=0||lv>=(m.cap||LIFE_CAP))return false;lv++;drawL();lifePop(lv>m.lives);return true};if(m.earn){const oT=o.onTick;o.onTick=st=>{oT&&oT(st);const c=st.count|0;if(c>lastC){earnN+=c-lastC;if(earnN>=m.earn){earnN=0;o.life()}}lastC=c}}
         play(id,o);$('stage').appendChild(bar);}
       else if(m.cu){play(id,o);const t0=now(),bar=document.createElement('div');bar.className='stagebar cubar';bar.setAttribute('role','timer');$('stage').appendChild(bar);let cnt=0;const prev=o.onTick;o.onTick=st=>{prev&&prev(st);cnt=st.count|0};const dr=()=>{bar.innerHTML='<span>TIME '+cuFmt((now()-t0)/1000)+'</span><span>'+m.cu.unit+' '+Math.min(m.cu.n,cnt+1)+' OF '+m.cu.n+'</span>'};dr();timers.push(setInterval(dr,250))}
       else play(id,o);
@@ -2147,7 +2176,7 @@ const RULES={
  hungy:['No limit. Most runs last 20 seconds to 2 minutes','3. Eating 10 snacks wins a heart back. Hearts give a life back, and bonus lives stack up to 6','Meters you run. Tickets come from the tickets you grab and from distance. Rides and zones add surprises','You lose all 3 hearts'],
  daily:['Each stage has its own clock','3','Clear stages for points. Faster clears score more','You fail 3 stages'],
  pop:['30 s','none','Points for each bubble. Quick pops build a combo','The 30 seconds run out'],
- odd:['No limit','3. A wrong tap gives a short safe moment. No lives come back','1 point for each odd tile you find. Fast finds in a row add a combo bonus','You tap 3 wrong tiles'],
+ odd:['No limit','2. A wrong tap gives a short safe moment. 10 right in a row wins a lost life back','1 point for each odd tile you find. Fast finds in a row add a combo bonus','You run out of lives'],
  dash:['Stopwatch, no limit','none','Your time. The lowest time wins','You tap all 16 numbers'],
  snap:['No limit','5. A miss gives a short safe moment. Earn bonus lives: every 8 hits wins one, up to 9','Points for each tap in the gold zone. The middle earns more','You miss the gold zone 5 times'],
  pairs:['Stopwatch, no limit','none','Your time. The lowest time wins','You match all 8 pairs'],
@@ -2359,13 +2388,16 @@ function pop(o){
 
 /* ---------- Odd one v1.1: gentler ramp, floor of 9, slow grid growth, help pulse, combo ---------- */
 /*@@ODD-BEGIN@@*/
-const oddGap=k=>Math.max(9,24-k*.6);
+/* v1.4: how much lighter or darker the odd tile is, in %. 22 at the start, 9 after 20 finds, then down to 4 after 45 finds */
+const oddGap=k=>k<20?22-k*.65:Math.max(4,9-(k-20)*.2);
 /* 7.0.9: the grid keeps growing, up to 8 by 8 on a phone and 9 by 9 on a wider screen, so long rounds get harder */
 const oddSize=(k,narrow)=>Math.min(narrow?8:9,2+Math.floor(k/5));
-const oddSatShift=k=>k<8?0:Math.min(14,(k-8)*1.2);
+/* a small change in color strength on top. It shrinks too, so it never gives the odd tile away */
+const oddSatShift=k=>k<8?0:k<20?Math.min(8,(k-8)*.8):Math.max(3,8-(k-20)*.2);
+const ODD_HELP=25; /* the soft glow helps for the first 25 finds only */
 /*@@ODD-END@@*/
 function odd(o){
-  const g=$('grid');let count=0,idle=0,combo=0,lastT=performance.now(),oddEl=null;
+  const g=$('grid');let count=0,idle=0,combo=0,row=0,lastT=performance.now(),oddEl=null;
   const narrow=()=>(window.innerWidth||400)<400;
   function level(){
     const k=o.diff+count,n=oddSize(k,narrow());
@@ -2375,17 +2407,17 @@ function odd(o){
     let h='';for(let i=0;i<n*n;i++){const isO=i===oddI;h+=`<button class="tile" data-i="${i}" aria-label="Tile ${i+1}" style="background:hsl(${hue} ${isO?Math.max(25,Math.min(90,sat+ss)):sat}% ${isO?light+dir*diff:light}%)"></button>`}
     g.innerHTML=h;g.dataset.odd=oddI;oddEl=g.children[oddI];idle=0;lastT=performance.now();
   }
-  const tm=setInterval(()=>{if(!G.live)return;idle=(performance.now()-lastT)/1000;if(idle>=8&&oddEl&&!oddEl.classList.contains('breathe'))oddEl.classList.add('breathe')},500);
+  const tm=setInterval(()=>{if(!G.live)return;idle=(performance.now()-lastT)/1000;if(idle>=8&&count<ODD_HELP&&oddEl&&!oddEl.classList.contains('breathe'))oddEl.classList.add('breathe')},500);
   timers.push(tm);
   g.onpointerdown=e=>{
     const t=e.target.closest('.tile');if(!t||!G.live)return;
     if(+t.dataset.i===+g.dataset.odd){
       const fast=(performance.now()-lastT)<2500;combo=fast?combo+1:0;count++;blip(500+Math.min(count,30)*25,.07);buzz(10);
       let bonus=0;if(combo>=3&&combo%3===0){bonus=Math.min(5,combo/3);save.tix+=bonus;popText(fxSize().width/2,70,'COMBO x'+combo+' +'+bonus,'#ffc23d',12)}
-      o.tick({score:count,count});
+      o.tick({score:count,count});row++;if(row===10){row=0;o.life&&o.life()}
       if(count%10===0){FXJ.great('GREAT EYES! '+count)}
       if(G.live)level()}
-    else{combo=0;t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');blip(160,.08,'triangle',.05);o.miss&&o.miss()}
+    else{combo=0;row=0;t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');blip(160,.08,'triangle',.05);o.miss&&o.miss()}
   };
   level();
   return {get:()=>({score:count,count})};
@@ -4957,9 +4989,9 @@ function drawRoom(){
   const own=(S,x)=>!x.cost||!!save.own[S.k+':'+x.id];
   let grid='';
   if(rmTab==='kind'){
-    grid=`<div class="kshelf">${AKINDS.map(k=>{const f=akFound(k.id),use=curKind().id===k.id;return `<button class="ktile ${f?(use?'use':''):'unk'}" data-kind="${k.id}" aria-label="${f?esc(k.name):'Not found yet'}"><span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('',{kind:k.id})}</svg></span><b>${f?esc(k.name):'?'}</b></button>`}).join('')}</div><p class="newsintro">Tap the little Aminal that shows up in the games to find new kinds. ${Object.keys(save.kinds||{}).length+1} of ${AKINDS.length} found.</p>`}
+    grid=`<p class="newsintro">HOW TO FIND THEM: play a game where you have a best score. After about a minute, a little Aminal peeks in at the top. Tap him! He skips the sports games, the toys and the runs. Tap a ? for a hint, or buy them in PRIZES. ${Object.keys(save.kinds||{}).length+1} of ${AKINDS.length} found.</p><div class="kshelf">${AKINDS.map(k=>{const f=akFound(k.id),use=curKind().id===k.id;return `<button class="ktile ${f?(use?'use':''):'unk'}" data-kind="${k.id}" aria-label="${f?esc(k.name):'Not found yet'}"><span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span><b>${f?esc(k.name):'?'}</b></button>`}).join('')}</div>`}
   else{const S=SHOPS.find(v=>v.k===rmTab),cur=pickOwn(S.list,S.k,save[S.f]);
-    grid=`<div class="pgrid">${S.list.map(x=>{const o=own(S,x),use=cur===x;return `<button class="prize ${use?'use':o?'':'lock'}" data-eq="${S.k}:${x.id}"><span class="pv ${o?'':'sil'}">${S.pv(x)}</span><span>${esc(x.name)}</span><b>${use?'WEARING':o?'WEAR':x.cost>=BOX?'BOX PRIZE':x.cost+' TICKETS'}</b></button>`}).join('')}</div>`}
+    grid=`<div class="pgrid">${S.list.map(x=>{const o=own(S,x),use=cur===x;return `<button class="prize ${use?'use':o?'':'lock'}" data-eq="${S.k}:${x.id}"><span class="pv ${o?'':'sil'}">${S.pv(x)}</span><span>${esc(x.name)}</span><b>${use?'WEARING':o?'WEAR':x.cost+' TICKETS'}</b></button>`}).join('')}</div>`}
   el.innerHTML=`<div class="rmstage"><svg id="rmsvg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-label="Your Aminal">${mascSVG('happy')}</svg><div class="rmsay" id="rmsay"></div></div>
    <p class="amicol">AMINALS COLLECTED: ${save.amiN|0}</p>
    <div class="rmrow"><button class="big-btn" id="rmrand">RANDOM OUTFIT</button><button class="big-btn" id="rmsnap">SNAPSHOT</button></div>
@@ -4973,7 +5005,7 @@ $('aminalroom').addEventListener('click',e=>{
     if(!x.cost||save.own[k+':'+id]){save[S.f]=id;store();blip(700,.06);drawRoom();mascDraw();rmSay('LOOKING GOOD!')}
     else{blip(220,.1,'triangle');show('shop');setTimeout(()=>{const b=document.querySelector('#shop [data-k="'+k+':'+id+'"]');if(b){b.scrollIntoView({block:'center'});b.classList.add('flash')}},80)}return}
   const kd=e.target.closest('[data-kind]');
-  if(kd){const id=kd.dataset.kind;if(akFound(id)){save.akind=id;store();blip(700,.06);drawRoom();mascDraw();rmSay('NEW LOOK!')}else{blip(220,.1,'triangle');rmSay('NOT FOUND YET')}return}
+  if(kd){const id=kd.dataset.kind;if(akFound(id)){save.akind=id;store();blip(700,.06);drawRoom();mascDraw();rmSay('NEW LOOK!')}else{blip(440,.08,'triangle');const h=kindHint(id);rmSay(h);if(bq.length){bq.length=1;bq[0]=h;$('banner').textContent=h}else banner(h)}return}
   if(e.target.closest('#rmrand')){const pick=(S)=>{const l=S.list.filter(x=>!x.cost||save.own[S.k+':'+x.id]);return l[Math.floor(Math.random()*l.length)]};
     SHOPS.slice(0,3).forEach(S=>{save[S.f]=pick(S).id});store();blip(800,.06);drawRoom();mascDraw();rmSay('SURPRISE!')}
   if(e.target.closest('#rmsnap')){
@@ -5032,7 +5064,7 @@ function bossWin(){
   d.innerHTML=`<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('happy')}</svg><svg class="bnr" viewBox="0 0 12 14" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="14" fill="#8c5426"/><rect x="2" y="1" width="9" height="7" fill="#d33b2b" stroke="#120e16" stroke-width=".6"/><rect x="4" y="3" width="5" height="1" fill="#ffe066"/><rect x="4" y="5" width="3" height="1" fill="#ffe066"/></svg><span>BOSS DOWN!</span>`;
   st.appendChild(d);setTimeout(()=>d.remove(),2400);bannerDrop()}
 
-const GAME_V={hungy:'2.1',derby:'2.1',kick:'1.2',golf:'1.1',puck:'1.2',odd:'1.3',math:'1.0',bee:'1.0',drift:'2.1',driftroad:'2.1',snap:'1.1',aim:'1.1',rope:'1.1',hoops:'1.1',catch:'1.1',maze:'1.1',words:'1.1'};
+const GAME_V={hungy:'2.1',derby:'2.1',kick:'1.2',golf:'1.1',puck:'1.2',odd:'1.4',math:'1.0',bee:'1.0',drift:'2.1',driftroad:'2.1',snap:'1.1',aim:'1.1',rope:'1.1',hoops:'1.1',catch:'1.1',maze:'1.1',words:'1.1'};
 const gvOf=id=>GAME_V[id]||'1.0';
 function verMigrate(){if(!save.ver||typeof save.ver!=='object')save.ver={};if(!save.verMsg||typeof save.verMsg!=='object')save.verMsg={};let ch=false;Object.keys(GAME_V).forEach(id=>{const v=GAME_V[id];if(v==='1.0')return;const pv=save.ver[id]||'1.0';if(pv===v)return;let had=false;if(save.best[id]!=null){save.best[id+'@'+pv]=save.best[id];delete save.best[id];had=true}if(Array.isArray(save.hi[id])){if(save.hi[id].length)had=true;save.hi[id+'@'+pv]=save.hi[id];delete save.hi[id]}if(id==='hungy'){if(ST.hBest){ST['hBest@'+pv]=ST.hBest;ST.hBest=0;had=true}if(ST.hungyBest){ST['hungyBest@'+pv]=ST.hungyBest;ST.hungyBest=0;had=true}}save.ver[id]=v;if(had)save.verMsg[id]=1;ch=true});if(ch)store()}
 verMigrate();
