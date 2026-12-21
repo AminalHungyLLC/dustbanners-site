@@ -775,8 +775,10 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.0.2',date:'DEC 20, 2026',lead:'QUIET COIN',items:[
+   'Fixed the coin sound on the menu. It played over and over. Now it plays only when the car grabs the coin',
+   'Arcade 7.0 is the big one. Tap VERSION 7.0 below to see everything that is new']},
  {v:'7.0.1',date:'DEC 20, 2026',lead:'A SMALL TIDY-UP',items:[
-   'Arcade 7.0 is the big one. Tap VERSION 7.0 below to see everything that is new',
    'RIPPLES is now an air table: it holds 256 bits of confetti, added 32 bits at a time, and little air hockey holes puff the confetti loose when it piles up or sticks to a wall',
    'No more empty spots in the game menu: the last game in LEARN and in PUZZLE AND MEMORY now fills the whole row',
    'The top Aminal Hungy time badge is now BIG FEAST: last 2 and a half minutes. Five minutes was too far away']},
@@ -5258,7 +5260,8 @@ function driftCard(c){
 }
 /* logo coin grab: a tiny blip when SOUND is on */
 (function(){const cr=document.querySelector('.coinrun');if(!cr)return;
-  const arm=()=>setTimeout(()=>{try{if(!document.hidden&&$('menu').classList.contains('on')&&save.sound)blip(1250,.05,'square',.04)}catch(e){}},15450);
+  /* 7.0.2: only the coin's own 21 s loop arms the blip. The spinning coin inside fires its own events every 1.3 s, and those bubbled up here */
+  let armT=0;const arm=e=>{if(e&&(e.target!==cr||e.animationName!=='coinrun'))return;clearTimeout(armT);armT=setTimeout(()=>{try{if(!document.hidden&&$('menu').classList.contains('on')&&save.sound)blip(1250,.05,'square',.04)}catch(e){}},15450)};
   cr.addEventListener('animationstart',arm);cr.addEventListener('animationiteration',arm);
 })();
 const GAMES={pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,golf,bowl,puck,wrap,talk,ripple,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
