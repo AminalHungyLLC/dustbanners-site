@@ -553,6 +553,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 @keyframes dusty{from{background-position:0 0}to{background-position:100% 0}}
 #app[data-th=space] #menu.on::before{background-image:radial-gradient(1.6px 1.6px at 22px 30px,#fff 55%,transparent 60%),radial-gradient(1.4px 1.4px at 90px 80px,#cfe0ff 55%,transparent 60%),radial-gradient(2px 2px at 140px 20px,#fff 55%,transparent 60%),radial-gradient(1.4px 1.4px at 60px 150px,#ffe9b0 55%,transparent 60%);background-size:170px 180px;opacity:.8;animation:twink 4s ease-in-out infinite alternate}
 @keyframes twink{from{opacity:.35}to{opacity:.85}}
+/* 7.2: BEAT MAKER */
+.beat{display:grid;gap:10px;width:100%;align-content:start}
+.bmg{display:grid;grid-template-columns:38px repeat(8,minmax(0,1fr));gap:4px}
+.bmg i{font:8px/1.2 var(--px);color:var(--soft);display:flex;align-items:center;font-style:normal}
+.bmt{min-height:clamp(30px,4.6vh,46px);border-radius:6px;border:2px solid var(--line);background:var(--panel2);padding:0;touch-action:manipulation}
+.bmt.b4{background:#3a2f44}
+.bmt.on{background:var(--c);border-color:#fff}
+.bmt.now{outline:2px solid #fff;outline-offset:-1px}
+.bmt.on.now{transform:scale(1.12)}
+.bmr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bmr button{min-height:48px;border-radius:8px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:10px/1.5 var(--px);padding:4px 2px}
+.bmr button b{display:block;color:var(--gold);font-weight:400}
+.bmr .bmplay{background:var(--teal);color:#0d2422;border-color:#1f8a7e;font-size:13px}
+.bmr button:focus-visible,.bmt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bmt.on.now{transform:none}}
 /* 7.1: still patterns for the two new themes. Nothing blinks */
 #app[data-th=chrome] #menu.on::before,#app[data-th=glow] #menu.on::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:4}
 #app[data-th=chrome] #menu.on::before{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 70px,rgba(255,255,255,.07) 90px,rgba(255,255,255,0) 110px 160px)}
@@ -819,6 +834,11 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.2.0',date:'DEC 21, 2026',lead:'BEAT MAKER',items:[
+   'New toy: BEAT MAKER. Tap squares to make your own song, then press PLAY',
+   'Change the MOOD, the SPEED and the VOICE, or tap SURPRISE ME for a new beat',
+   'Your beat is saved for next time',
+   'New badge: BAND LEADER']},
  {v:'7.1.0',date:'DEC 21, 2026',lead:'TWO NEW THEMES',items:[
    'CHROME HEART theme: shiny pink chrome, with a dark dance song',
    'GLOW STICK theme: bright party colors, with a fast song',
@@ -1262,7 +1282,7 @@ function musicTick(){
     mus.next+=sp;mus.step++;
   }
 }
-function musicStart(){if(!save.music||mus.timer||document.hidden||PAUSED)return;try{if(!ac)ac=new AC();ac.resume();mus.next=ac.currentTime+.05;mus.timer=setInterval(musicTick,40);musicTick()}catch(e){}}
+function musicStart(){if(mus.hold||!save.music||mus.timer||document.hidden||PAUSED)return;try{if(!ac)ac=new AC();ac.resume();mus.next=ac.currentTime+.05;mus.timer=setInterval(musicTick,40);musicTick()}catch(e){}}
 function musicStop(){clearInterval(mus.timer);mus.timer=0}
 function musicSong(i){if(mus.song!==i){mus.song=i;mus.step=0}}
 function drawMus(){const b=$('musbtn');b.innerHTML='MUSIC<b>'+(save.music?'ON':'OFF')+'</b>';b.setAttribute('aria-pressed',!!save.music)}
@@ -1561,6 +1581,8 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><rect x="10" y="2" width="32" height="48" fill="#d9a066"/><g stroke="#120e16" stroke-width="2"><ellipse cx="20" cy="10" rx="4" ry="5" fill="#fff"/><ellipse cx="32" cy="10" rx="4" ry="5" fill="#fff"/><ellipse cx="26" cy="18" rx="4" ry="5" fill="#fff"/></g><circle cx="26" cy="40" r="8" fill="#7a5cff" stroke="#120e16" stroke-width="2.5"/></svg>'},
  {id:'puck',lives:5,grace:800,earn:5,name:'PUCK SHOT',tip:'5 lives. Earn bonus lives: 5 goals win one. Swipe to slide the puck past the defenders and the goalie into the net.',hud:'SCORE',end:'GOAL POINTS',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" fill="#e9f5fb"/><path d="M14 14 V4 H38 V14" fill="none" stroke="#d33" stroke-width="3"/><rect x="0" y="25" width="52" height="3" fill="#d33"/><rect x="28" y="18" width="16" height="12" fill="#ff3b3b" stroke="#120e16" stroke-width="2"/><ellipse cx="18" cy="42" rx="8" ry="5" fill="#120e16" stroke="#7a8a9a" stroke-width="2"/></svg>'},
+ {id:'beat',name:'BEAT MAKER',noscore:true,noworld:true,hud:'LOOPS',tip:'No score. Tap squares to make your own song, then press PLAY.',
+  icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="5" fill="#2a2132" stroke="#120e16" stroke-width="2"/><g stroke="#120e16" stroke-width="1.5"><rect x="7" y="8" width="8" height="8" fill="#ff7ad9"/><rect x="17" y="8" width="8" height="8" fill="#54455f"/><rect x="27" y="8" width="8" height="8" fill="#54455f"/><rect x="37" y="8" width="8" height="8" fill="#ff7ad9"/><rect x="7" y="22" width="8" height="8" fill="#54455f"/><rect x="17" y="22" width="8" height="8" fill="#ffc23d"/><rect x="27" y="22" width="8" height="8" fill="#ffc23d"/><rect x="37" y="22" width="8" height="8" fill="#54455f"/><rect x="7" y="36" width="8" height="8" fill="#3fd0c0"/><rect x="17" y="36" width="8" height="8" fill="#54455f"/><rect x="27" y="36" width="8" height="8" fill="#3fd0c0"/><rect x="37" y="36" width="8" height="8" fill="#54455f"/></g></svg>'},
  {id:'wrap',name:'BUBBLE WRAP',noscore:true,hud:'POPS',tip:'No score. An endless sheet of bubbles to pop.',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="4" fill="#2a2132"/><circle cx="14" cy="14" r="7" fill="#b9e6ff" opacity=".8"/><circle cx="38" cy="14" r="7" fill="#b9e6ff" opacity=".8"/><circle cx="14" cy="38" r="7" fill="#b9e6ff" opacity=".8"/><circle cx="38" cy="38" r="7" fill="none" stroke="#b9e6ff" stroke-width="2" opacity=".6"/></svg>'},
  {id:'talk',name:'WORD BOARD',noscore:true,hud:'TAPS',tip:'No score. Tap a funny word and your device says it out loud.',
@@ -1578,7 +1600,7 @@ const CATS=[
  ['PUZZLE AND MEMORY',['odd','dash','pairs','flip','echo','maze','slide']],
  ['DRIVING AND FLYING',['lanes','hills','drift','plane','boat','lander']],
  ['SPORTS',['hoops','kick','derby','golf','bowl','puck']],
- ['TOYS',['talk','ripple','wrap']]];
+ ['TOYS',['talk','ripple','wrap','beat']]];
 const MID=id=>ALL.find(x=>x.id===id);
 const fmt=(m,s)=>m.low?Number(s).toFixed(2)+'s':String(s);
 
@@ -1873,6 +1895,7 @@ const BADGES=[
  ['hats','HAT RACK','Own every hat',()=>HATS.every(x=>!x.cost||save.own['hat:'+x.id])],
  ['dress','DRESSED UP','Put a hat or outfit on Aminal',()=>!!(curHat()||curFit())],
  ['paint','DECORATOR','Own every theme',()=>THEMES.every((t,i)=>ownTheme(i))],
+ ['band','BAND LEADER','Let your beat loop 10 times in BEAT MAKER',()=>(save.beatLoops|0)>=10],
  ['rbow','OVER THE RAINBOW','Own every rainbow prize',()=>!!(save.own['ball:rainbow']&&save.own['fur:rainbow']&&save.own['tr:rainbow']&&save.own['th'+RBTH])],
  ['mys','SURPRISE!','Open a mystery box',()=>(ST.mystery|0)>=1],
  ['spend','BIG SPENDER','Spend 500 tickets',()=>(ST.spent|0)>=500],
@@ -2022,7 +2045,7 @@ const ro=new ResizeObserver(()=>{if($('play').classList.contains('on'))fit()});r
 
 const G={live:false};
 let raf=0,timers=[],keyHandler=null,arc=null;
-function clearStage(){if(PAUSED){pausedTotal+=performance.now()-pausedAt;PAUSED=false;musicStart()}held=[];cancelAnimationFrame(raf);timers.forEach(h=>{clearInterval(h);clearTimeout(h)});timers=[];G.live=false;
+function clearStage(){if(mus.hold){mus.hold=false;musicStart()}if(PAUSED){pausedTotal+=performance.now()-pausedAt;PAUSED=false;musicStart()}held=[];cancelAnimationFrame(raf);timers.forEach(h=>{clearInterval(h);clearTimeout(h)});timers=[];G.live=false;
   cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;document.querySelectorAll('.stagebar').forEach(b=>b.remove());$('grid').innerHTML='';$('grid').onpointerdown=null;$('grid').onclick=null;$('grid').removeAttribute('style');cx.clearRect(0,0,W,H);$('bar').style.visibility='hidden'}
 function stopAll(){if(curId&&playStart){const d=(now()-playStart)/1000;ST.time+=d;gstat(curId).time+=d;store()}curId=null;playStart=0;clearStage();keyHandler=null;arc=null;rnd=Math.random;$('card').hidden=true;trueCol('')}
 document.addEventListener('keydown',e=>{if(keyHandler)keyHandler(e)});
@@ -4540,6 +4563,59 @@ function wrap(){
   return {get:()=>({score:0,count:0})};
 }
 
+/* ---------- Beat maker (7.2): a toy with no score. 8 rows by 8 steps, played over 4 chords, one chord a bar ---------- */
+const BM_ROWS=[['HIGH','#ff7ad9'],['','#ff8a6b'],['','#ffc23d'],['LOW','#ffe066'],['BASS','#9b7bff'],['KICK','#ff5a3c'],['CLAP','#3fd0c0'],['HAT','#8ad13f']];
+const BM_NAMES=['High note','Middle high note','Middle low note','Low note','Bass','Kick drum','Clap','Hat'];
+const BM_MOODS=[['HAPPY',[48,55,57,53],[0,0,1,0]],['SAD',[45,41,48,43],[1,0,0,0]],['SPOOKY',[40,41,40,38],[1,0,1,1]],['DREAMY',[53,52,50,48],[0,1,1,0]]];
+const BM_SPEEDS=[['SLOW',90],['MEDIUM',114],['FAST',140]];
+const BM_VOICES=[['BEEPY','square',.024],['BUZZY','sawtooth',.018],['SOFT','triangle',.06]];
+/* each number is one row: bit 0 is step 1. A starter beat, so the first PLAY already sounds like a song */
+const BM_START=[8,64,34,17,85,17,68,170];
+function bmLoad(){const b=save.beat,ok=b&&Array.isArray(b.g)&&b.g.length===8;const lim=(v,n)=>{v=v|0;return v>=0&&v<n?v:0};
+  return {g:ok?b.g.map(x=>(x|0)&255):BM_START.slice(),m:lim(b&&b.m,4),s:b&&b.s!=null?lim(b.s,3):1,v:lim(b&&b.v,3)}}
+function clapHit(t){try{if(!noiseBuf)hat(t);if(!noiseBuf)return;[0,.012,.026].forEach(d=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=1700;f.Q.value=1.1;g.gain.setValueAtTime(.07,t+d);s.connect(f).connect(g).connect(ac.destination);s.start(t+d)})}catch(e){}}
+function beat(){
+  const g=$('grid'),B=bmLoad();let on=false,step=0,next=0,q=[],lit=-1,loops=0,counted=false;
+  mus.hold=true;musicStop();
+  g.style.gridTemplateColumns='minmax(0,1fr)';g.style.maxWidth='560px';g.style.alignContent='start';g.style.overflowY='auto';
+  g.innerHTML='<div class="beat"><div class="bmg">'+BM_ROWS.map(([n,c],r)=>'<i aria-hidden="true">'+n+'</i>'+Array.from({length:8},(_,i)=>`<button class="bmt${i%4===0?' b4':''}" style="--c:${c}" data-r="${r}" data-s="${i}" aria-label="${BM_NAMES[r]}, step ${i+1}"></button>`).join('')).join('')
+    +'</div><div class="bmr"><button data-b="surprise">SURPRISE ME</button><button class="bmplay" data-b="play">PLAY</button><button data-b="clear">CLEAR</button><button data-b="m"></button><button data-b="s"></button><button data-b="v"></button></div></div>';
+  const cells=[...g.querySelectorAll('.bmt')],btn=k=>g.querySelector('[data-b='+k+']');
+  const keep=()=>{save.beat={g:B.g.slice(),m:B.m,s:B.s,v:B.v};store()};
+  const draw=()=>{cells.forEach((c,k)=>{const o=!!(B.g[k>>3]>>(k&7)&1);c.classList.toggle('on',o);c.setAttribute('aria-pressed',o)});
+    btn('m').innerHTML='MOOD<b>'+BM_MOODS[B.m][0]+'</b>';btn('s').innerHTML='SPEED<b>'+BM_SPEEDS[B.s][0]+'</b>';btn('v').innerHTML='VOICE<b>'+BM_VOICES[B.v][0]+'</b>';btn('play').textContent=on?'STOP':'PLAY'};
+  const glow=n=>{if(n===lit)return;cells.forEach((c,k)=>c.classList.toggle('now',(k&7)===n));lit=n};
+  const wake=()=>{try{if(!ac)ac=new AC();if(ac.state!=='running')ac.resume();return true}catch(e){return false}};
+  function hit(r,bar,t,sp){
+    if(!save.sound)return;const M=BM_MOODS[B.m],root=M[1][bar],tn=M[2][bar]?[12,7,3,0]:[12,7,4,0],V=BM_VOICES[B.v];
+    if(r<4)tone(midi(root+12+tn[r]),t,sp*.95,V[1],V[2]);
+    else if(r===4)ftone(midi(root-12),t,sp*1.1,'sawtooth',.07,480);
+    else if(r===5)kickDrum(t,.07);else if(r===6)clapHit(t);else nhat(t)}
+  function tick(){
+    if(!on||!ac)return;
+    if(document.hidden||PAUSED){next=0;q=[];glow(-1);return}
+    const sp=60/BM_SPEEDS[B.s][1]/2;if(next<ac.currentTime)next=ac.currentTime+.05;
+    while(next<ac.currentTime+.15){const bar=(step>>3)&3,i=step&7;
+      for(let r=0;r<8;r++)if(B.g[r]>>i&1)hit(r,bar,next,sp);
+      q.push([next,i]);step++;next+=sp;
+      if((step&31)===0){loops++;$('hv1').textContent=loops;save.beatLoops=(save.beatLoops|0)+1;store();checkBadges()}}
+    while(q.length&&q[0][0]<=ac.currentTime)glow(q.shift()[1])}
+  timers.push(setInterval(tick,30));
+  const first=()=>{if(!counted){counted=true;markPlayed()}};
+  g.onclick=e=>{
+    const c=e.target.closest('.bmt');
+    if(c){const r=+c.dataset.r,i=+c.dataset.s;B.g[r]^=1<<i;keep();draw();first();if(!on&&(B.g[r]>>i&1)&&wake())hit(r,0,ac.currentTime+.02,.25);buzz(5);return}
+    const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
+    if(k==='play'){on=!on;step=0;next=0;q=[];glow(-1);if(on){if(!wake()){on=false;toast("THIS DEVICE CAN'T PLAY MUSIC HERE",1400)}else{first();if(!save.sound)toast('SOUND IS OFF. TAP THE SPEAKER UP TOP',2200)}}}
+    else if(k==='clear')B.g=[0,0,0,0,0,0,0,0];
+    else if(k==='surprise'){const R=()=>Math.floor(Math.random()*4),G2=[0,0,0,0];for(let i=0;i<8;i++)if(i===0||Math.random()<.6)G2[R()]|=1<<i;
+      const pick=a=>a[Math.floor(Math.random()*a.length)];B.g=[...G2,pick([85,17,51,119,145]),pick([17,85,81,145]),pick([68,64,196]),pick([170,255,136,238])];B.m=R()}
+    else if(k==='m')B.m=(B.m+1)%4;else if(k==='s')B.s=(B.s+1)%3;else if(k==='v')B.v=(B.v+1)%3;
+    keep();draw()};
+  draw();
+  return {get:()=>({score:0,count:0})};
+}
+
 /* ---------- Word board (tap to hear) ---------- */
 const TALK=[['SILLY SOUNDS','#ffc23d',['Bamboozle','Kerfuffle','Gobbledygook','Hullabaloo','Flibbertigibbet','Skedaddle']],
  ['FOOD','#ff8a6b',['Noodle','Pickle','Meatball','Waffle','Burrito','Spork']],
@@ -5374,7 +5450,7 @@ function driftCard(c){
   let armT=0;const arm=e=>{if(e&&(e.target!==cr||e.animationName!=='coinrun'))return;clearTimeout(armT);armT=setTimeout(()=>{try{if(!document.hidden&&$('menu').classList.contains('on')&&save.sound)blip(1250,.05,'square',.04)}catch(e){}},15450)};
   cr.addEventListener('animationstart',arm);cr.addEventListener('animationiteration',arm);
 })();
-const GAMES={pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,golf,bowl,puck,wrap,talk,ripple,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
+const GAMES={pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,golf,bowl,puck,wrap,talk,ripple,beat,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
 /* ---------- Add to Home Screen (website copy only). No tracking, nothing is sent anywhere. ---------- */
 const a2Standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const a2iOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
