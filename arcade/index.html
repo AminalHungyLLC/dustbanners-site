@@ -604,6 +604,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .goalpanel .lvrow{margin:2px 2px 6px}
 .selsec{margin-top:16px;text-align:center;color:var(--gold)}
 .h6foot{grid-template-columns:1fr 1fr;margin:16px 0 4px}
+.h6foot.h6one{grid-template-columns:1fr}
 .h6foot>*{width:100%;min-height:48px;margin:0}
 .h6foot .news-btn{font-size:10px}
 .hero p:empty{display:none}
@@ -723,7 +724,7 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
       <div class="h6 h6three">
         <button class="big-btn" id="roombtn">YOUR AMINAL</button>
         <button class="big-btn prizes-btn" id="prizebtn" aria-label="Prizes">PRIZES <span id="tixtag"></span></button>
-        <button class="big-btn" id="runbtn">DAILY</button>
+        <button class="big-btn news-btn" id="newsbtn">WHAT'S NEW <span class="ver" id="vertag"></span><span class="newdot" id="newdot" hidden>NEW</span></button>
       </div>
       <div class="h6 h6four">
         <button class="big-btn" id="goalchip" aria-expanded="true" aria-controls="goalpanel">GOALS <span id="goaltag">0/3</span></button>
@@ -740,8 +741,7 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
     <div class="sec selsec">SELECT ANY GAME TO START</div>
     <div class="runs" id="runs"></div>
     <div class="modes" id="modes"></div>
-    <div class="h6 h6foot">
-      <button class="big-btn news-btn" id="newsbtn">WHAT'S NEW <span class="ver" id="vertag"></span><span class="newdot" id="newdot" hidden>NEW</span></button>
+    <div class="h6 h6foot h6one">
       <button class="set-btn" id="a2hsbtn" hidden>ADD TO HOME SCREEN</button>
     </div>
     <div class="foot" id="foot"></div>
@@ -809,6 +809,9 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.0.8',date:'DEC 21, 2026',lead:'NO DOUBLE DAILY',items:[
+   'The DAILY button is gone, because the Daily Challenge is already in the game list',
+   'WHAT\'S NEW took its place, next to PRIZES']},
  {v:'7.0.7',date:'DEC 21, 2026',lead:'SOUND WAKES UP',items:[
    'If you left SOUND or MUSIC on, they now start again with your first tap. No need to switch them off and back on',
    'Phones keep sound quiet until you touch the screen, so the first tap is what wakes it']},
@@ -1698,7 +1701,7 @@ $('hsbtn').addEventListener('click',()=>show('scores'));
 $('newsbtn').addEventListener('click',()=>show('news'));
 $('statsbtn').addEventListener('click',()=>show('stats'));
 $('prizebtn').addEventListener('click',()=>show('shop'));
-$('roombtn').addEventListener('click',()=>show('aminalroom'));$('runbtn').addEventListener('click',()=>open('daily'));
+$('roombtn').addEventListener('click',()=>show('aminalroom'));
 function firstVisit(){return !(save.plays>0)&&!Object.values(ST.games||{}).some(g=>g&&g.plays)}
 function drawStart(){}
 /* 7.0.6: START RANDOM GAME picks any free-play game. The very first tap gives a new player the easy Bubble Pop */
