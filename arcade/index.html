@@ -379,6 +379,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 /* ===== 7.0 additions ===== */
 .hud{position:relative}
 .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+.rowfun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:-12px 0 8px}
+.rowfun .big-btn{margin-top:0;font-size:10px;line-height:1.35;padding:8px 2px;min-height:54px;width:100%;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:3px;text-align:center}
+.rowfun .big-btn span{font-size:9px}
 .row4 .big-btn{font-size:10px;line-height:1.35;padding:8px 2px;min-height:58px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
 .row4 .big-btn span{font-size:9px}
 .hubgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 12px}
@@ -388,7 +391,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #stuff .stuffnote{font:10px/1.5 var(--px);color:var(--soft);padding:8px 14px}
 .gv{display:block;font:9px var(--px);color:var(--soft);margin:-4px 0 8px;letter-spacing:.5px}
 .lgopt,.lgrow button{font:10px var(--px)}
-.lgrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.lgopt{width:100%;max-width:340px}
+.lgrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.lgrow>span{grid-column:1/-1;text-align:center;font:9px/1.5 var(--px);color:var(--soft)}
+.lgrow>small{grid-column:1/-1;text-align:center;line-height:1.6}
+.lgrow button{width:100%;line-height:1.4}
+.lgrow button[data-lg^=unlock]{grid-column:1/-1}
 .lgrow button{padding:10px 12px;min-height:44px;border:3px solid var(--line);background:#2a2132;color:var(--ink);border-radius:8px;cursor:pointer}
 .lgrow button.on{background:var(--hi,#3fd0c0);color:#120e16}
 .lgrow .lbl{width:100%;text-align:center;font:9px var(--px);color:var(--soft)}
@@ -687,6 +695,11 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
         <button class="big-btn prizes-btn" id="prizebtn" aria-label="Prizes">PRIZES <span id="tixtag"></span></button>
         <button class="big-btn" id="stuffbtn">STUFF <span class="newdot" id="newdot2" hidden>NEW</span></button>
       </div>
+      <div class="rowfun">
+        <button class="big-btn chest-btn" id="chestbtn">FREE BOX</button>
+        <button class="big-btn trophy-btn" id="trbtn">TROPHIES <span id="trtag"></span></button>
+        <button class="big-btn hs-btn" id="hsbtn">HI-SCORES</button>
+      </div>
       <div class="lvrow"><span id="lvtag">LV 1</span><i class="lvbar"><b id="lvfill"></b></i><button class="goalchip" id="goalchip">GOALS 0/3</button></div>
     </div>
     <div class="streak" id="streak"></div>
@@ -701,13 +714,11 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
     <div id="goalhost"></div>
     <div class="hubgrid">
       <button class="big-btn surprise" id="surprise">RANDOM GAME</button>
-      <button class="big-btn hs-btn" id="hsbtn">HI-SCORES</button>
-      <button class="big-btn trophy-btn" id="trbtn">TROPHIES <span id="trtag"></span></button>
-      <button class="big-btn chest-btn" id="chestbtn">FREE BOX</button>
       <button class="big-btn stats-btn" id="statsbtn">STATS</button>
       <button class="big-btn news-btn" id="newsbtn">WHAT'S NEW <span class="ver" id="vertag"></span><span class="newdot" id="newdot" hidden>NEW</span></button>
+      <button class="set-btn" id="songbtn">SONG<b>MATCH THEME</b></button>
     </div>
-    <div class="hubgrid"><button class="set-btn" id="songbtn">SONG<b>MATCH THEME</b></button><button class="set-btn" id="a2hsbtn" hidden>ADD TO HOME SCREEN</button></div>
+    <div class="hubgrid"><button class="set-btn" id="a2hsbtn" style="grid-column:1/-1" hidden>ADD TO HOME SCREEN</button></div>
     <div class="sec">SETTINGS</div>
     <div class="row3">
       <button class="set-btn" id="snd2" aria-pressed="false">SOUND<b>OFF</b></button>
@@ -775,9 +786,17 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
- {v:'7.0.2',date:'DEC 20, 2026',lead:'QUIET COIN',items:[
-   'Fixed the coin sound on the menu. It played over and over. Now it plays only when the car grabs the coin',
+ {v:'7.0.4',date:'DEC 20, 2026',lead:'A KINDER GOALIE',items:[
+   'PUCK SHOT: the goalie now shows up after three goals, and it starts small and slow. It grows and gets quicker with every goal, so the big saves come later',
+   'Your Puck Shot best score stays',
    'Arcade 7.0 is the big one. Tap VERSION 7.0 below to see everything that is new']},
+ {v:'7.0.3',date:'DEC 20, 2026',lead:'FUN STUFF UP FRONT AND A TIDY BALLPARK',items:[
+   'FREE BOX, TROPHIES and HI-SCORES are back on the home screen, right under the row of four. You can watch the box fill again',
+   'AMINAL LEAGUE BASEBALL: the pitcher now stands on a mound in the middle of the diamond, and the batter stands in a box right at home plate',
+   'The diamond has true corners now, the bat stays out of the strike zone until you swing, and the extra title is gone from the field',
+   'The baseball setup buttons line up now. Each label sits on its own line with two even buttons under it']},
+ {v:'7.0.2',date:'DEC 20, 2026',lead:'QUIET COIN',items:[
+   'Fixed the coin sound on the menu. It played over and over. Now it plays only when the car grabs the coin']},
  {v:'7.0.1',date:'DEC 20, 2026',lead:'A SMALL TIDY-UP',items:[
    'RIPPLES is now an air table: it holds 256 bits of confetti, added 32 bits at a time, and little air hockey holes puff the confetti loose when it piles up or sticks to a wall',
    'No more empty spots in the game menu: the last game in LEARN and in PUZZLE AND MEMORY now fills the whole row',
@@ -3499,14 +3518,20 @@ function derby(o){
     cx.save();if(pitching){cx.translate(0,H);cx.scale(1,-1)}
     cx.fillStyle='#14233a';cx.fillRect(0,0,W,H*.12);for(let i=0;i<14;i++){cx.fillStyle='#fff3c4';cx.fillRect((i*53)%W,(i*29)%(H*.1),2,2)}
     cx.fillStyle='#2f8a47';cx.fillRect(0,H*.12,W,H*.88);cx.fillStyle='#24753b';for(let i=0;i<6;i++)cx.fillRect(0,H*.12+i*H*.16,W,H*.08);
-    cx.fillStyle='#c98a4b';cx.beginPath();cx.moveTo(W/2,H*.2-26);cx.lineTo(W*.92,H*.56);cx.lineTo(W/2,H*.96);cx.lineTo(W*.08,H*.56);cx.closePath();cx.fill();cx.lineWidth=3;cx.strokeStyle='#f6ede4';cx.stroke();
-    cx.fillStyle='#2f8a47';cx.beginPath();cx.moveTo(W/2,H*.2+36);cx.lineTo(W*.74,H*.56);cx.lineTo(W/2,H*.8);cx.lineTo(W*.26,H*.56);cx.closePath();cx.fill();
-    disc(W/2,H*.2,20,'#c98a4b','#a26a33',2);box(W/2-8,H*.2-3,16,6,'#f6ede4',null);
-    cx.fillStyle='#f6ede4';const PY=H*.8;cx.beginPath();cx.moveTo(W/2-16,PY);cx.lineTo(W/2+16,PY);cx.lineTo(W/2+16,PY+10);cx.lineTo(W/2,PY+20);cx.lineTo(W/2-16,PY+10);cx.closePath();cx.fill();cx.lineWidth=3;cx.strokeStyle=OUT;cx.stroke();
+    /* 7.0.3: a true diamond. The mound is its middle, home is the bottom point, and the base lines leave home at right angles */
+    const PY=H*.8,MY=pitching?H*.14:H*.2,HY=H*.96,da=HY-MY,di=da-(HY-PY+8),dm=(r)=>{cx.moveTo(W/2,MY-r);cx.lineTo(W/2+r,MY);cx.lineTo(W/2,MY+r);cx.lineTo(W/2-r,MY);cx.closePath()};
+    cx.save();cx.beginPath();cx.rect(0,H*.12,W,H*.88);cx.clip();
+    cx.fillStyle='#c98a4b';cx.beginPath();dm(da);dm(di);cx.fill('evenodd');
+    cx.lineWidth=3;cx.strokeStyle='#f6ede4';cx.beginPath();dm(da);cx.stroke();
+    disc(W/2,PY+14,64,'#c98a4b','#a26a33',2);
+    cx.lineWidth=2;cx.strokeStyle='#f6ede4';cx.strokeRect(W/2-60,PY-6,36,50);cx.strokeRect(W/2+24,PY-6,36,50);
+    cx.restore();
+    disc(W/2,MY,22,'#c98a4b','#a26a33',2);box(W/2-8,MY-3,16,6,'#f6ede4',null);
+    cx.fillStyle='#f6ede4';cx.beginPath();cx.moveTo(W/2-16,PY);cx.lineTo(W/2+16,PY);cx.lineTo(W/2+16,PY+10);cx.lineTo(W/2,PY+20);cx.lineTo(W/2-16,PY+10);cx.closePath();cx.fill();cx.lineWidth=3;cx.strokeStyle=OUT;cx.stroke();
     cx.restore();
   }
   function animal(x,y,s,col,hat,flip){cx.save();cx.translate(x,y);cx.scale(flip*s,s);box(-9,-26,18,22,col);box(-10,-4,8,10,'#2a2132',OUT,2);box(2,-4,8,10,'#2a2132',OUT,2);disc(0,-32,8,'#f6d6b0',OUT,2);box(-9,-42,18,8,hat,OUT,2);box(4,-38,12,4,hat,OUT,2);cx.restore()}
-  function bat(x,y,ang,flip){cx.save();cx.translate(x,y);cx.scale(flip,1);cx.rotate(ang);cx.fillStyle=OUT;cx.fillRect(-6,-74,12,80);cx.fillStyle='#d9a066';cx.fillRect(-3.5,-72,7,76);cx.fillStyle='#8c5426';cx.fillRect(-4,-4,8,10);cx.restore()}
+  function bat(x,y,ang,flip,sc){cx.save();cx.translate(x,y);cx.scale(flip,1);cx.rotate(ang);if(sc)cx.scale(sc,sc);cx.fillStyle=OUT;cx.fillRect(-6,-74,12,80);cx.fillStyle='#d9a066';cx.fillRect(-3.5,-72,7,76);cx.fillStyle='#8c5426';cx.fillRect(-4,-4,8,10);cx.restore()}
   /* the umpire: an owl with a mask and a chest protector */
   function drawUmp(x,y,s,flipY){
     const p=ump.pose,tw=reduceMo()?0:Math.sin(performance.now()/70)*3;cx.save();cx.translate(x,y);cx.scale(s,s);cx.lineWidth=2;cx.strokeStyle=OUT;
@@ -3533,8 +3558,7 @@ function derby(o){
   function board(){
     cx.fillStyle='rgba(11,8,16,.82)';cx.fillRect(0,0,W,DER?30:58);cx.textAlign='center';
     if(DER){cx.font="10px 'Press Start 2P', monospace";cx.fillStyle='#fff3c4';cx.fillText('HOME RUN DERBY',W/2,19);return}
-    cx.font="7px 'Press Start 2P', monospace";cx.fillStyle='#ffc23d';cx.fillText('AMINAL LEAGUE BASEBALL',W/2,10);
-    cx.font="10px 'Press Start 2P', monospace";cx.textAlign='left';
+        cx.font="10px 'Press Start 2P', monospace";cx.textAlign='left';
     const tm=TEAMS[mine],tt=TEAMS[theirs];pennant(10,16,tm.c,tm.c2);cx.fillStyle='#fff';cx.fillText(mine+' '+total(0),24,26);
     cx.textAlign='right';pennant(W-14,16,tt.c,tt.c2);cx.fillStyle='#fff';cx.fillText(theirs+' '+total(1),W-26,26);
     cx.textAlign='center';cx.fillStyle='#bfe6ff';cx.fillText((S.half===0?'TOP ':'BOT ')+S.inn,W/2,26);
@@ -3558,14 +3582,14 @@ function derby(o){
     const mc=DER?'#ff5a3c':TEAMS[mine].c,mh=DER?'#2a6bd8':TEAMS[mine].hat,tc=DER?'#3fd0c0':TEAMS[theirs].c,th=DER?'#2a6bd8':TEAMS[theirs].hat;
     if(!pitching){
       animal(W/2,H*.2+8,.8,tc,th,1);
-      const bs=HS,swinging=P&&P.swung&&(P.t-P.swT)<.3,ang=swinging?-1.15+Math.min(1,(P.t-P.swT)/.12)*2.6:-1.15;
-      bat(W/2+bs*(zw*.72+6),H*.74,reduceMo()&&swinging?1.4:ang,bs);animal(W/2+bs*(zw*.72+10),H*.74+24,1,mc,mh,-bs);
+      const bs=HS,swinging=P&&P.swung&&(P.t-P.swT)<.3,ang=swinging?.6-Math.min(1,(P.t-P.swT)/.12)*2.6:.6,py=H*.8;
+      bat(W/2+bs*47,py+18,reduceMo()&&swinging?-1.4:ang,bs);animal(W/2+bs*42,py+38,1,mc,mh,-bs);
       drawUmp(W/2,H*.95,1.15,false);
     }else{
       const bs=cBS,swinging=P&&P.cpuSwing&&P.t>P.dur-.14&&P.t<P.dur+.2;
-      animal(W/2+bs*(zw*.9+6),zy+16,.55,tc,th,-bs);bat(W/2+bs*(zw*.9+4),zy+8,swinging?-1.15+Math.min(1,(P.t-(P.dur-.14))/.12)*2.6:-1.15,bs);
-      drawUmp(W/2,zy-zh/2-4,.8,true);
-      animal(W/2,H*.93,1.1,mc,mh,1);
+      animal(W/2+bs*42,H*.2+2,.55,tc,th,-bs);bat(W/2+bs*45,H*.2-9,swinging?.6-Math.min(1,(P.t-(P.dur-.14))/.12)*2.6:.6,bs,.55);
+      drawUmp(W/2,H*.2-24,.8,true);
+      animal(W/2,H*.86+10,1.1,mc,mh,1);
     }
     drawPitchBall(pitching);
     if(fly){const s=Math.max(.12,fly.s);cx.globalAlpha=Math.min(1,fly.t<.9?1:(1.1-fly.t)*5);disc(fly.x,fly.y,Math.max(2.5,12*s),ballC('#ffffff'));cx.globalAlpha=1}
@@ -3758,8 +3782,9 @@ function puck(o){
         const amp=Math.max(Math.abs(ax),Math.abs(ay),1),lo=ax+w/2+10,hi=W-ax-w/2-10;
         const cxm=mode==='h'?W/2:(lo<hi?lo+rnd()*(hi-lo):W/2);
         defs.push({x:cxm,y:by,w,cx:cxm,cy:by,ax,ay,ph:rnd()*6.28+(i?Math.PI:0),om:sp/amp,mode})}}
-    /* a goalie shows up after the first two goals, covers more of the mouth as you score, and watches the puck */
-    gk=lv>=2?{x:W/2,y:GY+30,w:Math.min(GW()*.9,26+lv*4),sp:60+lv*14}:null;
+    /* 7.0.4: a small, slow goalie shows up after the first three goals and mostly just patrols. It grows, speeds up and
+       watches the puck more with each goal, and from 12 goals on it is the same goalie as Arcade 7.0 */
+    gk=lv>=3?{x:W/2,y:GY+30,w:Math.min(GW()*.9,lv<12?22+(lv-3)*5.8:26+lv*4),sp:lv<12?30+(lv-3)*22:60+lv*14,k:Math.min(1,(lv-3)/9)}:null;
   }
   setDefs();
   const drag=swipeInput((dx,dy)=>{if(dy>-24||pk)return;const len=Math.hypot(dx,dy),sp=Math.max(500,Math.min(1150,len*5.5));pk={x:HX(),y:HY(),vx:dx/len*sp,vy:dy/len*sp,done:false};shots++;blip(380,.05,'square',.05);buzz(6)},()=>!pk);
@@ -3769,7 +3794,7 @@ function puck(o){
     const dt=Math.min(.033,(t-(frame.l||t))/1000);frame.l=t;el+=dt;
     if(G.live){
       defs.forEach(d=>{d.ph+=d.om*dt;d.x=d.cx+d.ax*Math.sin(d.ph);d.y=d.cy+d.ay*Math.sin(d.ph)});
-      if(gk){const half=GW()/2-gk.w/2,tgt=pk&&!pk.done?Math.max(W/2-half,Math.min(W/2+half,pk.x)):W/2+Math.sin(el*1.4)*half*.7,dx=tgt-gk.x;gk.x+=Math.sign(dx)*Math.min(Math.abs(dx),gk.sp*dt)}}
+      if(gk){const half=GW()/2-gk.w/2,pat=W/2+Math.sin(el*1.4)*half*.7,tgt=pk&&!pk.done?pat+(Math.max(W/2-half,Math.min(W/2+half,pk.x))-pat)*gk.k:pat,dx=tgt-gk.x;gk.x+=Math.sign(dx)*Math.min(Math.abs(dx),gk.sp*dt)}}
     if(pk&&!pk.done){for(let s=0;s<3;s++){const h=dt/3;pk.x+=pk.vx*h;pk.y+=pk.vy*h;const f=Math.exp(-.45*h);pk.vx*=f;pk.vy*=f;
       if(pk.x<PRAD){pk.x=PRAD;pk.vx=Math.abs(pk.vx)*.8;blip(240,.03)}if(pk.x>W-PRAD){pk.x=W-PRAD;pk.vx=-Math.abs(pk.vx)*.8;blip(240,.03)}
       if(pk.y>H-PRAD){pk.y=H-PRAD;pk.vy=-Math.abs(pk.vy)*.6}
