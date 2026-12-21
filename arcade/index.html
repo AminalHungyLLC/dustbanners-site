@@ -876,6 +876,10 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.3.2',date:'DEC 21, 2026',lead:'PLAY OFFLINE',items:[
+   'The arcade works with no internet now. Open it once online and wait for READY TO PLAY OFFLINE',
+   'The WORLD boards still need the internet',
+   'Back online, you get the newest arcade the next time you open it']},
  {v:'7.3.1',date:'DEC 21, 2026',lead:'SMALL FIXES',items:[
    'The MYSTERY BOX tells you how many prizes are left, and says ALL YOURS when you have them all',
    'On iPhone, the home screen app should now fill the whole screen']},
@@ -1722,7 +1726,7 @@ function wPick(m,score,btn,msg,force){
 function drawPrivacy(){
   show('scores');$('title').textContent='PRIVACY';
   const send=WORLD.on?'Nothing is sent anywhere unless you tap SEND TO WORLD. That sends only your 3 letters, the game and the score.':'Nothing is sent anywhere from this page. The world board is on the website.';
-  $('scores').innerHTML=`<div class="board privbox"><h3>PRIVACY</h3><ul><li>Scores, tickets and prizes stay in this browser on this device.</li><li>${send}</li><li>Opening the WORLD board loads the top scores from our score server.</li><li>No names, emails, ads, tracking or cookies.</li><li>Fonts load from Google Fonts.</li><li>Kids can play. There is no chat and no free text.</li></ul><p>Questions? See the site's privacy page: <a class="wlink2" href="https://dustbanners.com/privacy.html" target="_blank" rel="noopener">https://dustbanners.com/privacy.html</a></p></div>`;
+  $('scores').innerHTML=`<div class="board privbox"><h3>PRIVACY</h3><ul><li>Scores, tickets and prizes stay in this browser on this device.</li><li>${send}</li><li>Opening the WORLD board loads the top scores from our score server.</li><li>No names, emails, ads, tracking or cookies.</li><li>A copy of the arcade stays on this device so you can play offline.</li><li>Fonts load from Google Fonts.</li><li>Kids can play. There is no chat and no free text.</li></ul><p>Questions? See the site's privacy page: <a class="wlink2" href="https://dustbanners.com/privacy.html" target="_blank" rel="noopener">https://dustbanners.com/privacy.html</a></p></div>`;
 }
 $('privbtn').addEventListener('click',drawPrivacy);
 function wView(m){
@@ -5696,6 +5700,15 @@ function driftCard(c){
   cr.addEventListener('animationstart',arm);cr.addEventListener('animationiteration',arm);
 })();
 const GAMES={pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,golf,bowl,puck,wrap,talk,ripple,beat,sweep:snackSweep,clock:clockShop,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
+/* ---------- Offline mode (7.3.2, website copy only): sw.js keeps a copy of the arcade on this device ---------- */
+(function(){try{
+  const here=location.hostname==='dustbanners.com'||location.hostname==='127.0.0.1';
+  if(!here||!('serviceWorker' in navigator)||!location.pathname.startsWith('/arcade/'))return;
+  if(!navigator.onLine)setTimeout(()=>banner('PLAYING OFFLINE'),1500);
+  addEventListener('load',()=>{
+    navigator.serviceWorker.register('/arcade/sw.js',{scope:'/arcade/',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{
+      if(!save.offOk){save.offOk=1;store();setTimeout(()=>banner('READY TO PLAY OFFLINE'),4000)}}).catch(()=>{})})
+}catch(e){}})();
 /* ---------- Add to Home Screen (website copy only). No tracking, nothing is sent anywhere. ---------- */
 const a2Standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const a2iOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
