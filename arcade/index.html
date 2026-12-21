@@ -587,6 +587,25 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .startbig{display:block;width:100%;margin:12px 0 4px;min-height:66px;font:18px var(--px);background:var(--teal);color:#0d2422;border:3px solid #1f8a7e;border-radius:10px;box-shadow:0 5px 0 #000;cursor:pointer;animation:startpulse 1.8s ease-in-out infinite}
 .startbig:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .startnote{font:10px/1.6 var(--px);color:var(--gold);text-align:center;margin:18px 0 6px}
+/* 7.0.6: the home screen rows, in Kyle's order */
+.home6{gap:8px}
+.h6{display:grid;gap:6px}
+.h6start{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}
+.h6start .startbig{margin:0;min-height:66px;font-size:14px;line-height:1.5;padding:6px}
+.h6start .chest-btn{min-height:66px;height:100%}
+.h6four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.h6three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.topbar .h6 .big-btn,.topbar .h6 .set-btn{margin:0;width:100%;min-height:54px;font-size:10px;line-height:1.4;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;border-radius:10px}
+.topbar .h6 .set-btn b{display:block;font-size:9px;color:var(--gold);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .h6 .big-btn span{font-size:9px}
+.topbar .h6 .big-btn:not(.rdy):not(.prizes-btn){background-color:var(--panel2);color:var(--ink);border:2px solid var(--line)}
+.topbar .h6 .big-btn:not(.rdy):not(.prizes-btn) span{color:var(--gold)}
+#goalchip.on{border-color:var(--gold)}
+.goalpanel .lvrow{margin:2px 2px 6px}
+.selsec{margin-top:16px;text-align:center;color:var(--gold)}
+.h6foot{grid-template-columns:1fr 1fr;margin:16px 0 4px}
+.h6foot>*{width:100%;min-height:48px;margin:0}
+.h6foot .news-btn{font-size:10px}
 .hero p:empty{display:none}
 @keyframes startpulse{50%{transform:scale(1.03)}}
 details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(--ink)}.vhead{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;color:var(--ink);text-align:left;font:inherit;padding:6px 2px;cursor:pointer}.varr{flex:0 0 auto;width:0;height:0;border-left:9px solid var(--teal);border-top:6px solid transparent;border-bottom:6px solid transparent}.vhead[aria-expanded=true] .varr{border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--teal);border-bottom:0}.vname{flex:0 0 auto;font:11px var(--px)}.vone{font-size:13px;line-height:1.3;color:var(--soft);font-weight:700}.vbody[hidden]{display:none}.vfold ul{margin-top:6px}details.vbox ul{margin-top:8px}
@@ -689,46 +708,47 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
       <h2>AMINAL'S ARCADE</h2>
       <p></p>
     </div>
-    <button class="startbig" id="startbtn" aria-label="Start playing">START</button>
-    <div class="startnote" id="startnote" hidden>Pick any game below!</div>
-    <div class="topbar">
-      <div class="row4">
-        <button class="big-btn" id="runbtn">DAILY</button>
+    <!-- 7.0.6: one home screen, in Kyle's order. The old STUFF page is gone; everything on it lives here now -->
+    <div class="topbar home6">
+      <div class="h6 h6start">
+        <button class="startbig" id="startbtn" aria-label="Start a random game">START RANDOM GAME</button>
+        <button class="big-btn chest-btn" id="chestbtn">FREE BOX</button>
+      </div>
+      <div class="h6 h6four">
+        <button class="set-btn" id="snd2" aria-pressed="false">SOUND<b>OFF</b></button>
+        <button class="set-btn" id="musbtn" aria-pressed="false">MUSIC<b>OFF</b></button>
+        <button class="set-btn" id="thmbtn">THEME<b>CLASSIC</b></button>
+        <button class="set-btn" id="songbtn">SONG<b>MATCH THEME</b></button>
+      </div>
+      <div class="h6 h6three">
         <button class="big-btn" id="roombtn">YOUR AMINAL</button>
         <button class="big-btn prizes-btn" id="prizebtn" aria-label="Prizes">PRIZES <span id="tixtag"></span></button>
-        <button class="big-btn" id="stuffbtn">STUFF <span class="newdot" id="newdot2" hidden>NEW</span></button>
+        <button class="big-btn" id="runbtn">DAILY</button>
       </div>
-      <div class="rowfun">
-        <button class="big-btn chest-btn" id="chestbtn">FREE BOX</button>
+      <div class="h6 h6four">
+        <button class="big-btn" id="goalchip" aria-expanded="true" aria-controls="goalpanel">GOALS <span id="goaltag">0/3</span></button>
+        <button class="big-btn stats-btn" id="statsbtn">STATS</button>
         <button class="big-btn trophy-btn" id="trbtn">TROPHIES <span id="trtag"></span></button>
         <button class="big-btn hs-btn" id="hsbtn">HI-SCORES <span>TOP 5</span></button>
       </div>
-      <div class="lvrow"><span id="lvtag">LV 1</span><i class="lvbar"><b id="lvfill"></b></i><button class="goalchip" id="goalchip">GOALS 0/3</button></div>
+      <div class="goalpanel" id="goalpanel">
+        <div class="lvrow"><span id="lvtag">LV 1</span><i class="lvbar"><b id="lvfill"></b></i></div>
+        <div id="goalhost"></div>
+      </div>
     </div>
     <div class="streak" id="streak"></div>
+    <div class="sec selsec">SELECT ANY GAME TO START</div>
     <div class="runs" id="runs"></div>
-    <div class="sec">FREE PLAY</div>
     <div class="modes" id="modes"></div>
+    <div class="h6 h6foot">
+      <button class="big-btn news-btn" id="newsbtn">WHAT'S NEW <span class="ver" id="vertag"></span><span class="newdot" id="newdot" hidden>NEW</span></button>
+      <button class="set-btn" id="a2hsbtn" hidden>ADD TO HOME SCREEN</button>
+    </div>
     <div class="foot" id="foot"></div>
     <div class="foot"><button class="privlink" id="privbtn">Privacy</button></div>
   </section>
 
-  <section class="screen scroll" id="stuff">
-    <div id="goalhost"></div>
-    <div class="hubgrid">
-      <button class="big-btn surprise" id="surprise">RANDOM GAME</button>
-      <button class="big-btn stats-btn" id="statsbtn">STATS</button>
-      <button class="big-btn news-btn" id="newsbtn">WHAT'S NEW <span class="ver" id="vertag"></span><span class="newdot" id="newdot" hidden>NEW</span></button>
-      <button class="set-btn" id="songbtn">SONG<b>MATCH THEME</b></button>
-    </div>
-    <div class="hubgrid"><button class="set-btn" id="a2hsbtn" style="grid-column:1/-1" hidden>ADD TO HOME SCREEN</button></div>
-    <div class="sec">SETTINGS</div>
-    <div class="row3">
-      <button class="set-btn" id="snd2" aria-pressed="false">SOUND<b>OFF</b></button>
-      <button class="set-btn" id="musbtn" aria-pressed="false">MUSIC<b>OFF</b></button>
-      <button class="set-btn" id="thmbtn">THEME<b>CLASSIC</b></button>
-    </div>
-  </section>
+  <section class="screen scroll" id="stuff"></section>
 
   <section class="screen scroll" id="aminalroom"></section>
 
@@ -789,6 +809,12 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.0.6',date:'DEC 21, 2026',lead:'ONE HOME SCREEN',items:[
+   'Everything is on the home screen now. The STUFF page is gone',
+   'START RANDOM GAME and FREE BOX sit side by side at the top',
+   'SOUND, MUSIC, THEME and SONG are one row. Then YOUR AMINAL, PRIZES and DAILY. Then GOALS, STATS, TROPHIES and HI-SCORES',
+   'Your goals show right under those buttons. Tap GOALS to fold them shut or open',
+   'The games are in A to Z order inside each group']},
  {v:'7.0.5',date:'DEC 20, 2026',lead:'A TIDY HOME SCREEN',items:[
    'FREE BOX, TROPHIES and HI-SCORES now match each other, and FREE BOX tells you how many minutes until you can open it',
    'The little note under START has room to breathe',
@@ -1615,14 +1641,15 @@ function drawMenu(){try{drawStart();const a0=document.activeElement;if(!a0||a0==
   const card=(m,fill)=>(m.noscore||(fill&&twoCol))
       ?`<button class="mode wide" data-m="${m.id}">${m.icon}<div><h3>${m.name}</h3><small>${m.tip}</small>${m.noscore?'':`<span class="best">${bestLine(m)}</span>`}</div></button>`
       :`<button class="mode" data-m="${m.id}">${m.icon}<h3>${m.name}</h3><small>${m.tip}</small><span class="best">${bestLine(m)}</span></button>`;
-  $('modes').innerHTML=CATS.map(([name,ids])=>`<div class="cat">${name}</div>`+ids.map((id,i)=>card(MID(id),ids.length%2===1&&i===ids.length-1)).join('')).join('');
+  /* 7.0.6: games A to Z inside each category; the category order stays as it is */
+  $('modes').innerHTML=CATS.map(([name,ids0])=>{const ids=ids0.slice().sort((a,b)=>MID(a).name.localeCompare(MID(b).name));return [name,ids]}).map(([name,ids])=>`<div class="cat">${name}</div>`+ids.map((id,i)=>card(MID(id),ids.length%2===1&&i===ids.length-1)).join('')).join('');
   const s=(save.last===today()||save.last===yesterday())?save.streak:0;
   $('streak').innerHTML=s?`<b>${s}</b> day${s>1?'s':''} in a row`:'Play a round to start a streak';
   const stay=WORLD.on?'Scores stay on this device unless you send them to the world board.':'Scores stay on this device.';
   $('foot').textContent=save.plays?`${save.plays} round${save.plays>1?'s':''} played. ${stay}`:stay;
   $('vertag').textContent='ARCADE '+VERSION;drawTrophyBtns();
   $('tixtag').innerHTML=TIX+'<span>'+save.tix+'</span>';$('prizebtn').setAttribute('aria-label','Prizes, '+save.tix+' tickets');
-  $('newdot').hidden=save.seen===VERSION;$('newdot2').hidden=save.seen===VERSION;chestAuto();goalsCheck();drawLevel();
+  $('newdot').hidden=save.seen===VERSION;chestAuto();goalsCheck();drawLevel();
   $('newsbtn').setAttribute('aria-label',"What's new, version "+VERSION+(save.seen===VERSION?'':', new'));
 }
 function drawScores(){
@@ -1648,15 +1675,19 @@ document.getElementById('news').addEventListener('click',e=>{const b=e.target.cl
 const menuClick=e=>{const b=e.target.closest('[data-m]');if(b)open(b.dataset.m)};
 $('runs').addEventListener('click',menuClick);
 $('modes').addEventListener('click',menuClick);
-$('surprise').addEventListener('click',()=>open(MODES[Math.floor(Math.random()*MODES.length)].id));
 $('hsbtn').addEventListener('click',()=>show('scores'));
 $('newsbtn').addEventListener('click',()=>show('news'));
 $('statsbtn').addEventListener('click',()=>show('stats'));
 $('prizebtn').addEventListener('click',()=>show('shop'));
-$('stuffbtn').addEventListener('click',()=>show('stuff'));$('roombtn').addEventListener('click',()=>show('aminalroom'));$('runbtn').addEventListener('click',()=>open('daily'));
+$('roombtn').addEventListener('click',()=>show('aminalroom'));$('runbtn').addEventListener('click',()=>open('daily'));
 function firstVisit(){return !(save.plays>0)&&!Object.values(ST.games||{}).some(g=>g&&g.plays)}
-function drawStart(){const n=$('startnote');if(n)n.hidden=!firstVisit()}
-$('startbtn').addEventListener('click',()=>{blip(880,.06);if(firstVisit())open('pop');else open('arcade')});$('goalchip').addEventListener('click',()=>show('stuff'));
+function drawStart(){}
+/* 7.0.6: START RANDOM GAME picks any free-play game. The very first tap gives a new player the easy Bubble Pop */
+$('startbtn').addEventListener('click',()=>{blip(880,.06);if(firstVisit())open('pop');else open(MODES[Math.floor(Math.random()*MODES.length)].id)});
+/* 7.0.6: GOALS folds the goal list open or shut. It starts open and remembers the choice */
+function drawGoalFold(){const shut=!!save.goalsShut;$('goalpanel').hidden=shut;$('goalchip').setAttribute('aria-expanded',String(!shut));$('goalchip').classList.toggle('on',!shut)}
+$('goalchip').addEventListener('click',()=>{save.goalsShut=!save.goalsShut;store();drawGoalFold();blip(700,.05)});
+drawGoalFold();
 function shipPV(c){return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><path d="M32 6 L45 34 H19Z" fill="${c}"/><rect x="30" y="18" width="4" height="6" fill="#fff"/><rect x="28" y="34" width="8" height="5" fill="#ffc23d"/></svg>`}
 function carPV(k){const b=k.b||'#3fd0c0';return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#2a2132"/><rect x="0" y="19" width="64" height="2" fill="#f6ede4" opacity=".5"/><rect x="12" y="10" width="40" height="20" fill="${b}"/>${k.t?`<rect x="12" y="18" width="40" height="4" fill="${k.t}"/>`:''}<rect x="36" y="12" width="9" height="16" fill="#120e16" opacity=".7"/><rect x="14" y="6" width="8" height="4" fill="#120e16"/><rect x="42" y="6" width="8" height="4" fill="#120e16"/><rect x="14" y="30" width="8" height="4" fill="#120e16"/><rect x="42" y="30" width="8" height="4" fill="#120e16"/></svg>`}
 function mascPV(opt){return `<svg viewBox="-5.2 -0.25 26.4 16.5" shape-rendering="crispEdges"><rect x="-5.2" y="-0.25" width="26.4" height="16.5" fill="#2a2132"/>${mascSVG('',opt)}</svg>`}
@@ -5147,7 +5178,7 @@ function goalsHTML(){
 }
 function drawLevel(){
   const l=lvOf(save.life|0);const G_=goalsEnsure();const dn=G_.list.filter(e=>e.done).length;
-  const a=$('lvtag'),b=$('lvfill'),c=$('goalchip');if(a)a.textContent='LV '+l.L;if(b)b.style.width=Math.round(l.into/l.need*100)+'%';if(c)c.textContent='GOALS '+dn+'/'+G_.list.length;
+  const a=$('lvtag'),b=$('lvfill'),c=$('goaltag');if(a)a.textContent='LV '+l.L;if(b)b.style.width=Math.round(l.into/l.need*100)+'%';if(c)c.textContent=dn+'/'+G_.list.length;
   const gb=$('goalhost');if(gb)gb.innerHTML=goalsHTML();
 }
 /* ===== quick mini-rounds for the timed games (Daily Challenge and Arcade Run). A wrong answer costs a moment, never a life. ===== */
