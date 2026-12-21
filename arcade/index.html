@@ -553,6 +553,47 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 @keyframes dusty{from{background-position:0 0}to{background-position:100% 0}}
 #app[data-th=space] #menu.on::before{background-image:radial-gradient(1.6px 1.6px at 22px 30px,#fff 55%,transparent 60%),radial-gradient(1.4px 1.4px at 90px 80px,#cfe0ff 55%,transparent 60%),radial-gradient(2px 2px at 140px 20px,#fff 55%,transparent 60%),radial-gradient(1.4px 1.4px at 60px 150px,#ffe9b0 55%,transparent 60%);background-size:170px 180px;opacity:.8;animation:twink 4s ease-in-out infinite alternate}
 @keyframes twink{from{opacity:.35}to{opacity:.85}}
+/* 7.3: CLOCK SHOP */
+.ck{display:grid;gap:10px;justify-items:center;width:100%}
+.ckq{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;width:100%;max-width:440px;min-height:62px}
+.ckq svg{width:56px;height:56px;display:block}
+.ckq p{margin:0;background:#f6ede4;color:#1d1420;border-radius:10px;padding:10px 12px;font:13px/1.5 var(--px)}
+.ckq p b{display:block;font-size:18px;font-weight:400;color:#a3271b}
+.ckf{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.ckf.set{cursor:grab}
+.ckb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:440px}
+.ckb.a3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ckb button{min-height:50px;border-radius:8px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:11px/1.4 var(--px);padding:4px 2px}
+.ckb.a3 button{font-size:15px;min-height:60px}
+.ckb .ckgo{grid-column:1/-1;background:var(--teal);color:#0d2422;border-color:#1f8a7e;font-size:14px}
+.ckb button:disabled{opacity:.35}
+.ckb button.yes{background:#8ad13f;color:#14210a;border-color:#fff}
+.ckb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ckt{font:11px/1.5 var(--px);color:var(--gold);text-align:center;min-height:34px;max-width:440px}
+.cks{display:flex;gap:5px;justify-content:center}
+.cks i{width:14px;height:14px;border-radius:50%;border:2px solid #54455f}
+.cks i.ok{background:#8ad13f;border-color:#fff}.cks i.hp{background:#ffc23d;border-color:#fff;border-radius:3px}
+.ckf .ding{animation:ckding .5s ease-in-out}
+@keyframes ckding{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.ckf .ding{animation:none}}
+/* 7.3: SNACK SWEEPER */
+.swp{display:grid;gap:10px;justify-items:center;width:100%}
+.swi{font:11px/1.4 var(--px);color:var(--soft);text-align:center}
+.swi b{color:var(--gold);font-weight:400}
+.swg{display:grid;gap:4px}
+.swc{border-radius:6px;border:2px solid #54455f;background:#4a3a57;box-shadow:inset 0 3px 0 rgba(255,255,255,.12);padding:0;display:grid;place-items:center;font:16px/1 var(--px);color:var(--ink);touch-action:manipulation}
+.swc svg{width:72%;height:72%;display:block}
+.swc.op{background:#17121d;border-color:#2a2132;box-shadow:none}
+.swc.op.sn svg{width:46%;height:46%;opacity:.75}
+.swc.bad{background:#5a1c22;border-color:#ff5a5a}
+.swc.n1{color:#7fd8ff}.swc.n2{color:#8ad13f}.swc.n3{color:#ffc23d}.swc.n4{color:#ff9a7c}.swc.n5,.swc.n6,.swc.n7,.swc.n8{color:#ff7ad9}
+.swb{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:420px}
+.swb button{min-height:50px;border-radius:8px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:11px/1.5 var(--px);padding:4px}
+.swb button b{display:block;color:var(--gold);font-weight:400}
+.swb button.on{background:var(--gold);color:#2a1712;border-color:#7a3a10}
+.swb button.on b{color:#2a1712}
+.swb button:disabled{opacity:.45}
+.swc:focus-visible,.swb button:focus-visible{outline:3px solid #fff;outline-offset:1px}
 /* 7.2: BEAT MAKER */
 .beat{display:grid;gap:10px;width:100%;align-content:start}
 .bmg{display:grid;grid-template-columns:38px repeat(8,minmax(0,1fr));gap:4px}
@@ -835,6 +876,11 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.3.0',date:'DEC 21, 2026',lead:'TWO NEW GAMES',items:[
+   'New in LEARN: CLOCK SHOP. Set clocks and read clocks. No timer, and every right answer scores',
+   'New puzzle: SNACK SWEEPER. Open the snacks and use the number clues to dodge the stinky socks',
+   'SNACK SWEEPER has no timer. You get 3 lives, and clearing a board wins one back. Stuck? SNIFF opens a safe square once on each board',
+   'Four new badges and two new trophies']},
  {v:'7.2.1',date:'DEC 21, 2026',lead:'A PRICE FOR EVERY AMINAL',items:[
    'Every kind of Aminal is in PRIZES now. CAT is 100 tickets, and the prices climb all the way to UNICORN at 20000',
    'You can still find them all for free in the games. Need a hint? Open YOUR AMINAL and tap any ? on the shelf',
@@ -1521,6 +1567,8 @@ const RUNS=[
  {id:'daily',name:'DAILY CHALLENGE',run:true,daily:true,tip:'The same run all day. Try again as often as you like.',end:'POINTS',
   icon:'<svg viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="4" y="8" width="40" height="36" fill="#f6ede4"/><rect x="4" y="8" width="40" height="10" fill="#ffc23d"/><rect x="12" y="2" width="4" height="10" fill="#2a2132"/><rect x="32" y="2" width="4" height="10" fill="#2a2132"/><polygon points="24,22 27,29 35,29 29,34 31,42 24,37 17,42 19,34 13,29 21,29" fill="#ff5a3c"/></svg>'}];
 const MODES=[
+ {id:'clock',untimed:true,noworld:true,name:'CLOCK SHOP',tip:'Fix 10 clocks. Turn the hands to the right time, or read the time for a customer. No timer. Every right answer scores.',hud:'SCORE',end:'CLOCK POINTS',
+  icon:'<svg viewBox="0 0 52 52"><circle cx="26" cy="28" r="20" fill="#ffc23d" stroke="#120e16" stroke-width="2.5"/><circle cx="26" cy="28" r="15" fill="#fff8e8" stroke="#120e16" stroke-width="2"/><path d="M8 12a7 7 0 0111-5zM44 12a7 7 0 00-11-5z" fill="#ff5a3c" stroke="#120e16" stroke-width="2"/><path d="M26 28V19" stroke="#e0482f" stroke-width="4" stroke-linecap="round"/><path d="M26 28l9 5" stroke="#1c8fb8" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="28" r="2.4" fill="#120e16"/></svg>'},
  {id:'math',untimed:true,noworld:true,name:'MATH MOUNTAIN',tip:'Climb a mountain with math puzzles. No timer. Every right answer scores. Bandits only take coins from this climb.',hud:'SCORE',end:'CLIMB POINTS',
   icon:'<svg viewBox="0 0 52 52"><polygon points="2,48 22,10 34,30 40,22 50,48" fill="#7a5cff"/><polygon points="22,10 27,19 17,19" fill="#fff"/><circle cx="40" cy="12" r="6" fill="#ffc23d"/></svg>'},
  {id:'qsum',arcOnly:true,noscore:true,noworld:true,name:'QUICK SUMS',tip:'Solve the sums.',hud:'SUMS',end:'SUMS',
@@ -1541,6 +1589,8 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><rect x="3" y="6" width="21" height="30" rx="3" fill="#f6ede4"/><circle cx="13.5" cy="21" r="6" fill="#ff5a3c"/><rect x="28" y="16" width="21" height="30" rx="3" fill="#2a2132" stroke="#3fd0c0" stroke-width="2"/></svg>'},
  {id:'catch',lives:5,name:'STAR CATCH',tip:'Hearts and gold stars give a life back. Drag the tray to catch falling stars.',hud:'SCORE',end:'STAR POINTS (GOLD = 5)',
   icon:'<svg viewBox="0 0 52 52"><polygon points="26,4 30,15 42,15 32,22 36,33 26,26 16,33 20,22 10,15 22,15" fill="#ffc23d"/><rect x="8" y="40" width="36" height="8" rx="2" fill="#3fd0c0"/></svg>'},
+ {id:'sweep',lives:3,cap:3,name:'SNACK SWEEPER',tip:'Open every snack. A number tells you how many stinky socks touch that square. Mark the socks and work out where they hide. No clock.',hud:'SCORE',end:'SNACK POINTS',
+  icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><g stroke="#120e16" stroke-width="2"><rect x="3" y="3" width="22" height="22" fill="#17121d"/><rect x="27" y="3" width="22" height="22" fill="#6b5480"/><rect x="3" y="27" width="22" height="22" fill="#6b5480"/><rect x="27" y="27" width="22" height="22" fill="#17121d"/></g><path d="M9 9h10v2h2v8h-2v2H9v-2H7v-8h2z" fill="#d9a066"/><path d="M11 11h3v3h-3zM15 16h3v3h-3z" fill="#5a2f14"/><path d="M33 31h6v9h2v2h4v4H35v-2h-2z" fill="#8ad13f"/><path d="M33 33h6v2h-6z" fill="#f6ede4"/></svg>'},
  {id:'flip',name:'FLIP IT',untimed:true,tip:'Tap to flip a tile and its neighbors. Turn every light off. No clock.',hud:'POINTS',end:'PUZZLE POINTS (5 BOARDS)',
   icon:'<svg viewBox="0 0 52 52"><rect x="3" y="3" width="13" height="13" rx="2" fill="#2a2132"/><rect x="19.5" y="3" width="13" height="13" rx="2" fill="#ffc23d"/><rect x="36" y="3" width="13" height="13" rx="2" fill="#2a2132"/><rect x="3" y="19.5" width="13" height="13" rx="2" fill="#ffc23d"/><rect x="19.5" y="19.5" width="13" height="13" rx="2" fill="#ffc23d"/><rect x="36" y="19.5" width="13" height="13" rx="2" fill="#ffc23d"/><rect x="3" y="36" width="13" height="13" rx="2" fill="#2a2132"/><rect x="19.5" y="36" width="13" height="13" rx="2" fill="#ffc23d"/><rect x="36" y="36" width="13" height="13" rx="2" fill="#2a2132"/></svg>'},
  {id:'words',name:'WORD SPIN',cu:{n:10,par:[70,140],unit:'WORD'},cardExtra:cuCard,tip:'Unscramble the letters. Tap them in order to spell the word. Spell 10 words. No time limit. The clock counts up, and faster finishes earn more stars.',hud:'SCORE',end:'LETTERS SPELLED',
@@ -1602,10 +1652,10 @@ const ALT=[{id:'driftroad',lives:5,name:'DRIFT TRACK: ROAD COURSE',cardExtra:dri
 const ALL=[...RUNS,...MODES,...ALT];
 /* menu categories: every free-play game sits in one */
 const CATS=[
- ['LEARN',['math','bee','words']],
+ ['LEARN',['math','bee','words','clock']],
  ['REFLEX AND ACTION',['pop','reflex','catch','paddle','aim','meteor']],
  ['RHYTHM AND TIMING',['rhythm','snap','stack','rope']],
- ['PUZZLE AND MEMORY',['odd','dash','pairs','flip','echo','maze','slide']],
+ ['PUZZLE AND MEMORY',['odd','dash','pairs','flip','echo','maze','slide','sweep']],
  ['DRIVING AND FLYING',['lanes','hills','drift','plane','boat','lander']],
  ['SPORTS',['hoops','kick','derby','golf','bowl','puck']],
  ['TOYS',['talk','ripple','wrap','beat']]];
@@ -1924,6 +1974,10 @@ const BADGES=[
  ['hats','HAT RACK','Own every hat',()=>HATS.every(x=>!x.cost||save.own['hat:'+x.id])],
  ['dress','DRESSED UP','Put a hat or outfit on Aminal',()=>!!(curHat()||curFit())],
  ['paint','DECORATOR','Own every theme',()=>THEMES.every((t,i)=>ownTheme(i))],
+ ['ontime','ON TIME','Fix 10 clocks in CLOCK SHOP',()=>(ST.ckRounds|0)>=1],
+ ['mtime','MASTER OF TIME','Fix all 10 clocks on the first try in CLOCK SHOP',()=>(ST.ckPerf|0)>=1],
+ ['paws','CLEAN PAWS','Clear a SNACK SWEEPER board without opening a sock',()=>(ST.swClean|0)>=1],
+ ['snackh','SNACK HERO','Clear 5 SNACK SWEEPER boards in one round',()=>(ST.swBest|0)>=5],
  ['band','BAND LEADER','Let your beat loop 10 times in BEAT MAKER',()=>(save.beatLoops|0)>=10],
  ['rbow','OVER THE RAINBOW','Own every rainbow prize',()=>!!(save.own['ball:rainbow']&&save.own['fur:rainbow']&&save.own['tr:rainbow']&&save.own['th'+RBTH])],
  ['mys','SURPRISE!','Open a mystery box',()=>(ST.mystery|0)>=1],
@@ -2171,6 +2225,7 @@ function open(id){
 /* what the player is told before START: time, lives, how you score, what ends the game */
 const RULES={
  arcade:['Each stage has its own clock','3','Clear stages for points. Faster clears score more','You fail 3 stages'],
+ clock:['No timer. Every right answer scores','none. Wrong answers cost nothing','10 points on the first try, 6 on the second, 3 after that. All 10 on the first try adds 20','You fix 10 clocks'],
  math:['No timer. Every right answer scores','none. Wrong answers cost nothing','Points for every right answer. Coins you keep add points','You reach the peak'],
  bee:['No timer. Every right answer scores','none. Wrong letters cost nothing','Points for every letter and word','You spell 8 words'],
  hungy:['No limit. Most runs last 20 seconds to 2 minutes','3. Eating 10 snacks wins a heart back. Hearts give a life back, and bonus lives stack up to 6','Meters you run. Tickets come from the tickets you grab and from distance. Rides and zones add surprises','You lose all 3 hearts'],
@@ -2181,6 +2236,7 @@ const RULES={
  snap:['No limit','5. A miss gives a short safe moment. Earn bonus lives: every 8 hits wins one, up to 9','Points for each tap in the gold zone. The middle earns more','You miss the gold zone 5 times'],
  pairs:['Stopwatch, no limit','none','Your time. The lowest time wins','You match all 8 pairs'],
  catch:['No limit','5. Hearts give a life back, and so do gold stars. Bonus lives go up to 9','1 point for each star. Gold stars are worth 5','5 stars fall past your tray'],
+ sweep:['No clock','3. Opening a sock costs one. Clearing a board wins one back, up to 3','1 point for each snack square. Clearing a board adds a bonus, and 10 more if you opened no socks','You run out of lives'],
  flip:['No clock','none','Points for each board you solve. Fewer taps earn more','You solve 5 boards'],
  words:['No time limit. The clock counts up. Finish faster for more stars','none','Points for each letter you spell. Stars add a bonus: 3 stars for a fast finish, 2 for a good one, 1 for finishing','You spell all 10 words'],
  echo:['No clock','1','1 point for each round you remember','You tap a wrong light'],
@@ -4595,6 +4651,151 @@ function wrap(){
   return {get:()=>({score:0,count:0})};
 }
 
+/* ---------- Clock shop (7.3): read clocks and set clocks. No timer, and every right answer pays ---------- */
+const CK_N=10,CK_STEP=[60,30,15,5,1];
+const CK_LOOK=[['#ffc23d','#fff8e8'],['#ff8a6b','#fff4ee'],['#9b7bff','#f5f0ff'],['#3fd0c0','#ecfffc'],['#ff7ad9','#fff0fa'],['#8ad13f','#f5ffe9']];
+const ckTime=t=>{const h=Math.floor(t/60)%12||12,m=t%60;return h+':'+String(m).padStart(2,'0')};
+const ckWords=t=>{const m=t%60,h=Math.floor(t/60)%12||12,n=h%12+1;return m===0?h+" O'CLOCK":m===30?'HALF PAST '+h:m===15?'QUARTER PAST '+h:m===45?'QUARTER TO '+n:ckTime(t)};
+/* where the short hand points, in true words: on 9, just past 9, halfway from 9 to 10, almost on 10 */
+const ckShort=t=>{const m=t%60,h=Math.floor(t/60)%12||12,n=h%12+1;return m===0?'ON '+h:m<20?'JUST PAST '+h:m<=40?'HALFWAY FROM '+h+' TO '+n:'ALMOST ON '+n};
+function clockShop(o){
+  const g=$('grid');g.style.gridTemplateColumns='minmax(0,1fr)';g.style.maxWidth='560px';g.style.alignContent='start';g.style.overflowY='auto';
+  /* the last round decides where this one starts, so it grows with the player */
+  const base=Math.max(0,Math.min(3,ST.ckLv|0));
+  let n=0,score=0,first=0,tries=0,t=0,goal=0,step=60,lv=0,kind='set',ans=[],busy=false,last=-1,look=0,marks=[],size=260;
+  const q=s=>g.querySelector(s);
+  const lvOfQ=k=>Math.min(4,base+(k<4?0:k<8?1:2));
+  function fresh(){
+    lv=lvOfQ(n);step=CK_STEP[lv];tries=0;busy=false;look=(look+1+Math.floor(rnd()*(CK_LOOK.length-1)))%CK_LOOK.length;
+    kind=n%2?'read':'set';
+    do{goal=Math.floor(rnd()*(720/step))*step}while(goal===last||(lv>0&&rnd()<.75&&goal%CK_STEP[lv-1]===0));
+    last=goal;
+    if(kind==='set'){do{t=Math.floor(rnd()*12)*60}while(t===goal)}
+    else{t=goal;ans=[goal];const add=x=>{x=(x+7200)%720;if(ans.length<3&&!ans.includes(x))ans.push(x)};
+      const h=Math.floor(goal/60),m=goal%60;
+      const pool=shuffle([goal+60,goal-60,(Math.round(m/5)%12)*60+(h%12)*5,h*60+(m+30)%60,h*60+(m+(step>=30?30:step*2))%60,goal+120]);
+      pool.forEach(add);let x=180;while(ans.length<3){add(goal+x);x+=60}ans=shuffle(ans)}
+    draw()}
+  const at=(a,r)=>[100+Math.sin(a*Math.PI/180)*r,100-Math.cos(a*Math.PI/180)*r];
+  function face(){
+    const [rim,bg]=CK_LOOK[look];let s='<circle cx="100" cy="100" r="97" fill="'+rim+'" stroke="#120e16" stroke-width="3"/><circle cx="100" cy="100" r="85" fill="'+bg+'" stroke="#120e16" stroke-width="2"/>';
+    for(let i=0;i<60;i++){const a=i*6,[x1,y1]=at(a,84),[x2,y2]=at(a,i%5?80:75);s+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="#120e16" stroke-width="'+(i%5?1:2.6)+'"/>'}
+    for(let i=1;i<13;i++){const [x,y]=at(i*30,63);s+='<text x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle" font-family="\'Press Start 2P\',monospace" font-size="13" fill="#120e16">'+i+'</text>';
+      /* helper minutes on the rim, until the hardest level */
+      if(lv<4){const [mx,my]=at(i*30,91);s+='<text x="'+mx.toFixed(1)+'" y="'+(my+2.8).toFixed(1)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="8" fill="#120e16">'+(i*5%60).toString().padStart(2,'0')+'</text>'}}
+    return s+'<g class="hh"><path d="M95 104 L95 66 L100 56 L105 66 L105 104Z" fill="#e0482f" stroke="#120e16" stroke-width="2"/></g><g class="mh"><path d="M97 108 L97 32 L100 23 L103 32 L103 108Z" fill="#1c8fb8" stroke="#120e16" stroke-width="2"/></g><circle cx="100" cy="100" r="6" fill="#120e16"/>'}
+  function hands(){q('.hh').setAttribute('transform','rotate('+(t/2)+' 100 100)');q('.mh').setAttribute('transform','rotate('+(t%60*6)+' 100 100)');
+    q('.ckf').setAttribute('aria-label',kind==='set'?'Clock. The hands show '+ckTime(t):'Clock. The short hand is '+ckShort(t).toLowerCase()+'. The long hand points at '+(t%60?t%60+' minutes':'12'))}
+  function tip(s){q('.ckt').textContent=s}
+  function draw(){
+    const st=$('stage');size=Math.max(170,Math.min(st.clientWidth-60,st.clientHeight-(kind==='set'?300:250),430));
+    const ask=kind==='set'?(n%4===0?'PLEASE SET ME TO<b>'+ckTime(goal)+'</b>':'PLEASE SET ME TO<b>'+ckWords(goal)+'</b>'):'WHAT TIME DO I SHOW?';
+    g.innerHTML='<div class="ck"><div class="cks" aria-label="'+n+' of '+CK_N+' clocks done">'+Array.from({length:CK_N},(_,i)=>'<i class="'+(marks[i]||'')+'"></i>').join('')+'</div>'
+      +'<div class="ckq"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">'+mascSVG('happy')+'</svg><p aria-live="polite">'+ask+'</p></div>'
+      +'<svg class="ckf '+kind+'" viewBox="0 0 200 200" width="'+size+'" height="'+size+'" role="img"><g class="wob" style="transform-origin:100px 100px">'+face()+'</g></svg><div class="ckt" aria-live="polite"></div>'
+      +(kind==='set'?'<div class="ckb"><button data-c="-60" aria-label="One hour back">HOUR -</button><button data-c="60" aria-label="One hour forward">HOUR +</button><button data-c="-1" aria-label="Minutes back"'+(lv?'':' disabled')+'>MIN -</button><button data-c="1" aria-label="Minutes forward"'+(lv?'':' disabled')+'>MIN +</button><button class="ckgo" data-c="ok">DONE</button></div>'
+        :'<div class="ckb a3">'+ans.map(x=>'<button data-a="'+x+'">'+ckTime(x)+'</button>').join('')+'</div>')+'</div>';
+    hands();
+    tip(lv===0?(kind==='set'?'TURN THE SHORT RED HAND TO THE HOUR':'THE SHORT RED HAND SHOWS THE HOUR'):kind==='set'?'DRAG THE HANDS, OR USE THE BUTTONS':'SHORT RED HAND: HOUR. LONG BLUE HAND: MINUTES');
+    if(kind==='set')drag(q('.ckf'))}
+  const mstep=()=>step>=60?0:step;
+  function drag(sv){
+    let who=null,from=0,sum=0,pa=0;
+    const ang=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*200-100,y=(e.clientY-r.top)/r.height*200-100;return {a:(Math.atan2(x,-y)*180/Math.PI+360)%360,d:Math.hypot(x,y)}};
+    const gap=(a,b)=>Math.abs(((a-b+540)%360)-180);
+    const turn=e=>{if(!who||busy||!G.live)return;const {a}=ang(e);
+      if(who==='h'){const m=t%60,h=((Math.round((a-m/2)/30)%12)+12)%12;if(h*60+m!==t){t=h*60+m;blip(500,.03);hands()}return}
+      sum+=((a-pa+540)%360)-180;pa=a;const s=mstep()||60,x=((Math.round((from+sum/6)/s)*s)%720+720)%720;if(x===t)return;t=x;blip(620,.03);hands()};
+    sv.onpointerdown=e=>{if(busy||!G.live)return;e.preventDefault();const p=ang(e),dh=gap(p.a,t/2),dm=gap(p.a,t%60*6);
+      who=!mstep()?'h':p.d>62?'m':dh<dm?'h':'m';from=t;sum=0;pa=t%60*6;try{sv.setPointerCapture(e.pointerId)}catch(_){}turn(e)};
+    sv.onpointermove=turn;sv.onpointerup=sv.onpointercancel=()=>{who=null}}
+  function good(){
+    busy=true;const pay=[10,6][tries]||3;score+=pay;if(!tries){first++;marks[n]='ok'}else marks[n]='hp';n++;
+    q('.wob').classList.add('ding');jingle();buzz(12);const r=fxSize();popText(r.width/2,r.height*.3,'+'+pay,'#ffe066',16);
+    const m=goal%60;tip((tries?'YOU GOT IT! ':['DING DONG! ','PERFECT! ','ON THE DOT! ','SPOT ON! '][n%4])+(ckWords(goal)===ckTime(goal)?ckTime(goal):ckTime(goal)+' IS '+ckWords(goal)));
+    if(n%5===0&&first===n)FXJ.great(n+' IN A ROW!');
+    o.tick({score,count:n});
+    timers.push(setTimeout(()=>{if(!G.live)return;if(n>=CK_N)end();else fresh()},1700))}
+  function end(){
+    if(first===CK_N){score+=20;FXJ.great('MASTER OF TIME! +20');ST.ckPerf=(ST.ckPerf|0)+1}
+    ST.ckRounds=(ST.ckRounds|0)+1;const l=ST.ckLv|0;ST.ckLv=first>=8?Math.min(3,l+1):first<=3?Math.max(0,l-1):l;store();checkBadges();
+    o.tick({score,count:n});timers.push(setTimeout(()=>{if(G.live)o.done()},700))}
+  function miss(){tries++;blip(260,.12,'triangle',.05);
+    const gm=goal%60;
+    if(kind==='read'){tip(tries<2?'NOT THAT ONE. LOOK AT THE SHORT RED HAND FIRST':'COUNT BY 5 AROUND THE CLOCK FOR THE MINUTES');return}
+    const hOk=Math.floor(t/60)===Math.floor(goal/60),mOk=t%60===gm;
+    tip(!hOk&&mOk?'THE LONG HAND IS RIGHT! NOW FIX THE HOUR':hOk&&!mOk?'THE HOUR IS RIGHT! NOW FIX THE LONG BLUE HAND':tries<2?'NOT YET. TRY THE SHORT RED HAND FIRST':'SHORT HAND '+ckShort(goal)+', LONG HAND ON '+(gm%5?gm+' MINUTES':(gm/5||12)))}
+  g.onclick=e=>{
+    if(!G.live||busy||curId!=='clock')return;
+    const a=e.target.closest('[data-a]');
+    if(a){if(+a.dataset.a===goal){a.classList.add('yes');good()}else{a.disabled=true;miss()}return}
+    const c=e.target.closest('[data-c]');if(!c)return;const v=c.dataset.c;
+    if(v==='ok'){if(t===goal)good();else miss();return}
+    const d=+v;t=((t+(Math.abs(d)===60?d:d*(mstep()||60))+720)%720);blip(560,.03);hands()};
+  fresh();
+  return {get:()=>({score,count:n})};
+}
+
+/* ---------- Snack sweeper (7.3): open the snacks, dodge the stinky socks. No clock ---------- */
+const SW_SOCK='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h5v6h1v1h2v1h1v3h-1v1H4v-1H3z" fill="#120e16"/><path d="M4 1h3v6h1v1h2v1h1v1h-1v1H5v-1H4z" fill="#8ad13f"/><path d="M4 1h3v1H4zM4 3h3v1H4z" fill="#f6ede4"/></svg>';
+const SW_SNACK='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h6v1h1v1h1v6h-1v1H9v1H3v-1H2V9H1V3h1V2h1z" fill="#d9a066"/><path d="M4 3h2v2H4zM8 5h1v2H8zM4 7h2v2H4zM7 8h1v1H7z" fill="#5a2f14"/></svg>';
+const SW_PEG='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v5h2V0h2v12H7V8H5v4H3z" fill="#ffc23d"/><path d="M2 5h8v2H2z" fill="#f6ede4"/></svg>';
+/* columns, rows, socks for each board; after the list the last size keeps getting one more sock, up to 18 */
+const SW_LV=[[6,6,4],[6,7,6],[7,7,8],[7,8,10],[7,9,12]];
+const swLevel=k=>k<SW_LV.length?SW_LV[k]:[7,9,Math.min(18,12+k-SW_LV.length+1)];
+function snackSweep(o){
+  const g=$('grid');let k=0,score=0,C=6,R=6,S=4,sock=null,open=null,peg=null,mark=false,sniff=1,lock=false,clean=true,left3=3,cells=[];
+  g.style.gridTemplateColumns='minmax(0,1fr)';g.style.maxWidth='760px';g.style.alignContent='center';g.style.paddingTop='38px';
+  const near=i=>{const r=Math.floor(i/C),c=i%C,a=[];for(let y=-1;y<2;y++)for(let x=-1;x<2;x++)if((x||y)&&r+y>=0&&r+y<R&&c+x>=0&&c+x<C)a.push(i+y*C+x);return a};
+  const num=i=>near(i).filter(j=>sock[j]).length;
+  const pick=q=>g.querySelector(q);
+  function board(){
+    [C,R,S]=swLevel(k);sock=null;open=Array(C*R).fill(0);peg=Array(C*R).fill(0);mark=false;sniff=1;lock=false;clean=true;
+    const st=$('stage'),w=Math.min(st.clientWidth-26,720),h=st.clientHeight-38-12-90-26,z=Math.max(26,Math.floor(Math.min((w-4*(C-1))/C,(h-4*(R-1))/R,90)));
+    g.innerHTML='<div class="swp"><div class="swi" aria-live="polite"></div><div class="swg" style="grid-template-columns:repeat('+C+','+z+'px);grid-auto-rows:'+z+'px">'+Array.from({length:C*R},(_,i)=>'<button class="swc" data-i="'+i+'"></button>').join('')
+      +'</div><div class="swb"><button data-w="mark"></button><button data-w="sniff"></button></div></div>';
+    cells=[...g.querySelectorAll('.swc')];draw()}
+  function draw(){
+    cells.forEach((c,i)=>{const n=open[i]===1?num(i):0,at='Row '+(Math.floor(i/C)+1)+', column '+(i%C+1)+', ';
+      c.className='swc'+(open[i]===1?' op'+(n?' n'+n:' sn'):open[i]===2?' bad':'');
+      c.innerHTML=open[i]===1?(n?String(n):SW_SNACK):open[i]===2?SW_SOCK:peg[i]?SW_PEG:'';
+      c.setAttribute('aria-label',at+(open[i]===1?(n?n+' sock'+(n>1?'s':'')+' nearby':'snack, no socks nearby'):open[i]===2?'stinky sock':peg[i]?'marked':'closed'))});
+    const left=S-peg.filter((p,i)=>p&&!open[i]).length-open.filter(x=>x===2).length;
+    pick('.swi').innerHTML='BOARD '+(k+1)+'&nbsp;&nbsp; SOCKS LEFT <b>'+Math.max(0,left)+'</b>';
+    const m=pick('[data-w=mark]'),s=pick('[data-w=sniff]');
+    m.classList.toggle('on',mark);m.setAttribute('aria-pressed',mark);m.innerHTML=mark?'MARKING<b>TAP TO OPEN AGAIN</b>':'MARK A SOCK<b>OFF</b>';
+    s.disabled=!sniff;s.innerHTML='SNIFF<b>'+(sniff?'SHOWS A SAFE ONE':'USED')+'</b>'}
+  function lay(first){
+    const no=new Set([first,...near(first)]);sock=Array(C*R).fill(0);
+    shuffle([...Array(C*R).keys()].filter(i=>!no.has(i))).slice(0,S).forEach(i=>sock[i]=1)}
+  function dig(i){
+    if(!sock)lay(i);
+    if(sock[i]){open[i]=2;clean=false;draw();cells[i].classList.add('shake');blip(150,.14,'triangle',.06);toast('PEE-YEW! A SOCK',900);if(--left3<=0)lock=true;o.miss&&o.miss();return}
+    let got=0;const q=[i];while(q.length){const j=q.pop();if(open[j]||sock[j])continue;open[j]=1;peg[j]=0;got++;if(!num(j))near(j).forEach(x=>{if(!open[x])q.push(x)})}
+    score+=got;blip(420+Math.min(got,20)*18,.06);buzz(6);draw();o.tick({score,count:k});
+    if(!save.swHint&&num(i)){save.swHint=1;store();toast(num(i)+' MEANS '+num(i)+' SOCK'+(num(i)>1?'S TOUCH':' TOUCHES')+' IT',2600)}
+    if(open.every((x,j)=>x||sock[j]))won()}
+  function won(){
+    lock=true;const pay=10*(k+1)+(clean?10:0);score+=pay;k++;sock.forEach((x,j)=>{if(x&&!open[j])peg[j]=1});draw();
+    ST.swBest=Math.max(ST.swBest|0,k);if(clean)ST.swClean=(ST.swClean|0)+1;store();
+    FXJ.great((clean?'CLEAN PAWS! +':'BOARD CLEAR! +')+pay);jingle();o.tick({score,count:k});left3=Math.min(3,left3+1);o.life&&o.life();checkBadges();
+    timers.push(setTimeout(()=>{if(G.live)board()},1500))}
+  const flag=i=>{if(open[i])return;peg[i]^=1;blip(peg[i]?700:500,.05);draw()};
+  g.onclick=e=>{
+    if(!G.live||lock||curId!=='sweep')return;
+    const c=e.target.closest('.swc');
+    if(c){const i=+c.dataset.i;if(open[i])return;if(mark){flag(i);return}if(peg[i]){toast('MARKED. TURN MARK ON TO TAKE IT OFF',1300);return}dig(i);return}
+    const b=e.target.closest('[data-w]');if(!b)return;
+    if(b.dataset.w==='mark'){mark=!mark;blip(660,.05);draw();return}
+    if(!sniff)return;sniff=0;
+    if(!sock){dig(Math.floor(R/2)*C+Math.floor(C/2));return}
+    const safe=[...Array(C*R).keys()].filter(i=>!open[i]&&!sock[i]),edge=safe.filter(i=>near(i).some(j=>open[j]===1)),from=edge.length?edge:safe;
+    if(from.length)dig(from[Math.floor(Math.random()*from.length)])};
+  g.oncontextmenu=e=>{if(curId!=='sweep')return;const c=e.target.closest('.swc');if(!c)return;e.preventDefault();if(G.live&&!lock)flag(+c.dataset.i)};
+  board();
+  return {get:()=>({score,count:k})};
+}
+
 /* ---------- Beat maker (7.2): a toy with no score. 8 rows by 8 steps, played over 4 chords, one chord a bar ---------- */
 const BM_ROWS=[['HIGH','#ff7ad9'],['','#ff8a6b'],['','#ffc23d'],['LOW','#ffe066'],['BASS','#9b7bff'],['KICK','#ff5a3c'],['CLAP','#3fd0c0'],['HAT','#8ad13f']];
 const BM_NAMES=['High note','Middle high note','Middle low note','Low note','Bass','Kick drum','Clap','Hat'];
@@ -4738,7 +4939,7 @@ const TR_TIERS=[['BRONZE','#c9803c','#7a4418'],['SILVER','#d5dbe6','#7d8794'],['
 const TR_GOALS={
  hungy:[1,20,45,75,110],
  pop:[1,100,250,600,1500],odd:[1,5,10,20,40],dash:[999,50,38,28,18],snap:[1,15,30,70,160],pairs:[999,70,50,35,22],
- catch:[1,15,30,60,120],flip:[1,100,150,220,250],words:[1,15,30,60,120],echo:[1,4,7,11,20],aim:[1,40,100,250,550],
+ catch:[1,15,30,60,120],sweep:[1,60,150,300,600],clock:[1,60,80,100,120],flip:[1,100,150,220,250],words:[1,15,30,60,120],echo:[1,4,7,11,20],aim:[1,40,100,250,550],
  plane:[1,30,80,200,500],boat:[1,30,80,200,500],stack:[1,10,20,40,100],reflex:[1,10,20,40,80],rhythm:[1,30,80,180,400],
  maze:[1,30,80,180,400],paddle:[1,100,250,600,1500],lanes:[1,30,80,200,500],hills:[1,100,250,600,1400],drift:[1,30,80,180,400],
  meteor:[1,10,25,60,150],rope:[1,20,50,120,260],slide:[999,100,70,50,28],lander:[1,60,150,350,800],
@@ -5482,7 +5683,7 @@ function driftCard(c){
   let armT=0;const arm=e=>{if(e&&(e.target!==cr||e.animationName!=='coinrun'))return;clearTimeout(armT);armT=setTimeout(()=>{try{if(!document.hidden&&$('menu').classList.contains('on')&&save.sound)blip(1250,.05,'square',.04)}catch(e){}},15450)};
   cr.addEventListener('animationstart',arm);cr.addEventListener('animationiteration',arm);
 })();
-const GAMES={pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,golf,bowl,puck,wrap,talk,ripple,beat,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
+const GAMES={pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,golf,bowl,puck,wrap,talk,ripple,beat,sweep:snackSweep,clock:clockShop,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
 /* ---------- Add to Home Screen (website copy only). No tracking, nothing is sent anywhere. ---------- */
 const a2Standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const a2iOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
