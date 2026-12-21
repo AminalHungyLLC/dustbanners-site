@@ -809,6 +809,10 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'7.0.9',date:'DEC 21, 2026',lead:'ODD ONE HAS AN END',items:[
+   'ODD ONE gives you 3 wrong taps, and lives no longer come back. Rounds now come to an end',
+   'ODD ONE keeps adding more squares as you go, up to 8 by 8 on a phone',
+   'ODD ONE is a new version, so it starts a fresh best score. Your tickets, badges and trophies stay']},
  {v:'7.0.8',date:'DEC 21, 2026',lead:'NO DOUBLE DAILY',items:[
    'The DAILY button is gone, because the Daily Challenge is already in the game list',
    'WHAT\'S NEW took its place, next to PRIZES']},
@@ -1476,7 +1480,7 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><ellipse cx="26" cy="30" rx="14" ry="11" fill="#ffc23d"/><rect x="18" y="20" width="5" height="20" fill="#2a2132"/><rect x="29" y="20" width="5" height="20" fill="#2a2132"/><ellipse cx="18" cy="16" rx="8" ry="6" fill="#bfe6ff"/><ellipse cx="34" cy="16" rx="8" ry="6" fill="#bfe6ff"/></svg>'},
  {id:'pop',name:'BUBBLE POP',tip:'Pop what floats up. Quick pops build a combo.',hud:'SCORE',end:'POINTS THIS ROUND',
   icon:'<svg viewBox="0 0 52 52"><circle cx="22" cy="30" r="16" fill="#ff5a3c"/><rect x="12" y="20" width="7" height="7" fill="#fff" opacity=".85"/><circle cx="40" cy="14" r="9" fill="#3fd0c0"/><rect x="35" y="9" width="4" height="4" fill="#fff"/></svg>'},
- {id:'odd',lives:5,grace:1500,earn:10,name:'ODD ONE',tip:'5 lives. Earn bonus lives: 10 finds win one. One tile is a different shade. Find it. It gets harder slowly, and the odd tile glows softly if you get stuck.',hud:'FOUND',end:'ODD TILES FOUND',
+ {id:'odd',lives:3,grace:1500,name:'ODD ONE',tip:'3 wrong taps and the round ends. One tile is a different shade. Find it. It gets harder slowly, and the odd tile glows softly if you get stuck.',hud:'FOUND',end:'ODD TILES FOUND',
   icon:'<svg viewBox="0 0 52 52"><rect x="4" y="4" width="20" height="20" rx="3" fill="#0b8e86"/><rect x="28" y="4" width="20" height="20" rx="3" fill="#0b8e86"/><rect x="4" y="28" width="20" height="20" rx="3" fill="#0b8e86"/><rect x="28" y="28" width="20" height="20" rx="3" fill="#3fd0c0"/></svg>'},
  {id:'dash',name:'NUMBER DASH',tip:'Tap 1 to 16 in order. Lowest time wins.',low:true,hud:'TIME',end:'SECONDS TO TAP ALL 16',
   icon:'<svg viewBox="0 0 52 52"><rect x="3" y="3" width="46" height="46" rx="6" fill="#ffc23d"/><text x="26" y="33" text-anchor="middle" font-family="&quot;Press Start 2P&quot;,monospace" font-size="13" fill="#2a1712">123</text></svg>'},
@@ -2099,7 +2103,7 @@ const RULES={
  hungy:['No limit. Most runs last 20 seconds to 2 minutes','3. Eating 10 snacks wins a heart back. Hearts give a life back, and bonus lives stack up to 6','Meters you run. Tickets come from the tickets you grab and from distance. Rides and zones add surprises','You lose all 3 hearts'],
  daily:['Each stage has its own clock','3','Clear stages for points. Faster clears score more','You fail 3 stages'],
  pop:['30 s','none','Points for each bubble. Quick pops build a combo','The 30 seconds run out'],
- odd:['No limit','5. A wrong tap gives a short safe moment. Earn bonus lives: every 10 finds wins one, up to 9','1 point for each odd tile you find. Fast finds in a row add a combo bonus','You tap 5 wrong tiles'],
+ odd:['No limit','3. A wrong tap gives a short safe moment. No lives come back','1 point for each odd tile you find. Fast finds in a row add a combo bonus','You tap 3 wrong tiles'],
  dash:['Stopwatch, no limit','none','Your time. The lowest time wins','You tap all 16 numbers'],
  snap:['No limit','5. A miss gives a short safe moment. Earn bonus lives: every 8 hits wins one, up to 9','Points for each tap in the gold zone. The middle earns more','You miss the gold zone 5 times'],
  pairs:['Stopwatch, no limit','none','Your time. The lowest time wins','You match all 8 pairs'],
@@ -2312,7 +2316,8 @@ function pop(o){
 /* ---------- Odd one v1.1: gentler ramp, floor of 9, slow grid growth, help pulse, combo ---------- */
 /*@@ODD-BEGIN@@*/
 const oddGap=k=>Math.max(9,24-k*.6);
-const oddSize=(k,narrow)=>Math.min(narrow?5:6,2+Math.floor(k/5));
+/* 7.0.9: the grid keeps growing, up to 8 by 8 on a phone and 9 by 9 on a wider screen, so long rounds get harder */
+const oddSize=(k,narrow)=>Math.min(narrow?8:9,2+Math.floor(k/5));
 const oddSatShift=k=>k<8?0:Math.min(14,(k-8)*1.2);
 /*@@ODD-END@@*/
 function odd(o){
@@ -4930,7 +4935,7 @@ function bossWin(){
   d.innerHTML=`<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('happy')}</svg><svg class="bnr" viewBox="0 0 12 14" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="14" fill="#8c5426"/><rect x="2" y="1" width="9" height="7" fill="#d33b2b" stroke="#120e16" stroke-width=".6"/><rect x="4" y="3" width="5" height="1" fill="#ffe066"/><rect x="4" y="5" width="3" height="1" fill="#ffe066"/></svg><span>BOSS DOWN!</span>`;
   st.appendChild(d);setTimeout(()=>d.remove(),2400);bannerDrop()}
 
-const GAME_V={hungy:'2.1',derby:'2.1',kick:'1.2',golf:'1.1',puck:'1.2',odd:'1.2',math:'1.0',bee:'1.0',drift:'2.1',driftroad:'2.1',snap:'1.1',aim:'1.1',rope:'1.1',hoops:'1.1',catch:'1.1',maze:'1.1',words:'1.1'};
+const GAME_V={hungy:'2.1',derby:'2.1',kick:'1.2',golf:'1.1',puck:'1.2',odd:'1.3',math:'1.0',bee:'1.0',drift:'2.1',driftroad:'2.1',snap:'1.1',aim:'1.1',rope:'1.1',hoops:'1.1',catch:'1.1',maze:'1.1',words:'1.1'};
 const gvOf=id=>GAME_V[id]||'1.0';
 function verMigrate(){if(!save.ver||typeof save.ver!=='object')save.ver={};if(!save.verMsg||typeof save.verMsg!=='object')save.verMsg={};let ch=false;Object.keys(GAME_V).forEach(id=>{const v=GAME_V[id];if(v==='1.0')return;const pv=save.ver[id]||'1.0';if(pv===v)return;let had=false;if(save.best[id]!=null){save.best[id+'@'+pv]=save.best[id];delete save.best[id];had=true}if(Array.isArray(save.hi[id])){if(save.hi[id].length)had=true;save.hi[id+'@'+pv]=save.hi[id];delete save.hi[id]}if(id==='hungy'){if(ST.hBest){ST['hBest@'+pv]=ST.hBest;ST.hBest=0;had=true}if(ST.hungyBest){ST['hungyBest@'+pv]=ST.hungyBest;ST.hungyBest=0;had=true}}save.ver[id]=v;if(had)save.verMsg[id]=1;ch=true});if(ch)store()}
 verMigrate();
