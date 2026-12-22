@@ -17,7 +17,8 @@
 <meta name="application-name" content="Aminal's Arcade">
 <meta name="claude:search" content="Aminal's Arcade, a pocket arcade with an endless arcade run (levels that speed up, three lives, a boss every fifth level), a daily challenge, Aminal Hungy (a side-scrolling snack run), and more than forty quick, calm mini-games for idle moments: bubble popping, spotting the odd tile, tapping numbers in order, timing taps, matching pairs, catching falling stars, a lights-off logic puzzle, unscrambling words, repeating light patterns, banking a ball into a target, flying a paper plane through rings, cracks and under bridges, steering a river boat between rocks and buoys, stacking blocks, quick reflex taps, tapping to a beat, sliding through mazes, breaking bricks with a paddle, three car games (lane dodging, hill hopping, drifting through cones), dodging meteors, dropping a ball into a cup, sliding number tiles, landing on the moon, popping bubble wrap, a tap-to-hear board of funny words, and a no-score ripple toy. Old arcade cabinet look with pixel lettering, scanlines, chiptune music, color themes, badges, a stats page, a What's new list of versions and a high-score table per game where you enter three letters or numbers. Built for one-thumb play on a device with short rounds and a daily streak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap"></noscript>
 <meta name="format-detection" content="telephone=no">
 <style>
 :root{color-scheme:dark;--rbf:#ff7ad9;--bg:#120e16;--panel:#1e1824;--panel2:#2a2132;--ink:#f6ede4;--soft:#b9a9b8;--main:#ff5a3c;--teal:#3fd0c0;--gold:#ffc23d;--line:#3a2f44;--px:'Press Start 2P',ui-monospace,monospace}
@@ -72,6 +73,23 @@ main{flex:1;position:relative;overflow:hidden}
 .a-brick{animation:brick 2.8s steps(1) infinite}
 @keyframes brick{50%{opacity:.35}}
 header[hidden]{display:none}
+/* 10.0.1: in PRIZES the tickets stay in view beside the title */
+#hdtix{display:flex;align-items:center;gap:6px;font:15px/1.3 var(--px);color:var(--gold);white-space:nowrap}
+#hdtix[hidden]{display:none}
+#hdtix svg{width:24px;height:16px;flex:none}
+header:has(#hdtix:not([hidden])) h1{flex:0 1 auto;margin-left:auto}
+header:has(#hdtix:not([hidden])) #hdtix{margin-right:auto}
+header:has(#hdtix:not([hidden])) #pause{display:none}
+/* 10.0.1: WHAT I CAN GET, and how close each prize is */
+#shop .canbtn{display:block;width:100%;min-height:44px;margin:12px 0 4px;font-size:11px}
+#shop.only .prize:not(.can),#shop.only .newsintro:not(.cannone),#shop.only .mysnote,#shop.only .codebox{display:none}
+#shop.only .pgrid.none,#shop.only .sec.none{display:none}
+#shop.only .pgrid::after{display:none!important}
+.pbar{display:block;width:80%;height:8px;margin-top:auto;border:1px solid var(--soft);border-radius:3px;overflow:hidden;background:var(--bg)}
+.pbar i{display:block;height:100%;background:var(--teal)}
+.prize.can .pbar i{background:var(--gold)}
+.prize b{text-align:center}
+@media(max-width:374px){header:has(#hdtix:not([hidden])) h1,#hdtix{font-size:12px}#hdtix{gap:4px}#hdtix svg{width:18px;height:12px}}
 .streak{display:flex;gap:10px;align-items:center;margin:14px 2px 4px;color:var(--soft);font-weight:800;font-size:15px}
 .streak b{color:var(--gold);font:16px var(--px)}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
@@ -950,6 +968,7 @@ body:has(#play.on) .tpop.soway{opacity:0}
 <header hidden>
   <button class="ib" id="back" aria-label="Back to games" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <h1 id="title"></h1>
+  <span id="hdtix" hidden></span>
   <button class="ib" id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
   <button class="ib" id="snd" aria-label="Sound off" aria-pressed="false"></button>
 </header>
@@ -1119,6 +1138,8 @@ body:has(#play.on) .tpop.soway{opacity:0}
 <script>
 {
 const $=id=>document.getElementById(id);
+/* 10.0.1: the page does not wait for its letters */
+try{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap';document.head.appendChild(l)}catch(e){}
 const KEY='fidgetPocket.v1';
 let save={best:{},hi:{},name:'',streak:0,last:'',plays:0,sound:false};
 /* 8.2: LAST is the text this page last read or wrote under KEY. Another text there means that another page played on */
@@ -1246,7 +1267,7 @@ const oldKeep=e=>{const n=Date.now();if(n-e.t<OLD_MS+30*864e5){delete e.x;return
 if(lsGet(OLDK)!=null)oldWrite(oldAll().filter(oldKeep));
 /* START OVER and BRING BACK ask this before their first write. A page that is behind opens again, so its older picture never goes over newer play */
 const pageBehind=()=>{const d=lsGet(KEY);if(d==null||d===LAST)return false;soReload();return true};
-const store=()=>{
+const store=()=>{if(typeof hdTix==='function')hdTix();
   if(FROZEN||genMoved()||pageBehind())return false;
   try{window.__tw&&window.__tw()}catch(e){}
   return !batching&&flushGame()
@@ -1260,6 +1281,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'10.0.1',date:'DEC 22, 2026',lead:'TICKETS IN VIEW',items:[
+   'Your tickets now stay at the top of PRIZES while you scroll.',
+   'Tap something you wear again to take it off.',
+   'See what you can get with your tickets.',
+   'Bars show how close you are to each prize.',
+   'The arcade opens before its fancy letters arrive.']},
  {v:'10.0',date:'DEC 22, 2026',big:true,lead:'MAKE A FACE AND FLY A SLEIGH',items:[
    'Try DIAL-UP EMOJI in TOYS.',
    'Tap a face to see what it means.',
@@ -2308,7 +2335,7 @@ const wornAt=s=>{if(s!=='fit'){const x=ownFit(save[s]);if(x&&fitSlot(x)===s)retu
 const curFit=()=>wornAt('fit'),curFace=()=>wornAt('face'),curBack=()=>wornAt('back');
 const wornFit=x=>x.id?wornAt(fitSlot(x))===x:!curFit();
 function wearSettle(){const y=ownFit(save.fit),s=fitSlot(y);if(s==='face'||s==='back'){if(!wornAt(s)||wornAt(s)===y)save[s]=y.id;save.fit=''}}
-function wearFit(id,toggle){wearSettle();const x=ownFit(id),s=fitSlot(x);if(!x){save.fit='';return}save[s]=toggle&&s!=='fit'&&save[s]===id?'':id}
+function wearFit(id,toggle){wearSettle();const x=ownFit(id),s=fitSlot(x);if(!x){save.fit='';return}save[s]=toggle&&save[s]===id?'':id}
 function wearOff(s){wearSettle();save[s]=''}
 const lookOwn=(id,s)=>{const x=LKX(id);if(!x)return false;if(!x.cost)return !x.plays||(save.plays|0)>=x.plays||!!save.own['look:'+x.id];
   return !!save.own['look:'+x.id]||(id==='rainbow'&&s==='face'&&!!save.own['set:rshades']&&(curFace()||{}).id==='shades')};
@@ -3254,7 +3281,7 @@ const MUPIC={
 function muPV(x){if(MUPIC[x.id])return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/>${MUPIC[x.id]}</svg>`;
   if(x.th!=null)return `<svg viewBox="0 0 64 40" style="filter:${THEMES[x.th][1]||'none'}">${(x.th===RBTH?RBBAND:THEMES[x.th][3]==='hc'?['#fff','#000','#000','#ffe600']:['#ff5a3c','#ffc23d','#3fd0c0','#2a2132']).map((c,i,a)=>`<rect x="${i*64/a.length}" width="${64/a.length+.5}" height="40" fill="${c}"/>`).join('')}${THEMES[x.th][3]==='hc'?'<rect x="1" y="1" width="62" height="38" fill="none" stroke="#fff" stroke-width="2"/>':''}<rect x="14" y="2" width="33" height="34" rx="4" fill="#0b0810" opacity=".72"/><path d="M26 28V10l18-4v18" fill="none" stroke="#fff" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="#fff"/><circle cx="40" cy="24" r="5" fill="#fff"/></svg>`;
   const c='#3fd0c0';return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><path d="M26 28V10l18-4v18" fill="none" stroke="${c}" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="${c}"/><circle cx="40" cy="24" r="5" fill="${c}"/></svg>`}
-const BOXPV='<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><rect x="16" y="12" width="32" height="24" fill="#9b7bff" stroke="#120e16" stroke-width="2.5"/><rect x="14" y="8" width="36" height="8" fill="#ff7ad9" stroke="#120e16" stroke-width="2.5"/><rect x="29" y="8" width="6" height="28" fill="#ffc23d"/><text x="32" y="31" font-size="12" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="bold">?</text></svg>';
+const BOXPV='<svg viewBox="0 0 64 40"><rect x="16" y="12" width="32" height="24" fill="#9b7bff" stroke="#120e16" stroke-width="2.5"/><rect x="14" y="8" width="36" height="8" fill="#ff7ad9" stroke="#120e16" stroke-width="2.5"/><rect x="29" y="8" width="6" height="28" fill="#ffc23d"/><text x="32" y="31" font-size="12" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="bold">?</text></svg>';
 const MUS=[{id:'',name:'THEME MUSIC',cost:0},...BONUS];
 const SHOPS=[
  {k:'fur',title:'AMINAL FUR',list:FURS,f:'fur',pv:x=>mascPV({fur:x.c})},
@@ -3325,11 +3352,12 @@ function boxPool(){
 function mystery(){const pool=boxPool();if(!pool.length)return null;const w=pool[Math.floor(Math.random()*pool.length)];save.own[w[0]]=1;return w[1]}
 function drawShop(){
   const boxLeft=boxPool().length;
+  const off=key=>/^(fit|hat):./.test(key)?'TAP TO TAKE OFF':'IN USE',bar=(have,need)=>`<span class="pbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,Math.floor(have/need*100)))}%"></i></span>`;
   const st=(own,use,cost)=>use?['use','IN USE']:own?['','USE']:save.tix>=cost?['can',cost+' TICKETS']:['lock',cost+' TICKETS'];
-  const item=(key,name,pv,own,use,cost,rank)=>{const [c,t]=!own&&holNote(key)?['lock',holNote(key)]:rank&&!own?['lock','LV '+rank+' PRIZE']:st(own,use,cost);return `<button class="prize ${c}" data-k="${key}">${pv}<span>${esc(name)}</span><b>${t}</b></button>`};
-  $('shop').innerHTML=`<div class="tixline">${TIX}<span>${save.tix}</span></div>
-   <p class="newsintro">Every round earns tickets: 3 a round, 5 more when you beat your old best and 10 more for a new top score. Arcade runs earn more the further you get. Trophies, badges, goals and levels pay tickets too. LV prizes are free: just reach that level.</p>
-   <div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${!boxLeft?'':save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${boxLeft?MYST+' TICKETS':'ALL YOURS!'}</b></button><p class="mysnote">${boxLeft?"A random prize you don't have yet. "+boxLeft+' left.':(FITS.every(x=>!x.box||save.own['fit:'+x.id])&&AKINDS.every(k=>akFound(k.id))?'You have every prize that tickets can buy! Aminal needs a bigger closet.':'You have every prize from this box! Next, save up for the Aminals and special outfits below.')}</p></div>
+  const item=(key,name,pv,own,use,cost,rank)=>{const [c,t]=!own&&holNote(key)?['lock',holNote(key)]:rank&&!own?['lock','LV '+rank+' PRIZE']:st(own,use,cost);const wait=!own&&!holNote(key)&&!rank&&cost;return `<button class="prize ${c}" data-k="${key}">${pv}<span>${esc(name)}</span><b>${c==='use'?off(key):t}</b>${wait?bar(save.tix,cost):''}</button>`};
+  hdTix();
+  $('shop').innerHTML=`<button class="key canbtn" id="canbtn" type="button"></button><p class="newsintro cannone" id="cannone" role="status" hidden>Nothing yet. Play a game and earn some tickets!</p>   <p class="newsintro">Every round earns tickets: 3 a round, 5 more when you beat your old best and 10 more for a new top score. Arcade runs earn more the further you get. Trophies, badges, goals and levels pay tickets too. LV prizes are free: just reach that level.</p>
+   <div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${!boxLeft?'':save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${boxLeft?MYST+' TICKETS':'ALL YOURS!'}</b>${boxLeft?bar(save.tix,MYST):''}</button><p class="mysnote">${boxLeft?"A random prize you don't have yet. "+boxLeft+' left.':(FITS.every(x=>!x.box||save.own['fit:'+x.id])&&AKINDS.every(k=>akFound(k.id))?'You have every prize that tickets can buy! Aminal needs a bigger closet.':'You have every prize from this box! Next, save up for the Aminals and special outfits below.')}</p></div>
    ${partyTile()}
    ${lkShop()}
    <div class="sec">KINDS OF AMINAL</div><div class="pgrid">${AKINDS.filter(k=>k.id).map(k=>item('kd:'+k.id,k.name,`<span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span>`,akFound(k.id),curKind().id===k.id,KPRICE[k.id])).join('')}</div>
@@ -3338,10 +3366,16 @@ function drawShop(){
    <div class="sec">CAR SKINS: LANE DODGE, HILL HOPPER, DRIFT TRACK</div><div class="pgrid">${CARS.map(x=>item('car:'+x.id,x.name,`<span class="pv">${carPV(x)}</span>`,!x.cost||!!save.own['car:'+x.id],carSkin()===x,x.cost)).join('')}</div>
    ${SHOPS.map(S=>{const cur=pickOwn(S.list,S.k,save[S.f]);return `<div class="sec">${S.title}</div><div class="pgrid">${S.list.map(x=>item(S.k+':'+x.id,x.name,`<span class="pv">${S.pv(x)}</span>`,freeX(x)||!!save.own[S.k+':'+x.id],S.k==='fit'?wornFit(x):cur===x,x.cost,x.rank)).join('')}</div>`}).join('')}
    <div class="codebox"><label for="codein">GOT A CODE?</label><div class="coderow"><input id="codein" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="5 LETTERS"><button class="key" id="codego" type="button">OPEN</button></div><p id="codemsg" role="status"></p></div>`;
+  shopFilter();
 }
+/* 10.0.1: the button at the top of PRIZES shows only what the tickets can buy now. Opening PRIZES starts with everything */
+let shopOnly=false;
+function shopFilter(){$('shop').querySelectorAll('.pgrid').forEach(g=>{const none=!g.querySelector('.can');let h=g.previousElementSibling;if(h&&h.classList.contains('newsintro'))h=h.previousElementSibling;g.classList.toggle('none',none);if(h&&h.classList.contains('sec'))h.classList.toggle('none',none)});
+  const n=($('shop').innerHTML.match(/class="prize can"/g)||[]).length,b=$('canbtn');b.textContent=shopOnly?'SHOW ALL PRIZES':'WHAT I CAN GET: '+n;$('shop').classList.toggle('only',shopOnly);$('cannone').hidden=!shopOnly||n>0}
 $('shop').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codein'){e.preventDefault();codeTry()}});
 $('shop').addEventListener('click',e=>{
   if(e.target.closest('#codego')){codeTry();return}
+  if(e.target.closest('#canbtn')){shopOnly=!shopOnly;blip(660,.04);shopFilter();$('shop').scrollTop=0;return}
   const b=e.target.closest('.prize');if(!b)return;
   const [kind,id]=b.dataset.k.split(':');let name,cost,own,key;
   if(kind==='lk'){lkShopTap(b,id);return}
@@ -3369,7 +3403,7 @@ $('shop').addEventListener('click',e=>{
     if(!own){if(save.tix<cost){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(cost-save.tix)+' MORE';return}
       if(!sureTap(b,cost))return;
       save.tix-=cost;ST.spent=(ST.spent|0)+cost;save.own[key]=1;jingle();banner('UNLOCKED: '+prName(key));const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
-    if(kind==='fit')wearFit(id,own);else save[S.f]=id;if(kind==='fur')rbOff(id);
+    if(kind==='fit')wearFit(id,own);else if(kind==='hat'&&own&&save.hat===id)save.hat='';else save[S.f]=id;if(kind==='fur')rbOff(id);
     if(kind==='mu')save.song=id?'mu:'+id:'match';
     if(kind==='snd'){sndTry=performance.now()+400;[523,659,784].forEach((f,i)=>setTimeout(()=>blip(f,.1),i*90))}
     else if(kind==='mu'){mus.step=0;drawSongBtn();if(save.music)banner('MUSIC: '+curTrack().name)}
@@ -3396,7 +3430,8 @@ function fillScreen(){try{
   const on=navigator.standalone===true&&gap>8&&gap<90,h=on?full+'px':'';
   d.style.height=h;document.body.style.height=h;$('app').style.height=h}catch(e){}}
 fillScreen();addEventListener('resize',fillScreen);addEventListener('orientationchange',()=>setTimeout(fillScreen,300));
-function show(which){if(which==='menu')holSync();
+function hdTix(){const e=$('hdtix');if(e&&!e.hidden){e.innerHTML=TIX+'<span>'+save.tix+'</span>';e.setAttribute('aria-label',save.tix+' tickets');e.setAttribute('role','img')}}
+function show(which){if(which==='menu')holSync();$('hdtix').hidden=which!=='shop';
   ['menu','scores','news','stats','shop','songs','trophies','stuff','aminalroom','play'].forEach(s=>$(s).classList.toggle('on',s===which));
   $('back').hidden=which==='menu';$('snd').hidden=which==='menu';$('pause').hidden=true;musicSong(which==='play'?1:0);if(which!=='menu')plStep();
   document.querySelector('header').hidden=which==='menu';zoomLock(which==='play');
@@ -3404,7 +3439,7 @@ function show(which){if(which==='menu')holSync();
   if(which==='scores'){$('title').textContent='HI-SCORES';drawScores();$('scores').scrollTop=0}
   if(which==='news'){$('title').textContent="WHAT'S NEW";drawNews();$('news').scrollTop=0}
   if(which==='stats'){$('title').textContent='STATS';drawStats();$('stats').scrollTop=0}
-  if(which==='shop'){$('title').textContent='PRIZES';drawShop();$('shop').scrollTop=0}
+  if(which==='shop'){$('title').textContent='PRIZES';shopOnly=false;drawShop();$('shop').scrollTop=0}
   if(which==='songs'){$('title').textContent='SONG';drawSongs();$('songs').scrollTop=0}
   if(which==='trophies'){$('title').textContent='TROPHIES';drawTrophies();$('trophies').scrollTop=0}
   {const a2=$('a2card');if(a2)a2.style.display=which==='menu'?'':'none'}
@@ -8547,13 +8582,15 @@ function lkTap(s,id){
   lkTry={s,id,t:performance.now()};blip(560,.05);drawRoom();rmSay('TRYING ON '+lkName(id))}
 /* two ready-made sets in PRIZES */
 function lkShop(){
-  const tile=(k,n,pv,own,use,cost,note)=>`<button class="prize ${use?'use':own?'':note?'lock':save.tix>=cost?'can':'lock'}" data-k="lk:${k}"><span class="pv">${pv}</span><span>${n}</span><b>${use?'IN USE':own?'USE':note||cost+' TICKETS'}</b></button>`;
+  const tile=(k,n,pv,own,use,cost,note)=>`<button class="prize ${use?'use':own?'':note?'lock':save.tix>=cost?'can':'lock'}" data-k="lk:${k}"><span class="pv">${pv}</span><span>${n}</span><b>${use?'TAP TO TAKE OFF':own?'USE':note||cost+' TICKETS'}</b>${own?'':`<span class="pbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,Math.floor(note?parseInt(note)/parseInt(note.split('/')[1])*100:save.tix/cost*100)))}%"></i></span>`}</button>`;
   const sh=FITS.find(x=>x.id==='shades'),rs=!!save.own['fit:shades']&&(!!save.own['set:rshades']||lookOwn('rainbow'));
   return `<div class="sec">MOVING LOOKS</div><p class="newsintro">Get a look once and put it on anything: fur, hats, glasses, clothes, your ball, even your car. Pick where in YOUR AMINAL.</p><div class="pgrid">${tile('rshades','RAINBOW SUNGLASSES',mascPV({face:sh,lk:{face:'rainbow'}}),rs,rs&&curFace()===sh&&lookOf('face')==='rainbow',lkRsCost())}${LOOKS.filter(x=>x.id).map(x=>tile(x.id,x.name,mascPV({hat:null,fit:null,lk:{fur:x.id}},x.id),lookOwn(x.id),lkFam(lookOf('fur'))===x.id,x.cost,x.plays?(save.plays|0)+'/'+x.plays+' ROUNDS':'')).join('')}</div>`}
 /* the pair costs less if you already own one half */
 const lkRsCost=()=>lookOwn('rainbow')?50:save.own['fit:shades']?40:80;
 function lkShopTap(b,id){
   if(id==='rshades'){const own=!!save.own['fit:shades']&&(!!save.own['set:rshades']||lookOwn('rainbow'));
+    /* 10.0.1: a second tap takes them off again */
+    if(own&&(curFace()||{}).id==='shades'&&lookOf('face')==='rainbow'){blip(440,.06);wearFit('shades',1);setLook('face','');store();mascDraw();drawShop();return}
     if(!own){const c=lkRsCost();if(save.tix<c){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(c-save.tix)+' MORE';return}
       save.tix-=c;ST.spent=(ST.spent|0)+c;save.own['fit:shades']=1;save.own['set:rshades']=1;jingle();banner('UNLOCKED: RAINBOW SUNGLASSES');const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}else blip(700,.06);
     wearFit('shades');setLook('face','rainbow');store();mascDraw();drawShop();checkBadges();return}
