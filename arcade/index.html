@@ -113,7 +113,7 @@ header[hidden]{display:none}
 .badge b{display:block;font:11px/1.5 var(--px);color:var(--gold)}
 .badge span{font-size:13px;font-weight:700;color:var(--soft)}
 .gtable td:first-child{width:auto;color:var(--ink);font-size:11px}
-.gtable td{font-size:11px}
+.gtable td{font-size:11px;line-height:1.5}
 .gtable .oldb{display:block;margin-top:4px;font-size:9px;color:var(--soft)}
 .gtable td:nth-child(2){text-align:right;color:var(--soft)}
 .banner{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:var(--gold);color:#2a1712;padding:10px 14px;border-radius:6px;font:12px/1.5 var(--px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:60;text-align:center;box-shadow:0 4px 0 #000;max-width:90vw}
@@ -294,6 +294,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #app.rbtheme::before{content:'';display:block;flex:0 0 auto;height:6px;background:linear-gradient(90deg,#ff3b3b 0 17%,#ff8a00 17% 33%,#ffe066 33% 50%,#8ad13f 50% 67%,#3fd0c0 67% 83%,#9b7bff 83%)}
 #app.rbtheme .big-btn,#app.rbtheme .go,#app.rbtheme .hero{background-image:linear-gradient(90deg,#ff3b3b 0 17%,#ff8a00 17% 33%,#ffe066 33% 50%,#8ad13f 50% 67%,#3fd0c0 67% 83%,#9b7bff 83%);background-size:100% 5px;background-repeat:no-repeat;background-position:0 100%}
 .prize .sw{width:64px;height:40px;border-radius:4px;background:linear-gradient(90deg,#ff5a3c 0 25%,#ffc23d 25% 50%,#3fd0c0 50% 75%,#2a2132 75%)}
+/* 8.2: HIGH CONTRAST shows its own colors. Its song has the same bars (muPV) */
+.prize .sw.hcsw{background:linear-gradient(90deg,#fff 0 25%,#000 25% 75%,#ffe600 75%);box-shadow:0 0 0 2px #fff inset}
 .prize b{color:var(--gold);font-weight:400}
 .prize.use{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
 .prize.use b{color:var(--teal)}
@@ -688,6 +690,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #app[data-th=hc]{--bg:#000;--panel:#000;--panel2:#0d0d0d;--ink:#fff;--soft:#fff;--main:#000;--teal:#ffe600;--gold:#ffe600;--line:#fff}
 #app[data-th=hc] button,#app[data-th=hc] .board,#app[data-th=hc] .prize,#app[data-th=hc] .rules,#app[data-th=hc] .hero{outline:3px solid #fff;outline-offset:-3px}
 #app[data-th=hc] .go,#app[data-th=hc] .big-btn.on{background:#ffe600;color:#000}
+#app[data-th=hc] .big-btn.on span{color:#000}
 @media (prefers-reduced-motion:reduce){#app[data-th=holiday] #menu.on::before,#app[data-th=dust] #menu.on::before,#app[data-th=space] #menu.on::before{animation:none!important}}
 
 
@@ -719,7 +722,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .startbig{display:block;width:100%;margin:12px 0 4px;min-height:66px;font:18px var(--px);background:var(--teal);color:#0d2422;border:3px solid #1f8a7e;border-radius:10px;box-shadow:0 5px 0 #000;cursor:pointer;animation:startpulse 1.8s ease-in-out infinite}
 .startbig:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .startnote{font:10px/1.6 var(--px);color:var(--gold);text-align:center;margin:18px 0 6px}
-/* 7.0.6: the home screen rows, in Kyle's order */
+/* 7.0.6: the home screen rows, in the owner's order */
 .home6{gap:8px}
 .h6{display:grid;gap:6px}
 .h6start{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}
@@ -731,6 +734,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .topbar .h6 .set-btn b{display:block;font-size:9px;line-height:1.35;color:var(--gold);max-width:100%;overflow-wrap:anywhere}
 .topbar .h6 .set-btn[aria-pressed=true] b{color:#0d2422}
 .topbar .h6 .big-btn span{font-size:9px}
+/* 8.2: on a narrow phone the letters of these eight buttons are just small enough for a word of eight (TROPHIES, MIDNIGHT) */
+@media (max-width:389px){.topbar .h6four .big-btn,.topbar .h6four .set-btn{font-size:min(10px,3.125vw - 2px);padding-left:0;padding-right:0}.topbar .h6four .set-btn b{font-size:min(9px,3.125vw - 2px)}}
 .topbar .h6 .big-btn:not(.rdy):not(.prizes-btn){background-color:var(--panel2);color:var(--ink);border:2px solid var(--line)}
 .topbar .h6 .big-btn:not(.rdy):not(.prizes-btn) span{color:var(--gold)}
 #goalchip.on{border-color:var(--gold)}
@@ -743,7 +748,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .hero p:empty{display:none}
 @keyframes startpulse{50%{transform:scale(1.03)}}
 details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(--ink)}.vhead{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;color:var(--ink);text-align:left;font:inherit;padding:6px 2px;cursor:pointer}.varr{flex:0 0 auto;width:0;height:0;border-left:9px solid var(--teal);border-top:6px solid transparent;border-bottom:6px solid transparent}.vhead[aria-expanded=true] .varr{border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--teal);border-bottom:0}.vname{flex:0 0 auto;font:11px var(--px)}.vone{font-size:13px;line-height:1.3;color:var(--soft);font-weight:700}.vbody[hidden]{display:none}.vfold ul{margin-top:6px}details.vbox ul{margin-top:8px}
-.bandc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bandc .key{padding:0 10px;font-size:10px}</style>
+.bandc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bandc .key{padding:0 10px;font-size:10px}
+/* 8.2 code box and START OVER */
+.codebox{margin:26px 0 10px;padding:14px 12px;border-top:2px solid var(--line);color:var(--soft);text-align:center}
+.codebox label,#sover label{display:block;font:11px/1.5 var(--px);color:var(--soft)}
+.coderow{display:flex;gap:8px;justify-content:center;margin:10px auto 0;max-width:320px}
+.coderow input{flex:1 1 0;min-width:0;min-height:46px;border-radius:6px;border:2px solid var(--soft);background:#0b0810;color:var(--ink);font:16px var(--px);text-align:center;text-transform:uppercase;padding:0 6px;-webkit-user-select:text;user-select:text}
+.coderow input::placeholder{color:var(--soft);opacity:1}
+.coderow input:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.coderow .key{min-width:84px;min-height:46px;font-size:12px;color:var(--ink)}
+#codemsg,.somsg{min-height:1.5em;margin:10px 0 0;font:700 16px/1.45 system-ui,sans-serif;color:var(--ink)}
+.sohost{margin-top:56px;text-align:center}.sobox{margin-bottom:14px}.sobox p{margin:0 0 10px;font-weight:700;font-size:16px;color:var(--soft)}.sobox .key{width:100%;font-size:11px;color:var(--ink)}
+.sobtn{min-height:44px;padding:0 16px;margin:10px 0 24px;background:none;border:2px solid var(--line);border-radius:6px;color:var(--soft);font:10px/1.5 var(--px);cursor:pointer}
+#sover{position:fixed;inset:0;z-index:75;background:rgba(8,5,12,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+#sover .box{background:var(--panel);border:3px solid var(--teal);border-radius:12px;padding:16px;max-width:400px;width:100%;max-height:94%;overflow:auto;text-align:center;color:var(--ink)}
+#sover h2{font:16px/1.5 var(--px);margin:0 0 10px;color:var(--gold)}#sover h3{font:11px/1.5 var(--px);margin:12px 0 4px;color:var(--teal)}#sover p{margin:0 0 8px;font:700 16px/1.5 system-ui,sans-serif}
+#sover .go{display:block;width:100%;min-height:64px;margin:16px 0 0;border:0;border-radius:8px;background:var(--teal);color:#0d2422;font:14px var(--px);cursor:pointer}#sover .sobtn{margin:16px 0 0}
+#soend{outline:none}#sobk{display:block;width:100%;height:84px;margin:8px 0;border:2px solid var(--line);border-radius:6px;background:#0b0810;color:var(--ink);font:16px/1.4 monospace;resize:none;-webkit-user-select:text;user-select:text}#socopy{width:100%;min-height:46px;font-size:12px;color:var(--ink)}
+/* the cards sit outside #app, so soBox tells them about HIGH CONTRAST. The red hold button keeps its colors */
+#sover[data-th=hc]{--panel:#000;--panel2:#0d0d0d;--ink:#fff;--soft:#fff;--teal:#ffe600;--gold:#ffe600;--line:#fff}
+#sover[data-th=hc] .box,#sover[data-th=hc] .go,#sover[data-th=hc] .key{border:3px solid #fff}
+.sohold{position:relative;overflow:hidden;display:block;width:100%;min-height:60px;margin:12px 0 16px;border:2px solid #ff8a8a;border-radius:8px;background:#4a1620;color:#fff;font:12px/1.5 var(--px);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sohold i{position:absolute;left:0;top:0;bottom:0;width:0;background:#c22a3a}.sohold span{position:relative}
+body:has(#play.on) .tpop.soway{opacity:0}
+</style>
 </head>
 <body>
 <div id="app">
@@ -842,7 +870,7 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
       <h2>AMINAL'S ARCADE</h2>
       <p></p>
     </div>
-    <!-- 7.0.6: one home screen, in Kyle's order. The old STUFF page is gone; everything on it lives here now -->
+    <!-- 7.0.6: one home screen, in the owner's order. The old STUFF page is gone; everything on it lives here now -->
     <div class="topbar home6">
       <div class="h6 h6start">
         <button class="startbig" id="startbtn" aria-label="Start a random game">START RANDOM GAME</button>
@@ -919,8 +947,16 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
 const $=id=>document.getElementById(id);
 const KEY='fidgetPocket.v1';
 let save={best:{},hi:{},name:'',streak:0,last:'',plays:0,sound:false};
-let newPlayer=true;
-try{const raw=localStorage.getItem(KEY);if(raw){newPlayer=false;save=Object.assign(save,JSON.parse(raw))}}catch(e){}
+/* 8.2: LAST is the text this page last read or wrote under KEY. Another text there means that another page played on */
+/* 8.2: anybody can make up a save or a backup code. What comes in loses the six signs that could turn a text into page code, a name with such a sign goes, and the counters that the page shows as they are become plain numbers of 0 or more. A real save comes out as it went in */
+function cleanIn(o){
+  const isO=x=>!!x&&typeof x==='object',all=isO(o)?[o]:[],s=isO(o)&&isO(o.stats)?o.stats:{};
+  for(const x of all)for(const k of Object.keys(x)){const v=x[k];if(/[<>&"'`]/.test(k))delete x[k];else if(typeof v==='string')x[k]=v.replace(/[<>&"'`]/g,'');else if(isO(v))all.push(v)}
+  const num=(x,k)=>{if(!isO(x)||!(k in x))return;const v=x[k],n=isO(v)?0:+v;if(typeof v!=='number'||!(v>=0&&v<Infinity))x[k]=n>0&&n<Infinity?n:0};
+  num(o,'streak');['time','bestLevel','hungyBest'].forEach(k=>num(s,k));if(isO(s.games))Object.values(s.games).forEach(g=>num(g,'plays'));
+  return o}
+let newPlayer=true,LAST=null;
+try{const raw=LAST=localStorage.getItem(KEY);if(raw){newPlayer=false;save=Object.assign(save,cleanIn(JSON.parse(raw)))}}catch(e){}
 if(newPlayer){save.sound=false;save.music=false}
 save.best=save.best||{};save.hi=save.hi||{};
 function normSave(){save.tix=Math.max(0,save.tix|0);if(!save.own||typeof save.own!=='object')save.own={};if(typeof save.ship!=='string')save.ship='';if(typeof save.car!=='string')save.car='';
@@ -931,8 +967,25 @@ function normSave(){save.tix=Math.max(0,save.tix|0);if(!save.own||typeof save.ow
   if(typeof save.song!=='string')save.song=(typeof save.track==='string'&&save.track)?'mu:'+save.track:'match'}
 normSave();
 let pendingGift=0;
-if(!save.tixGift){pendingGift=20+Math.min(300,save.plays|0);save.tix+=pendingGift;save.tixGift=1;try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
-const store=()=>{try{window.__tw&&window.__tw()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+if(!save.tixGift){pendingGift=20+Math.min(300,save.plays|0);save.tix+=pendingGift;save.tixGift=1;try{const s=JSON.stringify(save);localStorage.setItem(KEY,s);LAST=s}catch(e){}}
+/* 8.2 START OVER. The old game waits under its own key for 7 days. GENK changes with every wipe, swap or restore, so a page that was open before it (another tab, a sleeping phone page) can never write the old game back */
+const OLDK=KEY+'.old',GENK=KEY+'.gen',OLD_MS=7*864e5;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let GEN=lsGet(GENK),FROZEN=false;
+/* key and game both gone: the browser was cleared while this page was open. It goes on, and its next save brings both back */
+const genMoved=()=>{const g=lsGet(GENK);if(g===GEN||(g==null&&lsGet(KEY)==null))return false;soReload();return true};
+/* every copy is offered for its 7 days. Then it is hidden, and oldKeep clears it 30 days later */
+function oldAll(){try{const a=JSON.parse(lsGet(OLDK)||'[]');return Array.isArray(a)?a.filter(e=>e&&typeof e.s==='string'&&+e.t>0):[]}catch(e){return []}}
+const oldFresh=e=>Date.now()-e.t<OLD_MS,oldRead=()=>oldAll().filter(oldFresh);
+function oldWrite(a){try{if(!a.length){localStorage.removeItem(OLDK);return true}const s=JSON.stringify(a);localStorage.setItem(OLDK,s);return localStorage.getItem(OLDK)===s}catch(e){return false}}
+/* with no room for all of them, the hidden ones make way first */
+const oldPut=a=>oldWrite(a)||oldWrite(a.filter(oldFresh));
+/* one wrong reading of the device clock costs nobody a game: a copy is cleared only when it looked older than 37 days on two visits at least a day apart. x is the time of the first one */
+const oldKeep=e=>{const n=Date.now();if(n-e.t<OLD_MS+30*864e5){delete e.x;return true}if(!(e.x<=n))e.x=n;return n-e.x<864e5};
+if(lsGet(OLDK)!=null)oldWrite(oldAll().filter(oldKeep));
+/* START OVER and BRING BACK ask this before their first write. A page that is behind opens again, so its older picture never goes over newer play */
+const pageBehind=()=>{const d=lsGet(KEY);if(d==null||d===LAST)return false;soReload();return true};
+const store=()=>{if(FROZEN||genMoved())return;try{window.__tw&&window.__tw()}catch(e){}try{const s=JSON.stringify(save);localStorage.setItem(KEY,s);LAST=s;if(GEN!=null&&lsGet(GENK)==null)localStorage.setItem(GENK,GEN)}catch(e){}};
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>dstr(new Date());
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
@@ -942,6 +995,20 @@ Object.keys(save.hi).forEach(k=>{if(k.startsWith('daily:')&&k!=='daily:'+today()
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'8.2.0',date:'DEC 22, 2026',big:true,lead:'NO MORE TWINS',items:[
+   'We looked at every prize and found secret twins. They all got makeovers. Nobody cried, except the hoodie',
+   'HATS: 14 of them have a new shape. The WIZARD HAT flops, the RAIDERS CAP has a feather and the WARDENS CAP has warm ears',
+   'CLOTHES: new cuts for almost everything. The PIZZA PJS have a real slice on the tummy. Please do not lick your screen',
+   'The tux has tails now. The bee suit has a stinger. Do not mix them up',
+   'KINDS: CAT, DOG, BUNNY, FOX, BEAR, PANDA, OWL and UNICORN got new faces and ears. The FOX brought his own tail',
+   'FURS: BERRY has seeds, CHROME shines, SNOW has snowflakes and COSMIC has stars. RAINBOW fur is now RAINBOW STRIPES',
+   'MOVING LOOKS: the pictures in PRIZES show what each one does, even when they sit still. RAINBOW is now called MOVING RAINBOW',
+   'Had RAINBOW fur already? MOVING RAINBOW is yours for free, so your colors can keep sliding',
+   'When you win something, the arcade tells you what it is: GOLD BALL, GOLD SHIP or LAVA THEME. No more mystery gold',
+   'THEMES: BERRY, SPACE, OCEAN, HOLIDAY and RETRO TV got fresh paint, so each one looks like itself',
+   'RAINBOW and OCEAN play brand new songs, BERRY got a new sound, and every song and sound pack has its own picture',
+   'You keep everything you own. It just looks better on you',
+   'START OVER: at the very bottom of STATS you can begin a brand new game. Changed your mind? Your old game waits there for 7 days']},
  {v:'8.1.0',date:'DEC 22, 2026',big:true,lead:'ONE BIG HUNGY FAMILY',items:[
    'AMINAL HUNGY has a family now! Four brand new games, and Aminal is hungry in every single one',
    'HUNGY SLING: a bow with sucker-tip arrows. Pull down, aim, let go, POP! The snacks fly by and the wind has opinions',
@@ -1256,9 +1323,10 @@ const hashStr=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* sound (off by default) */
-let ac=null;
+/* until sndTry the tones are heard with SOUND off too: PRIZES plays a sound pack that is tried on */
+let ac=null,sndTry=0;
 function blip(f,d=.08,type='square',vol=.06){
-  if(!save.sound)return;
+  if(!save.sound&&performance.now()>=sndTry)return;
   const pk=curPack();let f2=f*1.5;
   if(pk==='soft'){type='sine';vol*=.85;f2=f*1.2}
   else if(pk==='bubbly'){type='triangle';f*=1.4;f2=f*2.4}
@@ -1356,8 +1424,8 @@ const NEWT=[
   {bpm:112,prog:[45,41,43,40],minor:[1,0,0,1],pat:[0,2,1,3,2,1,3,2],lead:'square',lv:.02,bass:'sine',bv:.05,kick:.15,nhat:true,drone:true,sweep:true},
   {bpm:138,prog:[45,41,43,40],minor:[1,0,0,1],pat:[0,3,2,1,3,2,1,2],lead:'square',lv:.02,drive:true,bv:.04,kick:.16,nhat:true,drone:true,sweep:true}]},
  {name:'BERRY',songs:[
-  {bpm:116,prog:[48,55,57,53],minor:[0,0,1,0],pat:[0,2,1,3,2,3,1,2],lead:'square',lv:.026,hat:true},
-  {bpm:144,prog:[48,55,57,53],minor:[0,0,1,0],pat:[0,1,3,2,3,1,2,0],lead:'square',lv:.026,hat:true}]},
+  {bpm:116,prog:[48,55,57,53],minor:[0,0,1,0],pat:[0,2,1,3,2,3,1,2],lead:'square',lv:.055,pluck:1200,gap:[5],swing:.2,bass:'sine',bv:.06,hat:true},
+  {bpm:144,prog:[48,55,57,53],minor:[0,0,1,0],pat:[0,1,3,2,3,1,2,0],lead:'square',lv:.055,pluck:1200,gap:[5],swing:.2,bass:'sine',bv:.06,hat:true}]},
  {name:'LAVA',songs:[
   {bpm:122,prog:[45,45,48,43],minor:[1,1,0,0],pat:[0,0,2,0,3,0,2,1],lead:'sawtooth',lv:.012,drive:true,bv:.045,kick:.17,nhat:true,drone:true,sweep:true},
   {bpm:148,prog:[45,45,48,43],minor:[1,1,0,0],pat:[0,3,0,2,0,3,1,2],lead:'sawtooth',lv:.012,drive:true,bv:.045,kick:.18,nhat:true,drone:true,sweep:true}]},
@@ -1371,8 +1439,8 @@ const NEWT=[
   {bpm:100,prog:[48,50,52,55],minor:[0,0,0,0],pat:[0,1,2,3,2,3,1,2],lead:'triangle',lv:.06,spark:1,kick:.1,nhat:true},
   {bpm:128,prog:[48,50,52,55],minor:[0,0,0,0],pat:[0,2,1,3,2,1,3,2],lead:'triangle',lv:.06,spark:1,kick:.12,nhat:true}]},
  {name:'RAINBOW',songs:[
-  {bpm:120,prog:[48,55,57,53],minor:[0,0,0,0],pat:[0,1,2,3,3,2,1,2],lead:'square',lv:.022,hat:true,spark:2},
-  {bpm:152,prog:[48,55,57,53],minor:[0,0,0,0],pat:[0,2,1,3,2,3,1,2],lead:'square',lv:.022,hat:true,spark:2}]}];
+  {bpm:128,prog:[53,55,52,57],minor:[0,0,1,1],pat:[0,1,2,3,1,2,3,2],lead:'triangle',lv:.06,oct:24,bass:'square',bv:.03,kick:.06,kickEvery:4,nhat:true},
+  {bpm:158,prog:[53,55,52,57],minor:[0,0,1,1],pat:[3,1,2,0,3,2,1,3],lead:'triangle',lv:.06,oct:24,bass:'square',bv:.03,kick:.06,nhat:true}]}];
 /* 6.3 r2: songs for themes 5 to 11 */
 const NEWM=[
  {name:'CANDY',songs:[
@@ -1391,8 +1459,8 @@ const NEWM=[
   {bpm:84,prog:[52,57,48,55],minor:[0,1,0,0],pat:[2,1,0,1,3,2,1,2],lead:'triangle',lv:.06,bass:'sine',bv:.06,drone:true,spark:1},
   {bpm:108,prog:[52,57,48,55],minor:[0,1,0,0],pat:[0,2,1,3,2,1,3,2],lead:'triangle',lv:.06,bass:'sine',bv:.06,drone:true,spark:1}]},
  {name:'OCEAN',songs:[
-  {bpm:88,prog:[50,55,48,53],minor:[0,0,0,0],pat:[0,2,3,2,1,2,3,1],lead:'sine',lv:.07,bass:'sine',bv:.06,kick:.06,sweep:2,spark:1},
-  {bpm:112,prog:[50,55,48,53],minor:[0,0,0,0],pat:[0,1,3,2,1,3,2,1],lead:'sine',lv:.07,bass:'sine',bv:.06,kick:.06,sweep:2,spark:1}]},
+  {bpm:76,prog:[51,46,48,44],minor:[0,0,1,0],pat:[0,1,2,3,2,1,2,1],lead:'sawtooth',lv:.045,pluck:750,gap:[7],bass:'sine',bv:.06,swing:.25,sweep:2},
+  {bpm:102,prog:[51,46,48,44],minor:[0,0,1,0],pat:[2,3,2,1,0,1,2,1],lead:'sawtooth',lv:.045,pluck:900,gap:[7],bass:'sine',bv:.06,swing:.25,sweep:2,kick:.05,kickEvery:4}]},
  {name:'FOREST',songs:[
   {bpm:100,prog:[48,55,50,57],minor:[0,0,0,0],pat:[0,2,1,3,0,2,3,1],lead:'square',lv:.05,pluck:1000,gap:[2,5],swing:.1},
   {bpm:126,prog:[48,55,50,57],minor:[0,0,0,0],pat:[0,3,1,2,0,3,2,1],lead:'square',lv:.05,pluck:1000,gap:[2,5],swing:.1}]}];
@@ -1577,16 +1645,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){musicStop(
 /* themes: color palettes over the whole page */
 const THEMES=[['CLASSIC',''],['GREEN SCREEN','grayscale(1) sepia(1) hue-rotate(65deg) saturate(3.5)'],['AMBER','grayscale(1) sepia(1) hue-rotate(-12deg) saturate(3.2)'],['NEON','hue-rotate(170deg) saturate(1.4)'],['COLD','grayscale(1) sepia(1) hue-rotate(165deg) saturate(2.4)'],
  ['CANDY','hue-rotate(300deg) saturate(1.3)',80],['MIDNIGHT','hue-rotate(220deg) saturate(1.2) brightness(.85)',80],['GOLD RUSH','sepia(.7) saturate(2.2) hue-rotate(-10deg)',80],['MONO','grayscale(1) contrast(1.15)',80],
- ['SUNSET','sepia(.45) hue-rotate(-28deg) saturate(1.9)',100],['OCEAN','hue-rotate(185deg) saturate(.85) brightness(1.05)',100],['FOREST','sepia(.5) hue-rotate(60deg) saturate(1.7)',100],
- ['RETRO TV','grayscale(1) sepia(.35) contrast(1.45) brightness(.95)',120],['BERRY','hue-rotate(255deg) saturate(1.6)',120],['LAVA','sepia(1) hue-rotate(-40deg) saturate(4) brightness(.92)',150],
+ ['SUNSET','sepia(.45) hue-rotate(-28deg) saturate(1.9)',100],['OCEAN','sepia(.7) hue-rotate(140deg) saturate(2)',100],['FOREST','sepia(.5) hue-rotate(60deg) saturate(1.7)',100],
+ ['RETRO TV','grayscale(1) sepia(.7) hue-rotate(80deg) saturate(1.1) contrast(1.3)',120],['BERRY','sepia(.7) hue-rotate(290deg) saturate(2.4)',120],['LAVA','sepia(1) hue-rotate(-40deg) saturate(4) brightness(.92)',150],
  ['SEPIA','sepia(.9) contrast(1.05)',90],['GRAPE SODA','hue-rotate(250deg) saturate(1.5)',100],['SUNRISE','hue-rotate(-15deg) saturate(1.5) brightness(1.1)',100],['RAINBOW','',120],
- ['HOLIDAY','hue-rotate(150deg) saturate(.6) brightness(1.12)',0,'holiday'],['DUST STORM','sepia(.6) hue-rotate(-18deg) saturate(1.3) brightness(.95)',100,'dust'],['SPACE','hue-rotate(215deg) saturate(1.1) brightness(.78) contrast(1.1)',100,'space'],['PASTEL','saturate(.55) brightness(1.18) contrast(.92)',100,'pastel'],['HIGH CONTRAST','',0,'hc'],
+ ['HOLIDAY','hue-rotate(120deg) saturate(1.2) brightness(1.05)',0,'holiday'],['DUST STORM','sepia(.6) hue-rotate(-18deg) saturate(1.3) brightness(.95)',100,'dust'],['SPACE','sepia(.8) hue-rotate(205deg) saturate(2.6) brightness(.85)',100,'space'],['PASTEL','saturate(.55) brightness(1.18) contrast(.92)',100,'pastel'],['HIGH CONTRAST','',0,'hc'],
  ['CHROME HEART','grayscale(1) sepia(.55) hue-rotate(285deg) saturate(1.7) contrast(1.1) brightness(1.05)',100,'chrome'],['GLOW STICK','hue-rotate(75deg) saturate(1.9) brightness(1.05)',100,'glow']];
 const RBTH=18;
 const ownTheme=i=>!THEMES[i][2]||!!save.own['th'+i];
 if(!THEMES[save.theme|0]||!ownTheme(save.theme|0))save.theme=0;
 const TRUECOL=['odd','echo','snap','reflex'];
-function trueCol(id){const a=$('app'),on=TRUECOL.indexOf(id)>=0,th=THEMES[(save.theme|0)%THEMES.length];a.style.filter=on?'none':th[1];let c=$('tcchip');if(!c){c=document.createElement('div');c.id='tcchip';c.setAttribute('role','status');c.textContent='TRUE COLORS ON for this game';a.appendChild(c)}c.hidden=!(on&&th[1])}
+/* the new paint of SPACE and BERRY makes two colors of the color rows in AMINAL HUNGY look the same, so there the game keeps its own colors */
+function trueCol(id){const a=$('app'),th=THEMES[(save.theme|0)%THEMES.length],on=TRUECOL.indexOf(id)>=0||(id==='hungy'&&/^(SPACE|BERRY)$/.test(th[0]));a.style.filter=on?'none':th[1];let c=$('tcchip');if(!c){c=document.createElement('div');c.id='tcchip';c.setAttribute('role','status');c.textContent='TRUE COLORS ON for this game';a.appendChild(c)}c.hidden=!(on&&th[1])}
 function drawTheme(){const i=(save.theme|0)%THEMES.length,t=THEMES[i];$('app').style.filter=t[1];$('app').classList.toggle('rbtheme',i===RBTH);$('app').dataset.th=t[3]||'';$('thmbtn').innerHTML='THEME<b>'+t[0]+'</b>';try{lkTrim()}catch(e){}}
 $('thmbtn').addEventListener('click',()=>{let i=save.theme|0;do{i=(i+1)%THEMES.length}while(!ownTheme(i));save.theme=i;store();drawTheme();blip(700,.06);mus.step=0;if(save.music){const m='MUSIC: '+curTrack().name;for(let i=bq.length-1;i>0;i--)if(bq[i].startsWith('MUSIC:'))bq.splice(i,1);if(bq[0]&&bq[0].startsWith('MUSIC:')){bq[0]=m;$('banner').textContent=m}else banner(m)}});
 drawTheme();
@@ -1596,7 +1665,7 @@ function songList(){const L=SONG_THEMES.map(i=>({key:'th:'+i,name:themeTrack(i).
   BONUS.forEach(x=>L.push({key:'mu:'+x.id,name:x.name,own:!!save.own['mu:'+x.id],how:'GET '+x.name+' IN PRIZES ('+x.cost+' TICKETS)'}));return L}
 function drawSongBtn(){$('songbtn').innerHTML='SONG<b>'+esc(songPick()?curTrack().name:'MATCH THEME')+'</b>'}
 function drawSongs(){const cur=songPick()?save.song:'match';
-  const tile=(k,name,own,sub)=>`<button class="prize ${cur===k?'use':own?'':'lock'}" data-k="${k}"><span class="pv">${muPV({id:k==='match'?'':'x'})}</span><span>${esc(name)}</span><b>${cur===k?'IN USE':own?'USE':'LOCKED'}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
+  const tile=(k,name,own,sub)=>`<button class="prize ${cur===k?'use':own?'':'lock'}" data-k="${k}"><span class="pv">${muPV(k.slice(0,3)==='mu:'?{id:k.slice(3)}:k==='match'?{id:''}:{id:'',th:+k.slice(3)})}</span><span>${esc(name)}</span><b>${cur===k?'IN USE':own?'USE':'LOCKED'}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
   $('songs').innerHTML=`<p class="newsintro">Pick a song for the menu and the games. MATCH THEME plays the song of the theme you are using.</p><div class="pgrid">${tile('match','MATCH THEME',true,'Follows your theme')}${songList().map(x=>tile(x.key,x.name,x.own,x.own?'':x.how)).join('')}</div>`}
 $('songbtn').addEventListener('click',()=>show('songs'));
 $('songs').addEventListener('click',e=>{const b=e.target.closest('.prize');if(!b)return;const k=b.dataset.k,it=k==='match'?{own:true}:songList().find(x=>x.key===k);if(!it)return;
@@ -1610,37 +1679,37 @@ const CARS=[{id:'',name:'STOCK',b:'',t:'',cost:0},{id:'fire',name:'FIRE',b:'#ff3
 const shipColor=()=>(SHIPS.find(x=>x.id===save.ship&&(!x.cost||save.own['sh:'+x.id]))||SHIPS[0]).c;
 const carSkin=()=>CARS.find(x=>x.id===save.car&&(!x.cost||save.own['car:'+x.id]))||CARS[0];
 /* 6.0 prizes: fur, hats, outfits, ball skins, score trails, sound packs */
-const FURS=[{id:'',name:'MINT',c:'#3fd0c0',cost:0},{id:'sun',name:'SUNNY',c:'#ffc23d',cost:50},{id:'berry',name:'BERRY',c:'#ff6f91',cost:50},{id:'grape',name:'GRAPE',c:'#a58bff',cost:60},{id:'sky',name:'SKY',c:'#6fb8ff',cost:60},{id:'lime',name:'LIME',c:'#8ad13f',cost:60},{id:'snow',name:'SNOW',c:'#f6ede4',cost:80},{id:'gum',name:'BUBBLEGUM',c:'#ff7ad9',cost:30},{id:'chrome',name:'CHROME',c:'#b9c2d6',cost:50},{id:'glow',name:'GLOW',c:'#7dff5a',cost:50},{id:'lemon',name:'LEMON',c:'#ffe066',cost:30},{id:'cherry',name:'CHERRY',c:'#d62839',cost:40},{id:'copper',name:'SHINY PENNY',c:'#d9793a',cost:0,rank:20},{id:'cosmic',name:'COSMIC',c:'#6a4dff',cost:0,rank:50},{id:'rainbow',name:'RAINBOW',c:'rainbow',cost:90}];
+const FURS=[{id:'',name:'MINT',c:'#3fd0c0',cost:0},{id:'sun',name:'SUNNY',c:'#ffba4b',cost:50},{id:'berry',name:'BERRY',c:'#ff6f91',cost:50},{id:'grape',name:'GRAPE',c:'#a58bff',cost:60},{id:'sky',name:'SKY',c:'#6fb8ff',cost:60},{id:'lime',name:'LIME',c:'#8fcf3c',cost:60},{id:'snow',name:'SNOW',c:'#fbfdff',cost:80},{id:'gum',name:'BUBBLEGUM',c:'#ff7ad9',cost:30},{id:'chrome',name:'CHROME',c:'#7f8aa2',cost:50},{id:'glow',name:'GLOW',c:'#5dff6e',cost:50},{id:'lemon',name:'LEMON',c:'#fff25a',cost:30},{id:'cherry',name:'CHERRY',c:'#d62839',cost:40},{id:'copper',name:'SHINY PENNY',c:'#b85f2b',cost:0,rank:20},{id:'cosmic',name:'COSMIC',c:'#4b35c9',cost:0,rank:50},{id:'rainbow',name:'RAINBOW STRIPES',c:'rainbow',cost:90}];
 const HC={K:'#1a1424',R:'#ff3b3b',Y:'#ffc23d',W:'#ffffff',N:'#8c5426',D:'#120e16',U:'#3a6bff',S:'#9fe8ff',P:'#ff7ad9',V:'#9b7bff'};
 const HATS=[{id:'',name:'NO HAT',cost:0,y:0,rows:[]},
- {id:'party',name:'PARTY HAT',cost:40,y:0,rows:[".......YY.......","......KRRK......",".....KYRRYK.....","....KRRYYRRK...."]},
- {id:'crown',name:'CROWN',cost:120,y:0,rows:[".....K.KK.K.....","....KYKYYKYK....","....KYYYYYYK....","....KYRYYUYK...."]},
- {id:'cowboy',name:'COWBOY HAT',cost:60,y:0,rows:[".....KKKKKK.....",".....KNNNNK.....",".....KRRRRK.....","..KNNNNNNNNNNK.."]},
- {id:'chef',name:'CHEF HAT',cost:50,y:0,rows:[".....KKKKKK.....","....KWWWWWWK....","....KWWWWWWK....",".....KWWWWK....."]},
+ {id:'party',name:'PARTY HAT',cost:40,y:0,rows:["......YWWY......","......KRRK......",".....KYYYYK.....","....KRRRRRRK...."]},
+ {id:'crown',name:'CROWN',cost:120,y:0,rows:["...Y...YY...Y...","...YY.YYYY.YY...","...YYYYYYYYYY...","...YRYYUUYYRY..."]},
+ {id:'cowboy',name:'COWBOY HAT',cost:60,y:0,rows:[".....KKKKKK.....","NN..KNNKKNNK..NN","NNN.KRRRRRRK.NNN",".NNNNNNNNNNNNNN.","..KKKKKKKKKKKK.."]},
+ {id:'chef',name:'CHEF HAT',cost:50,y:0,rows:["...WWW.WW.WWW...","..WWWWWWWWWWWW..","...WWWWWWWWWW...","....WAWAAWAW...."]},
  {id:'beanie',name:'BEANIE',cost:40,y:0,rows:[".......WW.......",".....KUUUUK.....","....KUUUUUUK....","....KWWWWWWK...."]},
  {id:'prop',name:'PROPELLER CAP',cost:70,y:0,rows:["...RRRRKKUUUU...",".......KK.......",".....KYUYUK.....","....KUYUYUYK...."]},
- {id:'wizard',name:'WIZARD HAT',cost:90,y:0,rows:[".......KK.......","......KVYK......",".....KVVVVK.....","...KKVVYVVVKK..."]},
- {id:'cap',name:'BALL CAP',cost:25,y:0,rows:[".....KUUUUK.....", "....KUUUUUUK....", "....KUUUUUUUUK..", "....KKKKKKKKKK.."]},
- {id:'top',name:'TOP HAT',cost:35,y:0,rows:[".....KKKKKK.....", ".....KDDDDK.....", ".....KRRRRK.....", "..KKKKKKKKKKKK.."]},
- {id:'boop',name:'BOOP BUTTON HAT',cost:0,rank:5,y:0,rows:["......KKKK......",".....KRWRRK.....",".....KRRRRK.....","...KKYYYYYYKK..."]},
- {id:'joy',name:'JOYSTICK HAT',cost:0,rank:15,y:0,rows:["......KRRK......","......RWRR......",".......KK.......","....KVVVVVVK...."]},
- {id:'waffle',name:'WAFFLE HAT',cost:0,rank:25,y:0,rows:["....KKKKKKKK....","....KYNYNYNK....","....KNYNYNYK....","....KYNYNYNK...."]},
+ {id:'wizard',name:'WIZARD HAT',cost:90,y:0,rows:[".VV.............","VKVVVV..........","...VVVYVVV......","....VYVVVVVV....",".VVVVVVVVVVVVVV."]},
+ {id:'cap',name:'BALL CAP',cost:25,y:0,rows:["......UUUU......","....UUUUUUUU....","....UUUUUUUU....","....KKKKKUUUUUU."]},
+ {id:'top',name:'TOP HAT',cost:35,y:0,rows:["....HHHHHHHH....","....HAHHHHHH....","....RRRRRRRR....","...HHHHHHHHHH..."]},
+ {id:'boop',name:'BOOP BUTTON HAT',cost:0,rank:5,y:0,rows:[".....KRRRRK.....","....KRWWRRRK....","....KRRRRRRK....","..YKKYYKKYYKKY.."]},
+ {id:'joy',name:'JOYSTICK HAT',cost:0,rank:15,y:0,rows:["......KRRK......",".......KK.......",".KPPPPPKKPPPPPK.",".KPYYPPPPPPUUPK."]},
+ {id:'waffle',name:'WAFFLE HAT',cost:0,rank:25,y:0,rows:["......KWWK......","...YNYNWWNYNY...","...NNNNNNNNNN...","...YNYNYYNYNY..."]},
  {id:'horns',name:'BOSS HORNS',cost:0,rank:35,y:0,rows:["..WK........KW..","..WWK......KWW..","...WWKRRRRKWW...","....KRRRRRRK...."]},
- {id:'legend',name:'LEGEND CROWN',cost:0,rank:60,y:0,rows:["..YK.KYYYYK.KY..","..YYKYYWWYYKYY..","..YYYYRUURYYYY..","..KYYYYYYYYYYK.."]},
- {id:'pirate',name:'PIRATE HAT',cost:45,y:0,rows:["......KKKK......", ".....KDWDDK.....", "....KDDDDDDK....", "..KKKKKKKKKKKK.."]}];
+ {id:'legend',name:'LEGEND CROWN',cost:0,rank:60,y:0,rows:["WW..Y..RR..Y..WW","WWW.YYRRRRYY.WWW",".WWWYYYRRYYYWWW.","..WWYUYYYYUYWW.."]},
+ {id:'pirate',name:'PIRATE HAT',cost:45,y:0,rows:["....YYYYYYYY....","..YYDDWWWWDDYY..","YYDDDDWDDWDDDDYY","YDDDDDDWWDDDDDDY"]}];
 const FITS=[{id:'',name:'NO OUTFIT',cost:0,y:0,rows:[]},
  {id:'shades',name:'SUNGLASSES',cost:50,y:5,rows:["..KDSDDKKDSDDK..","...KDDK..KDDK..."]},
- {id:'bow',name:'BOW TIE',cost:40,y:10,rows:[".....RRYYRR.....",".....RR..RR....."]},
- {id:'cape',name:'HERO CAPE',cost:80,y:9,behind:1,rows:["K..............K","KRRRRRRRRRRRRRRK","KRRRRRRRRRRRRRRK","KRRRRRRRRRRRRRRK","KRRRRRRRRRRRRRRK","KRRRRRRRRRRRRRRK","KKKKKKKKKKKKKKKK"]},
- {id:'scarf',name:'COZY SCARF',cost:50,y:10,rows:["..RRWRRWRRWRRW..","..........RW....",  "..........WR...."]},
- {id:'tee',name:'RED TEE',cost:30,y:9,rows:["...RRRRRRRRRR...", "...RRRRRRRRRR...", "...RRRRRRRRRR..."]},
- {id:'sailor',name:'SAILOR',cost:35,y:9,rows:["...WUWUWUWUWU...", "...UUUUUUUUUU...", "...WUWUWUWUWU..."]},
- {id:'overalls',name:'OVERALLS',cost:35,y:9,rows:["...UU......UU...", "...UUUUUUUUUU...", "...UUUUUUUUUU..."]},
- {id:'hoodie',name:'HOODIE',cost:40,y:9,rows:["...VVVVVVVVVV...", "...VVV....VVV...", "...VVVVVVVVVV..."]},
- {id:'tux',name:'FANCY TUX',cost:50,y:9,rows:["...DDWWWWWWDD...", "...DDDWRRWDDD...", "...DDDDWWDDDD..."]},
- {id:'space',name:'SPACE SUIT',cost:55,y:9,rows:["...WWWWWWWWWW...", "...WWSSSSSSWW...", "...WWWWRRWWWW..."]},
- {id:'pjs',name:'PIZZA PJS',cost:55,y:9,rows:["...YRYRYRYRYR...", "...RYRYRYRYRY...", "...YRYRYRYRYR..."]}];
-const BALLS=[{id:'',name:'CLASSIC',c:'',cost:0},{id:'gold',name:'GOLD',c:'#ffc23d',cost:40},{id:'lava',name:'LAVA',c:'#ff5a3c',cost:40},{id:'mint',name:'MINT',c:'#3fd0c0',cost:40},{id:'pink',name:'BUBBLEGUM',c:'#ff7ad9',cost:50},{id:'rainbow',name:'RAINBOW',c:'rainbow',cost:90},{id:'neon',name:'NEON',c:'#c6ff3d',cost:25},{id:'sky',name:'SKY',c:'#6fb8ff',cost:25},{id:'ghost',name:'GHOST',c:'#f6ede4',cost:35}];
+ {id:'bow',name:'BOW TIE',cost:40,y:10,rows:["....RRR..RRR....","....RRRYYRRR....","....RR....RR...."]},
+ {id:'cape',name:'HERO CAPE',cost:80,y:9,behind:1,rows:["R..............R","RRrrrryyyyrrrrRR","R.....yyyy.....R","R..............R","RR............RR","RRR...RRRR...RRR","RRRRRRRRRRRRRRRR"]},
+ {id:'scarf',name:'COZY SCARF',cost:50,y:10,rows:[".GGGWGGWWGGWGGG.",".GGGWGGWWGGWGGG.","..........GGW...","..........GGW...","..........W.W..."]},
+ {id:'tee',name:'RED TEE',cost:30,y:9,rows:["................","..RRRR....RRRR..",".RRRRRRWWRRRRRR.","....RRWWWWRR....","....RRRWWRRR...."]},
+ {id:'sailor',name:'SAILOR',cost:35,y:9,rows:["................","..UUUU....UUUU..",".WWUWUURRUUWUWW.",".WWWUUURRUUUWWW.",".UUWWWWRRWWWWUU.","...WWWW..WWWW..."]},
+ {id:'overalls',name:'OVERALLS',cost:35,y:9,rows:["................","....BB....BB....","....YBBBBBBY....","....BBSSSSBB....","...BBBSSSSBBB...","...BBBBBBBBBB...","...NNNN..NNNN..."]},
+ {id:'hoodie',name:'HOODIE',cost:40,y:9,rows:["VVV..........VVV","VVVVV......VVVVV",".VVVVWVVVVWVVVV.",".VVVVWVVVVWVVVV.","..VVVKKKKKKVVV..","....VVVVVVVV...."]},
+ {id:'tux',name:'FANCY TUX',cost:50,y:9,rows:["................","..HHWRRWWRRWHH..",".HHHWWRRRRWWHHH.",".HHHHWWKKWWHHHH.","HWWHHHWWWWHHHWWH","HHhHHH.KK.HHHhHH","HH.KKKK..KKKK.HH"]},
+ {id:'space',name:'SPACE SUIT',cost:55,y:9,rows:["AA............AA","WAAAAAAAAAAAAAAW","WWWWWWWWWWWWWWWW","WWWWWKRYGSKWWWWW","OOWWWKKKKKKWWWOO","..WWWWWAAWWWWW..","..AAAAA..AAAAA.."]},
+ {id:'pjs',name:'PIZZA PJS',cost:55,y:9,rows:["................","..SSSS....SSSS..",".SSSNNNNNNNNSSS.",".SSSSYRYYRYSSSS.",".WWSSSYYRYSSSWW.","...SSSSYYSSSS...","...PPPP..PPPP..."]}];
+const BALLS=[{id:'',name:'CLASSIC',c:'',cost:0},{id:'gold',name:'GOLD',c:'#ffd84a',cost:40},{id:'lava',name:'LAVA',c:'#e0241b',cost:40},{id:'mint',name:'MINT',c:'#3fd0c0',cost:40},{id:'pink',name:'BUBBLEGUM',c:'#ff7ad9',cost:50},{id:'rainbow',name:'RAINBOW',c:'rainbow',cost:90},{id:'neon',name:'NEON',c:'#c6ff3d',cost:25},{id:'sky',name:'SKY',c:'#6fb8ff',cost:25},{id:'ghost',name:'GHOST',c:'#f6ede4',cost:35}];
 const TRAILS=[{id:'',name:'SPARKS',cost:0},{id:'stars',name:'STARS',cost:50},{id:'hearts',name:'HEARTS',cost:50},{id:'bubbles',name:'BUBBLES',cost:50},{id:'fire',name:'FIREWORKS',cost:90},{id:'rainbow',name:'RAINBOW',cost:90}];
 const SOUNDS=[{id:'',name:'CLASSIC',cost:0},{id:'soft',name:'SOFT',cost:40},{id:'bubbly',name:'BUBBLY',cost:40},{id:'robot',name:'ROBOT',cost:50},{id:'space',name:'SPACE',cost:60},{id:'zap',name:'LASER ZAPS',cost:35},{id:'bloop',name:'BLOOPS',cost:35},{id:'chirp',name:'BIRD CHIRPS',cost:40}];
 /* 8.0: a rank prize costs nothing but still has to be won */
@@ -1658,41 +1727,44 @@ const MASC=["..KK........KK..",".KOOK......KOOK.",".KOGK......KGOK.",".KGGKKKKKK
 const MCOL={K:'#1a1424',G:'#3fd0c0',O:'#ff8a00',W:'#fff',B:'#120e16',C:'#fff3c4',P:'#ff5a7a'};
 /* ---------- 7.0: new clothes, Aminal kinds, YOUR AMINAL room, the collectible Aminal (his own layer), boss cameo ---------- */
 const BOX=9999;
-Object.assign(HC,{A:'#9aa3ad',O:'#ff8a00',G:'#8ad13f',B:'#2a6bd8'});
-Object.assign(MCOL,{Y:'#ffc23d',R:'#ff3b3b',N:'#8c5426',V:'#9b7bff',U:'#3a6bff',S:'#9fe8ff',D:'#120e16',M:'#1a2f8c'});
+Object.assign(HC,{H:'#5d5878',A:'#9aa3ad',O:'#ff8a00',G:'#8ad13f',B:'#2a6bd8'});
+Object.assign(MCOL,{H:'#5d5878',Y:'#ffc23d',R:'#ff3b3b',N:'#8c5426',V:'#9b7bff',U:'#3a6bff',S:'#9fe8ff',D:'#120e16',M:'#1a2f8c'});
 HATS.push(
- {id:'rcap',name:'RAIDERS CAP',cost:35,y:0,rows:[".....KRRRRK.....","....KRRRRRRK....","....KRRYYRRRRK..","....KKKKKKKKKK.."]},
- {id:'wcap',name:'WARDENS CAP',cost:35,y:0,rows:[".....KUUUUK.....","....KUUUUUUK....","....KUUWWUUUUK..","....KKKKKKKKKK.."]});
+ {id:'rcap',name:'RAIDERS CAP',cost:35,y:0,rows:["....RRRR.....WW.","...RRRRRR..WWWR.","..RRRYYRRRWWWR..","RRRRRYYRRRRR....","RRRKK..........."]},
+ {id:'wcap',name:'WARDENS CAP',cost:35,y:0,rows:[".....WWWWWW.....","..WUUUUYYUUUUW..",".WUUUUYYYYUUUUW.",".WUUUUUYYUUUUUW.","WWWW........WWWW","WWW..........WWW"]});
 FITS.push(
- {id:'rjer',name:'RAIDERS JERSEY',cost:750,box:1,y:9,rows:["..RRRYRRRRYRRR..","..RRRRRRRRRRRR..","..RRRRRYYRRRRR.."]},
- {id:'wjer',name:'WARDENS JERSEY',cost:750,box:1,y:9,rows:["..UUUWUUUUWUUU..","..UUUUUUUUUUUU..","..UUUUUWWUUUUU.."]},
+ {id:'rjer',name:'RAIDERS JERSEY',cost:750,box:1,y:9,rows:["................","....YR....RY....","....YRYYYYRY....",".YY.YRRRYYRY.YY.","...YRRRYYRRRY..."]},
+ {id:'wjer',name:'WARDENS JERSEY',cost:750,box:1,y:9,rows:["UUU..........UUU","UUUUU......UUUUU","WWWUUWWWWWWUUWWW","....UWWUUWWU....","....UWWWWWWU....","....WWWWWWWW...."]},
  {id:'gmask',name:'GOALIE MASK',cost:500,box:1,y:7,rows:["..KWWKWWKWWKWK..","..KWWKWWKWWKWK.."]},
  {id:'goggles',name:'PILOT GOGGLES',cost:45,y:4,rows:["KYYYYYYYYYYYYYYK","..KSSK....KSSK..","..KSSK....KSSK.."]},
  {id:'scuba',name:'SCUBA MASK',cost:1000,box:1,y:4,rows:["..KKKKK..KKKKK..",".KSSSSSKKSSSSSK.",".KSSSSSKKSSSSSK.",".KKKKKKKKKKKKKK."]},
- {id:'jetp',name:'JETPACK',cost:60,y:9,behind:1,rows:["RR............RR","YY............YY","RR............RR"]},
+ {id:'jetp',name:'JETPACK',cost:60,y:9,behind:1,rows:["AA............AA","AA.hh......hh.AA","AAh..........hAA","RR............RR","OO............OO","YYY..........YYY","Y..............Y"]},
  {id:'bib',name:'SNACK BIB',cost:0,rank:10,y:10,rows:["....KWWWWWWK....","....KWRWWRWK....","....KWWRRWWK...."]},
  {id:'belt',name:'CHAMP BELT',cost:0,rank:30,y:11,rows:["..DDDYYYYYYDDD..","..DDDYRWWRYDDD.."]},
- {id:'wings',name:'FLUFFY WINGS',cost:0,rank:40,y:7,behind:1,rows:["WW............WW","WWW..........WWW","SWW..........WWS",".SS..........SS."]},
- {id:'rscarf',name:'RAINBOW SCARF',cost:2500,box:1,y:10,rows:["..RYYGGBBVVRYG..","..........RY...."]},
- {id:'bee',name:'BEE SUIT',cost:1500,box:1,y:9,rows:["..YYKYYKYYKYY...","..KKYYKKYYKKY...","..YYKYYKYYKYY..."]});
+ {id:'wings',name:'FLUFFY WINGS',cost:0,rank:40,y:7,behind:1,rows:["w..............w","ww............ww","Www..........wwW","WWww........wwWW","Wwsww......wwswW","Wswws......swwsW","SSwss......sswSS","WSs..........sSW","S..............S"]},
+ {id:'rscarf',name:'RAINBOW SCARF',cost:2500,box:1,y:10,rows:["..RROOYYGGSSVV..","...RO......SV...","...RO......SV...","...YG......RO...","...YG......RO...","...SV......YG..."]},
+ {id:'bee',name:'BEE SUIT',cost:1500,box:1,y:0,rows:["....YY....YY....",".....Y....Y.....",".....YY..YY.....","................","................","................","................","................","................","................","SSYYYYYYYYYYYYSS","SSKKKKKKKKKKKKSS","SSYYYYYYYYYYYYSS","..KKKKKKKKKKKK..","....YYaaaaYY....",".......aa......."]});
 /* kinds: a different body look in the same pixel style. Rows replace the base grid; fur, hats and outfits still apply. */
 const AKINDS=[
  {id:'',name:'AMINAL'},
- {id:'cat',name:'CAT',rows:{0:".K.K........K.K.",1:".KGGK......KGGK.",2:".KGPK......KPGK.",7:"KGGGGGPKKPGGGGGK"}},
- {id:'dog',name:'DOG',rows:{0:"..KK........KK..",1:".KNNK......KNNK.",2:"KNNNK......KNNNK",3:"KNNGKKKKKKKKGNNK",7:"KGGGGGGKKGGGGGGK"}},
- {id:'bun',name:'BUNNY',rows:{0:"..KGK......KGK..",1:"..KPK......KPK..",2:"..KPK......KPK.."}},
- {id:'fox',name:'FOX',rows:{0:".K.K........K.K.",1:".KDGK......KGDK.",2:".KGGK......KGGK.",8:"KGWWGGKWWKGGWWGK"}},
- {id:'bear',name:'BEAR',rows:{0:"..KKK......KKK..",1:".KGGGK....KGGGK.",2:".KGGK......KGGK.",8:"KGGGGKCCCCKGGGGK"}},
- {id:'pan',name:'PANDA',rows:{0:"..KK........KK..",1:".KKKK......KKKK.",2:".KKKK......KKKK.",5:"KGDWBGGGGGGWBDGK",6:"KGDBBGGGGGGBBDGK"}},
+ {id:'cat',name:'CAT',rows:{0:"KK............KK",1:"KGK..........KGK",2:"KPGK........KGPK",3:"KPPGKKKKKKKKGPPK",4:"KGGGGGNGGNGGGGGK",6:"       pp       ",7:"KNNggg    gggNNK",8:"KGGggg    gggGGK",9:".NNggg    gggNN.",11:".KNNK      KNNK."}},
+ {id:'dog',name:'DOG',rows:{0:"................",1:"....KKKKKKKK....",2:".KKKGGGGGGGGKKK.",3:"KNNNGGGGGGGGNNNK",4:"KNNNGGGGGGGGNNNK",5:"KNN          NNK",6:"KNN          NNK",7:"KNNKGccKKccGKNNK",8:"KNNKcc    ccKNNK",9:".KKGccgPPgccGKK."}},
+ {id:'bun',name:'BUNNY',rows:{0:"..KGGK....KGGK..",1:"..KGPK....KPGK..",2:"..KGPK....KPGK..",3:".KKGPGKKKKGPGKK.",4:"KGGGPGGGGGGPGGGK",7:"KGPPggGPPGggPPGK",8:"KGGggGKWWKGggGGK",9:".KGGGGKWWKGGGGK."}},
+ {id:'fox',name:'FOX',rows:{0:"HH............HH",1:"HHHK........KHHH",2:"KGHHK......KHHGK",3:"KGGGGKKKKKKGGGGK",7:"KWWWgg    ggWWWK",8:".KWWww    wwWWK.",9:"..KWww    wwWK..",10:"...KKWWWWWWKK.WW",11:".KHHKWWWWWWKKWWW",12:".KHHKWWWWWWKGGGG",13:"..KKKWWWWWWKGGG."}},
+ {id:'bear',name:'BEAR',rows:{0:".KKK........KKK.",1:"KNNNK......KNNNK",2:"KNCNKKKKKKKKNCNK",3:".KNGGGGGGGGGGNK.",7:"KGGccccKKccccGGK",8:"KGGccc    cccGGK",9:".KGccc    cccGK."}},
+ {id:'pan',name:'PANDA',rows:{0:".HHH........HHH.",1:"HHHHH......HHHHH",2:"HHHHKKKKKKKKHHHH",3:".HKGGGGGGGGGGKH.",4:"KGHHHHGGGGHHHHGK",5:"KHh  hhGGhh  hHK",6:"KHh  hhGGhh  hHK",7:"KGHHHGGKKGGHHHGK",10:"..HHHHHHHHHHHH..",11:".HHHKCCCCCCKHHH.",12:".HHHKCCCCCCKHHH."}},
  {id:'frog',name:'FROG',rows:{0:".KKK........KKK.",1:"KWWWK......KWWWK",2:"KWBWK......KWBWK",8:"KGGGKPPPPPPKGGGK"}},
  {id:'peng',name:'PENGUIN',rows:{0:"....KKKKKKKK....",1:"...KDDDDDDDDK...",2:"..KDDDDDDDDDDK..",3:".KDDDDDDDDDDDDK.",4:"KDDDDDDDDDDDDDDK",5:"KDDWBDDDDDDWBDDK",6:"KDDBBDDDDDDBBDDK",7:"KDDWWWWOOWWWWDDK",8:"KDDDWWWOOWWWDDDK"}},
- {id:'owl',name:'OWL',rows:{0:".K.K........K.K.",1:".KGGK......KGGK.",5:"KGWWWGGGGGGWWWGK",6:"KGWBWGGGGGGWBWGK",7:"KGGGGGGOOGGGGGGK"}},
+ {id:'owl',name:'OWL',rows:{0:"KK............KK",1:"KNKK........KKNK",2:".KNNKK....KKNNK.",3:".KGNNNKKKKNNNGK.",4:"KGWWWWGNNGWWWWGK",5:"KWWBBWWNNWWBBWWK",6:"KWWBBWWGGWWBBWWK",7:"KGWWWWGOOGWWWWGK",8:"KGGGGGGOOGGGGGGK",9:".KGGGGGGGGGGGGK.",11:".KNNKCNCCNCKNNK.",12:".KNNKNCNNCNKNNK."}},
  {id:'dino',name:'DINO',rows:{0:"...K...K...K....",1:"..KGK.KGK.KGK...",2:"..KGKKKGKKKGK...",8:"KGGGGGKWKWKGGGGK"}},
  {id:'blue',name:'BLUE THUNDER',ride:1,c:'#2f78ff',rows:{0:"....K..MM..K....",1:"...KGKMMMMKGK...",2:"...KGGKMMKGGK...",3:"..KGGGMMMMGGGK..",4:"..KGGGGMMGGGMMK.",5:"..KRWGGMMGGRWMK.",6:"..KRRGGGGGGRRMMK",7:"...KGGGGGGGGKMMK",8:"...KGGGGGGGGKMMK",9:"....KGSSSSGKMMK.",10:".KK.KSSSSSSKKMK.",11:"MGGKKSKSSKSKKGGK",12:"MKGGKSSKKSSKGGK.",13:"M.KKKSSSSSSKKK.."}},
- {id:'uni',name:'UNICORN',rare:1,rows:{0:".......YY.......",1:"......KYYK......",2:".KGGK..KK..KGGK.",7:"KGPPGGGKKGGGGPPK"}}];
+ {id:'uni',name:'UNICORN',rare:1,rows:{0:".......YY.......",1:".KKK...YW...KKK.",2:".KGGK.KYYK.KGGK.",3:".KGGKPPYYVVKGGK.",4:"KGGGPPVYYVSSGGGK",7:"KGPPggG  GggPPGK"}}];
 const akFound=id=>!id||!!(save.kinds&&save.kinds[id]);
 const curKind=()=>{const k=AKINDS.find(x=>x.id===save.akind);return k&&akFound(k.id)?k:AKINDS[0]};
-function kindApply(g,opt){const kd=opt&&'kind' in opt?AKINDS.find(x=>x.id===opt.kind)||AKINDS[0]:curKind();if(!kd.rows)return g;g=g.slice();for(const i in kd.rows)g[i]=kd.rows[i];return g}
+function kindApply(g,opt){const kd=opt&&'kind' in opt?AKINDS.find(x=>x.id===opt.kind)||AKINDS[0]:curKind();if(!kd.rows)return g;g=g.slice();
+  /* 8.2: BUNNY, OWL and UNICORN have a nose, a beak or cheeks around the mouth (rows 7 to 9). When the mouth moves, it shows wherever they have only fur, and wherever it differs from the plain face */
+  const lips=/^(bun|owl|uni)$/.test(kd.id)&&[7,8,9].some(i=>g[i]!==MASC[i]);
+  for(const i in kd.rows)g[i]=kd.rows[i].replace(lips&&i>6&&i<10?/./g:/[ a-z]/g,(c,x)=>{const u=g[i][x];return c===' '?u:c<'a'?(c==='G'||u!==MASC[i][x]?u:c):u==='G'?c.toUpperCase():u});return g}
 function giveKind(force){
   const miss=AKINDS.filter(k=>k.id&&!k.ride&&!akFound(k.id)&&(!k.rare||Object.keys(save.kinds||{}).length>=8));if(!miss.length)return null;
   const n=Object.keys(save.kinds||{}).filter(q=>q!=='blue').length;if(!force&&Math.random()>.35)return null;
@@ -1701,10 +1773,10 @@ function giveKind(force){
 /* a prize from a full box or a welcome pack: something the player does not own yet. Box-only items come from here. */
 function trCheapPrize(){
   const pool=[];
-  THEMES.forEach((t,i)=>{if(!ownTheme(i))pool.push(['th'+i,t[0]])});
+  THEMES.forEach((t,i)=>{if(!ownTheme(i))pool.push(['th'+i,prName('th'+i)])});
   SHIPS.forEach(x=>{if(x.cost&&x.cost<BOX&&!save.own['sh:'+x.id])pool.push(['sh:'+x.id,x.name+' SHIP'])});
   CARS.forEach(x=>{if(x.cost&&x.cost<BOX&&!save.own['car:'+x.id])pool.push(['car:'+x.id,x.name+' CAR'])});
-  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!save.own[S.k+':'+x.id]){pool.push([S.k+':'+x.id,x.name]);if(x.box){pool.push([S.k+':'+x.id,x.name]);pool.push([S.k+':'+x.id,x.name])}}}));
+  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!save.own[S.k+':'+x.id]){const p=[S.k+':'+x.id,prName(S.k+':'+x.id)];pool.push(p);if(x.box)pool.push(p,p)}}));
   LOOKS.forEach(x=>{if(x.cost&&!lookOwn(x.id))pool.push(['look:'+x.id,x.name+' LOOK'])});
   const kd=giveKindMaybe();if(kd)return ['kind:'+kd.id,kd.name+' KIND'];
   if(!pool.length)return null;return pool[Math.floor(Math.random()*pool.length)]}
@@ -1716,7 +1788,7 @@ const LOOKS=[
  {id:'',name:'PLAIN',cost:0},
  {id:'shiny',name:'SHINY',cost:0,say:'A gleam slides by'},
  {id:'blinky',name:'BLINKY LIGHTS',cost:0,plays:10,say:'Party lights take turns'},
- {id:'rainbow',name:'RAINBOW',cost:90,say:'Every color slides across'},
+ {id:'rainbow',name:'MOVING RAINBOW',cost:90,say:'Every color slides across'},
  {id:'sparkle',name:'SPARKLE',cost:40,say:'Tiny twinkles'},
  {id:'night',name:'NIGHT LIGHT',cost:40,say:'Glows soft like a firefly'},
  {id:'candy',name:'CANDY CANE',cost:60,say:'Stripes on the move'},
@@ -1748,10 +1820,12 @@ function wearSettle(){const y=ownFit(save.fit),s=fitSlot(y);if(s==='face'||s==='
 function wearFit(id,toggle){wearSettle();const x=ownFit(id),s=fitSlot(x);if(!x){save.fit='';return}save[s]=toggle&&s!=='fit'&&save[s]===id?'':id}
 function wearOff(s){wearSettle();save[s]=''}
 const lookOwn=(id,s)=>{const x=LKX(id);if(!x)return false;if(!x.cost)return !x.plays||(save.plays|0)>=x.plays||!!save.own['look:'+x.id];
-  return !!save.own['look:'+x.id]||(id==='rainbow'&&(!!save.own['fur:rainbow']||(s==='face'&&!!save.own['set:rshades']&&(curFace()||{}).id==='shades')))};
-const lookOf=s=>{const l=save.look;const id=l&&typeof l==='object'?l[s]:'';return typeof id==='string'&&id&&lookOwn(id,s)?id:''};
+  return !!save.own['look:'+x.id]||(id==='rainbow'&&s==='face'&&!!save.own['set:rshades']&&(curFace()||{}).id==='shades')};
+const lookOf=s=>{if(s==='fur'&&save.rbOn&&curKind().c)return '';const l=save.look;const id=l&&typeof l==='object'?l[s]:'';return typeof id==='string'&&id&&lookOwn(id,s)?id:''};
 const lookAll=()=>{const o={};LKSLOTS.forEach(s=>{const v=lookOf(s);if(v)o[s]=v});return o};
-const setLook=(s,id)=>{if(!save.look||typeof save.look!=='object'||Array.isArray(save.look))save.look={};if(id==='tint'){const k=Object.keys(LKTINT);id='tint-'+k[Math.floor(Math.random()*k.length)]}if(id)save.look[s]=id;else delete save.look[s]};
+const setLook=(s,id)=>{if(!save.look||typeof save.look!=='object'||Array.isArray(save.look))save.look={};if(id==='tint'){const k=Object.keys(LKTINT);id='tint-'+k[Math.floor(Math.random()*k.length)]}if(id)save.look[s]=id;else delete save.look[s];if(s==='fur')delete save.rbOn};
+/* save.rbOn: the gift put MOVING RAINBOW on the RAINBOW fur by itself (rbGift). The first other fur takes it off again, so the new fur shows. BLUE THUNDER hides the fur, so he does not move by it either (lookOf) */
+const rbOff=id=>{if(save.rbOn&&id!=='rainbow')setLook('fur','')};
 
 /* the shared clock, plus two gentle feelings: the mood turns a step each time you score, the heat follows your combo */
 const LKC={t:0,last:null,mood:0,want:0,heat:.5,hit:0,rm:null,solid:false};
@@ -1820,10 +1894,10 @@ function lkPaint(slot,base,x,y,r){const l=lookOf(slot);if(!l)return base;const t
   try{if(l==='invis'||lkFam(l)==='tint'){const g=cx.createRadialGradient(x,y,0,x,y,r),v=l==='invis',e=v?lkInv(1,slot,base,6,6,t):'rgb('+lkRgbOf(lkTin(l,slot,6,6,t))+')',m=v?'rgba(225,246,255,.3)':lkTin('tint'+l.slice(4),'fur',6,6,t);g.addColorStop(0,m);g.addColorStop(.52,m);g.addColorStop(.62,e);g.addColorStop(1,e);return g}
     const g=cx.createLinearGradient(x-r,y-r,x+r,y+r);for(let i=0;i<8;i++){const c=lkPix(l,slot,base,i*2,i,t);g.addColorStop(i/8,c);g.addColorStop(Math.min(1,(i+.98)/8),c)}return g}catch(e){return lkPix(l==='invis'?'invisr':l.replace('tint-','te-'),slot,base,6,6,t)}}
 /* which pixels of a hat or outfit move: its main color. Outlines and small details stay, so you can always tell what it is */
-const LKMAIN={goggles:'SY',scuba:'S',belt:'YW',rscarf:'RYGBVO',party:'YR',pjs:'YR',waffle:'NY',prop:'YRU',joy:'VRW',legend:'YWRU',bee:'Y',wings:'WS',jetp:'RY',crown:'Y'};
+const LKMAIN={tux:'H',space:'W',sailor:'WU',hoodie:'V',wjer:'U',rjer:'R',cape:'R',goggles:'SY',scuba:'S',belt:'YW',rscarf:'ROYGSV',party:'YR',pjs:'S',waffle:'NY',prop:'YRU',joy:'PR',wcap:'U',legend:'YWRU',bee:'Y',wings:'WS',jetp:'ARYO',crown:'Y'};
 function lkMain(it){if(it.lkm)return it.lkm;let m=LKMAIN[it.id];if(!m){const n={};it.rows.forEach(r=>[...r].forEach(c=>{if(c!=='.'&&c!=='K')n[c]=(n[c]||0)+1}));m=Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'K'}return it.lkm=m}
 /* body letters: fur, and ears, belly and markings */
-const lkBody=(ch,kid)=>ch==='G'||(ch==='D'&&kid==='peng')?'fur':ch==='O'||ch==='C'||ch==='P'||ch==='N'||ch==='Y'||ch==='M'||ch==='S'||ch==='D'?'tum':ch==='B'||(ch==='R'&&kid==='blue')?'eyes':'';
+const lkBody=(ch,kid)=>ch==='G'||(ch==='D'&&kid==='peng')?'fur':ch==='O'||ch==='C'||ch==='P'||ch==='N'||ch==='Y'||ch==='M'||ch==='S'||ch==='D'||ch==='H'?'tum':ch==='B'||(ch==='R'&&kid==='blue')?'eyes':'';
 /* INVISIMAL is a dotted line. This walks once around the outside line and numbers it, so the dots can march. Each cell: its place on the line, or 0 */
 const lkLine={};let lkLineN=0;
 function lkDots(g){const k=g.join('');if(lkLine[k])return lkLine[k];if(++lkLineN>200){lkLineN=0;for(const q in lkLine)delete lkLine[q]}
@@ -1860,18 +1934,21 @@ function drawAminal(x,y,px,mood,flip){
   const mc=mascCols(g);cx.save();if(flip){cx.translate(x+px*16,y);cx.scale(-1,1);x=0;y=0}
   mascPaint(cx,mc,x,y,px);cx.restore()}
 
-/* rainbow: hue cycles slowly; with reduced motion it is a still set of bands */
 const reduceMo=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const rbHue=()=>Math.round(performance.now()/25%360);
 const rbHsl=(h,l)=>'hsl('+h+',90%,'+(l||60)+'%)';
-const furFill=(fur,y)=>fur!=='rainbow'?fur:reduceMo()?rbHsl((y*24)%360):'var(--rbf)';
-setInterval(()=>{if(document.hidden||reduceMo()||curFur()!=="rainbow")return;document.documentElement.style.setProperty('--rbf',rbHsl(rbHue()))},120);
+/* 8.2: a few furs have a still pattern, so no two look the same: seeds, rind, snowflakes, metal, glow spots, a gleam, stars. RAINBOW STRIPES has bands that never move */
+const RBBAND=['#ff3b3b','#ff8a00','#ffe066','#5fd35a','#4fa8ff','#9b7bff'];
+const FURPAT={'#ff6f91':(x,y)=>(x*2+y*3)%7===0?'#ffe9a8':0,'#8fcf3c':(x,y)=>x%4===1?'#3f7d1a':0,'#fbfdff':(x,y)=>(x*3+y*5)%8===0?'#8cc8ff':0,
+ '#7f8aa2':(x,y)=>{const k=(x+y)%6;return k===0?'#f4f8ff':k===1?'#c3cbdb':k===3?'#5c6680':0},'#5dff6e':(x,y)=>(x+y*3)%5===0?'#f3ffb8':0,'#b85f2b':(x,y)=>{const k=x-y+4;return k===8||k===9?'#ffc79a':k===0?'#e08a52':0},
+ '#4b35c9':(x,y)=>{const k=(x*5+y*3)%11;return k===0?'#fff3c4':k===5?'#ff7ad9':0},'#fff25a':(x,y)=>(x*3+y*2)%9===0?'#c9a800':0};
+const furFill=(fur,y,x)=>fur==='rainbow'?RBBAND[Math.floor(y/2.5)%6]:FURPAT[fur]&&FURPAT[fur](x,y)||fur;
 function mascCols(g,opt){
   const own=!opt;opt=opt||{};const kd='kind' in opt?AKINDS.find(x=>x.id===opt.kind)||AKINDS[0]:curKind();g=kindApply(g,opt);
   const kc=kd.c,fur=opt.fur||kc||curFur(),lk=Object.assign({},opt.lk||(own?lookAll():null)),t=lkNow(),mk={};
   for(const s in lk)if(lk[s]==='tint')lk[s]='tint-rainbow';const tin=lkFam(lk.fur)==='tint';if((lk.fur==='invis'||tin)&&!lk.tum)lk.tum=lk.fur;const inv=lk.fur==='invis',dot=inv||tin?lkDots(g):null,rim=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>(dot[y+b]||[])[x+a]);
   const put=(slot,b,x,y,e)=>{let l=lk[slot];if(!l)return b;if(e)l='i'+e;if(inv&&slot==='eyes'&&l!=='invis')slot='face';const c=lkPix(l,slot,b==='var(--rbf)'?rbHsl(rbHue()):b,x,y,t);mk[y*16+x]=[x,y,l,slot,b==='var(--rbf)'?'rb':b];return c};
-  const out=g.map((r,y)=>[...r].map((ch,x)=>{const b=ch==='G'?furFill(fur,y):MCOL[ch]||null;if(!b)return null;const s=lkBody(ch,kd.id);
+  const out=g.map((r,y)=>[...r].map((ch,x)=>{const b=ch==='G'?furFill(fur,y,x):MCOL[ch]||null;if(!b)return null;const s=lkBody(ch,kd.id);
     if(inv){const d=dot[y][x];if(s==='eyes')return lk.eyes?put(s,b,x,y):ch==='B'?'#7a5cff':b;if(ch==='W'&&y<7)return b;if(s!=='tum'||lk.tum==='invis'){return put('fur',b,x,y,d?d+1:0)}}
     if(tin){if(s==='eyes'&&!lk.eyes)return '#ffffff';if(ch==='W'&&y<7&&!lk.eyes)return '#1a1424';if((s==='fur'||s==='tum')&&lkFam(lk[s])==='tint'&&rim(x,y)){mk[y*16+x]=[x,y,lk[s].replace('tint-','te-'),s,'#ffffff'];return lkPix(mk[y*16+x][2],s,'#ffffff',x,y,t)}}
     return s&&lk[s]?put(s,b,x,y):b}));
@@ -1879,12 +1956,23 @@ function mascCols(g,opt){
   const o=opt.fit,os=fitSlot(o),has='fit' in opt;
   const hat='hat' in opt?opt.hat:curHat(),pick=(s,cur)=>s in opt&&s!=='fit'?opt[s]:has?(!o?null:os===s?o:cur()):cur();
   const fit=pick('fit',curFit),face=pick('face',curFace),back=pick('back',curBack);
-  [['back',back],['fit',fit],['face',face],['hat',hat]].forEach(([s,h])=>{if(!h)return;const m=lk[s]?lkMain(h):'';h.rows.forEach((row,i)=>{const y=h.y+i;if(!out[y])return;for(let x=0;x<16;x++){const ch=row[x];if(ch&&ch!=='.'){if((h.behind&&out[y][x]&&!clear(x,y))||(kc&&h===fit&&h.y===9&&x>4&&x<11&&y<14))continue;const mv=m.includes(ch);let e=0;
+  /* a back item is drawn behind him, and an outfit leaves the gap between his feet open. A small letter in the art is drawn there anyway (the straps of the jetpack, the tails of the tux, the stinger of the bee) */
+  [['back',back],['fit',fit],['face',face],['hat',hat]].forEach(([s,h])=>{if(!h)return;const m=lk[s]?lkMain(h):'';h.rows.forEach((row,i)=>{const y=h.y+i;if(!out[y])return;for(let x=0;x<16;x++){const c1=row[x],ch=c1&&c1.toUpperCase();if(ch&&ch!=='.'){if((h.behind&&c1===ch&&out[y][x]&&!clear(x,y))||(kc&&h===fit&&h.y<=9&&y>=9&&x>4&&x<11&&y<14)||(h===fit&&c1===ch&&y>13&&x>1&&x<14&&!out[y][x]))continue;const mv=m.includes(ch);let e=0;
     if(lk[s]==='invis'&&(mv||ch==='K')){if(inv&&g[y][x]&&g[y][x]!=='.')continue;const at=(a,b)=>(h.rows[b]||'')[a]||'.';if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>at(x+a,i+b)==='.'))e=x+y+20;
       if(!e&&out[y][x])continue;delete mk[y*16+x];out[y][x]=put(s,HC[ch],x,y,e);continue}
     if(mv&&lkFam(lk[s])==='tint'){const u=mk[y*16+x],c0=out[y][x],see=u&&(u[2][0]==='t'||u[2][0]==='i'),top=lkPix(lk[s],s,HC[ch],x,y,t);mk[y*16+x]=[x,y,lk[s],s,HC[ch],see||!c0?null:u||c0];out[y][x]=see||!c0?top:lkOver(top,c0==='var(--rbf)'?rbHsl(rbHue()):c0);continue}
     delete mk[y*16+x];out[y][x]=mv?put(s,HC[ch],x,y):HC[ch]}}})});
   out.mk=mk;return out}
+/* 8.2: the picture of a look (PRIZES and YOUR AMINAL) has a still sign around him. Only the picture has it, not your Aminal */
+const lkStar=(x,y,r,c)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28} ${x+r} ${y} ${x+r*.28} ${y+r*.28} ${x} ${y+r} ${x-r*.28} ${y+r*.28} ${x-r} ${y} ${x-r*.28} ${y-r*.28}z" fill="${c}" stroke="#120e16" stroke-width=".35" shape-rendering="auto"/>`;
+const lkGhost=(dx,c)=>MASC.map((r,y)=>{const a=r.search(/[^.]/),b=16-[...r].reverse().join('').search(/[^.]/);return `<rect x="${a+dx+(y%5===2?dx:0)}" y="${y}" width="${b-a}" height="1.02" fill="${c}"/>`}).join('');
+const LKDECO={
+ '':['','<g shape-rendering="auto"><circle cx="13" cy="3" r="2.6" fill="#2a2132" stroke="#b9a9b8" stroke-width=".9"/><path d="M11.2 4.8L14.8 1.2" stroke="#b9a9b8" stroke-width=".9"/></g>'],
+ shiny:['','<path d="M5 15.5L10.5 0h2.6L7.6 15.5zM9.2 15.5L14.7 0h1L10.2 15.5z" fill="#fff" opacity=".6" shape-rendering="auto"/>'+lkStar(13.4,3,2.9,'#fff')],
+ sparkle:['',[[2,2,1.9,'#ffe066'],[8,2.6,2.2,'#fff'],[14,1.9,1.6,'#ff9ae0'],[1.8,10.4,1.9,'#fff'],[14.2,9.6,2.2,'#ffe066'],[8,13.4,1.7,'#8af4ff'],[11,8,1.3,'#fff'],[4.8,7.8,1.2,'#fff']].map(s=>lkStar(...s)).join('')],
+ night:['<g shape-rendering="auto"><circle cx="8" cy="8.5" r="12" fill="#ffe97a" opacity=".22"/><circle cx="8" cy="8.5" r="10" fill="#ffe97a" opacity=".35"/><circle cx="8" cy="8.5" r="8.4" fill="#fff3a0" opacity=".9"/></g>','<path d="M9.4 .4a2.4 2.4 0 1 0 0 3.6 2 2 0 0 1 0-3.6z" fill="#fff3a0" stroke="#120e16" stroke-width=".3" shape-rendering="auto"/>'],
+ glitch:[lkGhost(-1.4,'#35e6ff')+lkGhost(1.4,'#ff4fd8'),'<rect x="-1.5" y="4" width="10" height="1" fill="#35e6ff"/><rect x="8" y="7.6" width="9.5" height="1" fill="#ff4fd8"/><rect x="0" y="11.4" width="6" height="1" fill="#fff"/><rect x="10" y="2" width="6" height=".8" fill="#ffe066"/>']};
+const lkPic=(id,opt)=>{const d=LKDECO[id]||['',''];return d[0]+mascSVG('',opt)+d[1]};
 function mascSVG(mood,opt){
   const g=MASC.slice();
   if(mood==='happy'){g[5]="KGGGBGGGGGGBGGGK";g[6]="KGGBGBGGGGBGBGGK";g[8]="KGGGGGKPPKGGGGGK";g[11]="KGGGKCCCCCCKGGGK";g[12]=".KKKKCCCCCCKKKK."}
@@ -1941,6 +2029,15 @@ const LX=(()=>{
   return {EV,names,phase,CARW,TRKW,boatC,boatClear,inWin,sports,tick,get active(){return active}};
 })();
 setInterval(()=>{if(!$('menu').classList.contains('on')||document.querySelector('.hero p.say'))return;mascDraw('blink');setTimeout(()=>{if(!document.querySelector('.hero p.say'))mascDraw()},160)},3800);
+/* 8.2, once for each save from before 8.2: the RAINBOW fur used to move and now it has still stripes. Whoever had it gets the MOVING RAINBOW look as a gift, and a worn fur keeps moving (BLUE THUNDER hides the fur, so he stays blue). save.m82 marks a save that 8.2 has seen, so stripes from a later day bring no gift */
+function rbGift(){
+  if(save.m82)return;save.m82=1;if(!save.own['fur:rainbow'])return;
+  const gift=!save.own['look:rainbow'];save.own['look:rainbow']=1;
+  if(save.fur==='rainbow'&&!curKind().c&&!lookOf('fur')){setLook('fur','rainbow');save.rbOn=1}
+  /* it waits for an open card, a game or another message, so nobody misses it */
+  const say=()=>{if(FROZEN)return;if(!$('tmodal').hidden||trBusy||$('play').classList.contains('on')){setTimeout(say,800);return}trPush({svg:trSVG(3,null,true),title:'A GIFT FOR YOU!',line:'You had RAINBOW fur, so the MOVING RAINBOW look is yours for free.',pay:0})};
+  if(gift)setTimeout(say,3800)}
+rbGift();
 mascDraw();
 /* tickets earned this round */
 let lastEarn=null;
@@ -2129,8 +2226,8 @@ function wPick(m,score,btn,msg,force){
 }
 function drawPrivacy(){
   show('scores');$('title').textContent='PRIVACY';
-  const send=WORLD.on?'Nothing is sent anywhere unless you tap SEND TO WORLD. That sends only your 3 letters, the game and the score.':'Nothing is sent anywhere from this page. The world board is on the website.';
-  $('scores').innerHTML=`<div class="board privbox"><h3>PRIVACY</h3><ul><li>Scores, tickets and prizes stay in this browser on this device.</li><li>${send}</li><li>Opening the WORLD board loads the top scores from our score server.</li><li>No names, emails, ads, tracking or cookies.</li><li>A copy of the arcade stays on this device so you can play offline.</li><li>Fonts load from Google Fonts.</li><li>Kids can play. There is no chat and no free text.</li></ul><p>Questions? See the site's privacy page: <a class="wlink2" href="https://dustbanners.com/privacy.html" target="_blank" rel="noopener">https://dustbanners.com/privacy.html</a></p></div>`;
+  const send=WORLD.on?'Your scores are sent only when you tap SEND TO WORLD. That sends only your 3 letters, the game and the score.':'Your scores and your 3 letters are never sent anywhere from this page. The world board is on the website.';
+  $('scores').innerHTML=`<div class="board privbox"><h3>PRIVACY</h3><ul><li>Scores, tickets and prizes stay in this browser on this device.</li><li>A game you put away with START OVER waits on this device for 7 days and is erased from it about a month later.</li><li>${send}</li><li>Opening a WORLD list asks our score server for the top scores of that game.</li><li>No names, emails, ads, tracking or cookies.</li><li>A copy of the arcade stays on this device so you can play offline.</li><li>Fonts load from Google Fonts.</li><li>Kids can play. There is no chat and no free text.</li></ul><p>Questions? See the site's privacy page: <a class="wlink2" href="https://dustbanners.com/privacy.html" target="_blank" rel="noopener">https://dustbanners.com/privacy.html</a></p></div>`;
 }
 $('privbtn').addEventListener('click',drawPrivacy);
 function wView(m){
@@ -2228,13 +2325,33 @@ $('goalchip').addEventListener('click',()=>{save.goalsShut=!save.goalsShut;store
 drawGoalFold();
 function shipPV(c){return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><path d="M32 6 L45 34 H19Z" fill="${c}"/><rect x="30" y="18" width="4" height="6" fill="#fff"/><rect x="28" y="34" width="8" height="5" fill="#ffc23d"/></svg>`}
 function carPV(k){const b=k.b||'#3fd0c0';return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#2a2132"/><rect x="0" y="19" width="64" height="2" fill="#f6ede4" opacity=".5"/><rect x="12" y="10" width="40" height="20" fill="${b}"/>${k.t?`<rect x="12" y="18" width="40" height="4" fill="${k.t}"/>`:''}<rect x="36" y="12" width="9" height="16" fill="#120e16" opacity=".7"/><rect x="14" y="6" width="8" height="4" fill="#120e16"/><rect x="42" y="6" width="8" height="4" fill="#120e16"/><rect x="14" y="30" width="8" height="4" fill="#120e16"/><rect x="42" y="30" width="8" height="4" fill="#120e16"/></svg>`}
-function mascPV(opt){return `<svg viewBox="-5.2 -0.25 26.4 16.5" shape-rendering="crispEdges"><rect x="-5.2" y="-0.25" width="26.4" height="16.5" fill="#2a2132"/>${mascSVG('',opt)}</svg>`}
+function mascPV(opt,pic){return `<svg viewBox="-5.2 -0.25 26.4 16.5" shape-rendering="crispEdges"><rect x="-5.2" y="-0.25" width="26.4" height="16.5" fill="#2a2132"/>${pic?lkPic(pic,opt):mascSVG('',opt)}</svg>`}
 function ballPV(x){const c=x.c==='rainbow'?'url(#rbw)':x.c||'#ff8a00';return `<svg viewBox="0 0 64 40"><defs><linearGradient id="rbw"><stop offset="0" stop-color="#ff3b3b"/><stop offset=".33" stop-color="#ffc23d"/><stop offset=".66" stop-color="#3fd0c0"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="40" fill="#2f7a3f"/><circle cx="22" cy="20" r="11" fill="${c}" stroke="#120e16" stroke-width="2.5"/><ellipse cx="46" cy="25" rx="10" ry="5" fill="${x.c?c:'#120e16'}" stroke="#7a8a9a" stroke-width="2"/></svg>`}
-function trailPV(x){const cols=TRC[x.id]||FXC;let r='';for(let i=0;i<6;i++){const cx0=8+i*10,cy0=12+(i%2)*14,c=cols[i%cols.length];
+function trailPV(x){const cols=TRC[x.id]||FXC;let r='';
+  if(x.id==='fire')r=[[20,18,13],[46,24,10]].map(([a,b,q],j)=>Array.from({length:12},(_,i)=>{const w=i*Math.PI/6,c=cols[(i+j*3)%6];return `<path d="M${a+Math.cos(w)*q*.35} ${b+Math.sin(w)*q*.35}L${a+Math.cos(w)*q} ${b+Math.sin(w)*q}" stroke="${c}" stroke-width="2"/>`}).join('')+`<circle cx="${a}" cy="${b}" r="2" fill="#fff"/>`).join('');
+  else if(x.id==='rainbow')r=[[6,6],[30,3],[16,21],[40,18]].map(([a,b],j)=>[0,1,2,3].map(i=>`<rect x="${a}" y="${b+i*3.4}" width="18" height="3.5" fill="${cols[(i*2+j)%7]}"/>`).join('')).join('');
+  else for(let i=0;i<6;i++){const cx0=8+i*10,cy0=12+(i%2)*14,c=cols[i%cols.length];
    r+=x.id==='bubbles'?`<circle cx="${cx0}" cy="${cy0}" r="4" fill="none" stroke="${c}" stroke-width="1.6"/>`:x.id==='stars'||x.id==='hearts'?PXM[x.id==='stars'?'star':'heart'].map((row,yy)=>[...row].map((ch,xx)=>ch==='X'?`<rect x="${cx0-4+xx*1.8}" y="${cy0-4+yy*1.8}" width="1.9" height="1.9" fill="${c}"/>`:'').join('')).join(''):`<rect x="${cx0-2}" y="${cy0-2}" width="${x.id==='fire'?5:4}" height="${x.id==='fire'?5:4}" fill="${c}"/>`}
   return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/>${r}</svg>`}
-function sndPV(x){const c={'':'#ffc23d',soft:'#bfe6ff',bubbly:'#ff7ad9',robot:'#8ad13f',space:'#9b7bff',zap:'#ff5a3c',bloop:'#3fd0c0',chirp:'#ffe066'}[x.id];return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><path d="M14 16v8h6l7 6V10l-7 6z" fill="${c}"/>${x.id==='robot'?'<path d="M33 14h4v4h4v4h-4v4h-4" fill="none" stroke="'+c+'" stroke-width="2.4"/><path d="M45 12h4v4h4v8h-4v4h-4" fill="none" stroke="'+c+'" stroke-width="2.4"/>':'<path d="M34 14a8 8 0 010 12M40 10a14 14 0 010 20M46 6a20 20 0 010 28" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/>'}</svg>`}
-function muPV(x){const c=x.id?'#ff7ad9':'#3fd0c0';return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><path d="M26 28V10l18-4v18" fill="none" stroke="${c}" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="${c}"/><circle cx="40" cy="24" r="5" fill="${c}"/></svg>`}
+function sndPV(x){const c={'':'#ffc23d',soft:'#dfe8f5',bubbly:'#ff7ad9',robot:'#8ad13f',space:'#9b7bff',zap:'#ff5a3c',bloop:'#3fd0c0',chirp:'#ffe066'}[x.id];return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><path d="M14 16v8h6l7 6V10l-7 6z" fill="${c}"/>${x.id==='robot'?'<path d="M33 14h4v4h4v4h-4v4h-4" fill="none" stroke="'+c+'" stroke-width="2.4"/><path d="M45 12h4v4h4v8h-4v4h-4" fill="none" stroke="'+c+'" stroke-width="2.4"/>':({soft:'<path d="M37 27h15a5 5 0 0 0 0-10 8 8 0 0 0-15-2 6 6 0 0 0 0 12z" fill="'+c+'"/>',
+   bubbly:'<g fill="none" stroke="'+c+'" stroke-width="2.4"><circle cx="38" cy="25" r="4"/><circle cx="49" cy="17" r="6.5"/><circle cx="37" cy="11" r="2.6"/></g>',
+   space:'<circle cx="45" cy="20" r="7" fill="'+c+'"/><ellipse cx="45" cy="20" rx="14" ry="4" fill="none" stroke="#fff3c4" stroke-width="2.2" transform="rotate(-18 45 20)"/>',
+   zap:'<path d="M48 4L35 22h8l-5 14 16-20h-9z" fill="'+c+'"/>',
+   bloop:'<path d="M41 8c6 8 8 11 8 15a8 8 0 0 1-16 0c0-4 2-7 8-15z" fill="'+c+'"/><path d="M54 6c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z" fill="'+c+'"/>',
+   chirp:'<path d="M36 22a9 8 0 0 0 17 3l5-9-7 2a7 7 0 1 0-14 1z" fill="'+c+'"/><path d="M37 14l-6 2 6 3z" fill="#ff8a00"/><circle cx="42" cy="14" r="1.6" fill="#120e16"/>'}[x.id]
+   ||'<path d="M34 14a8 8 0 010 12M40 10a14 14 0 010 20M46 6a20 20 0 010 28" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/>')}</svg>`}
+/* 8.2: every song has its own picture: a bonus song shows what it is about, a theme song shows the colors of its theme. The filter sits on the whole svg: an iPhone skips a filter on a part inside it */
+const MUPIC={
+ party:'<path d="M20 34L30 12l12 12z" fill="#ff7ad9"/><path d="M24 25l9 8M27 18l12 9" stroke="#ffe066" stroke-width="2.4"/><g fill="#3fd0c0"><rect x="42" y="6" width="4" height="4"/><rect x="52" y="14" width="4" height="4"/><rect x="33" y="4" width="3" height="3"/></g><g fill="#ffc23d"><rect x="48" y="24" width="4" height="4"/><rect x="42" y="14" width="3" height="3"/><rect x="54" y="4" width="3" height="3"/></g>',
+ lounge:'<circle cx="34" cy="20" r="10" fill="#9b7bff"/><path d="M26 16h14M25 22h18" stroke="#c9b6ff" stroke-width="2.4"/><ellipse cx="34" cy="20" rx="20" ry="5" fill="none" stroke="#ffe066" stroke-width="2.6" transform="rotate(-16 34 20)"/>',
+ boss:'<path d="M22 8h20v4h4v12h-4v4h-3v6H25v-6h-3v-4h-4V12h4z" fill="#ff5a3c"/><rect x="24" y="15" width="6" height="6" fill="#120e16"/><rect x="34" y="15" width="6" height="6" fill="#120e16"/><path d="M29 28v6M32 28v6M35 28v6" stroke="#120e16" stroke-width="1.6"/>',
+ lullaby:'<path d="M34 5a15 15 0 1 0 10 25A13 13 0 0 1 34 5z" fill="#ffe066"/><path d="M42 8h7l-7 8h7M52 18h5l-5 6h5" fill="none" stroke="#bfe6ff" stroke-width="2.2"/>',
+ disco:'<path d="M32 0v7" stroke="#b9a9b8" stroke-width="2"/><circle cx="32" cy="21" r="14" fill="#3fd0c0"/><path d="M19 16h26M18 22h28M20 28h24M26 9v24M32 7v28M38 9v24" stroke="#120e16" stroke-width="1.4"/><rect x="26.700" y="16.700" width="4.600" height="4.600" fill="#fff"/><rect x="32.700" y="22.700" width="4.600" height="4.600" fill="#ff7ad9"/>',
+ robotp:'<path d="M32 3v6" stroke="#8ad13f" stroke-width="2.4"/><circle cx="32" cy="4" r="2.6" fill="#ff5a3c"/><rect x="18" y="9" width="28" height="24" fill="#8ad13f"/><rect x="23" y="15" width="6" height="6" fill="#120e16"/><rect x="35" y="15" width="6" height="6" fill="#120e16"/><path d="M23 27h18" stroke="#120e16" stroke-width="3" stroke-dasharray="3 2"/><rect x="13" y="17" width="4" height="9" fill="#5e9a24"/><rect x="47" y="17" width="4" height="9" fill="#5e9a24"/>',
+ moonw:'<path d="M0 40V30q32-12 64 0v10z" fill="#c9d3e4"/><ellipse cx="18" cy="33" rx="5" ry="2" fill="#8f9bb3"/><ellipse cx="46" cy="34" rx="6" ry="2.2" fill="#8f9bb3"/><path d="M26 24h7v-3h-3V9h-4zM38 18h7v-3h-3V4h-4z" fill="#ff8a00"/><rect x="8" y="8" width="2.4" height="2.4" fill="#fff"/><rect x="55" y="12" width="2.4" height="2.4" fill="#fff"/>'};
+function muPV(x){if(MUPIC[x.id])return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/>${MUPIC[x.id]}</svg>`;
+  if(x.th!=null)return `<svg viewBox="0 0 64 40" style="filter:${THEMES[x.th][1]||'none'}">${(x.th===RBTH?RBBAND:THEMES[x.th][3]==='hc'?['#fff','#000','#000','#ffe600']:['#ff5a3c','#ffc23d','#3fd0c0','#2a2132']).map((c,i,a)=>`<rect x="${i*64/a.length}" width="${64/a.length+.5}" height="40" fill="${c}"/>`).join('')}${THEMES[x.th][3]==='hc'?'<rect x="1" y="1" width="62" height="38" fill="none" stroke="#fff" stroke-width="2"/>':''}<rect x="14" y="2" width="33" height="34" rx="4" fill="#0b0810" opacity=".72"/><path d="M26 28V10l18-4v18" fill="none" stroke="#fff" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="#fff"/><circle cx="40" cy="24" r="5" fill="#fff"/></svg>`;
+  const c='#3fd0c0';return `<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><path d="M26 28V10l18-4v18" fill="none" stroke="${c}" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="${c}"/><circle cx="40" cy="24" r="5" fill="${c}"/></svg>`}
 const BOXPV='<svg viewBox="0 0 64 40"><rect width="64" height="40" fill="#0b0810"/><rect x="16" y="12" width="32" height="24" fill="#9b7bff" stroke="#120e16" stroke-width="2.5"/><rect x="14" y="8" width="36" height="8" fill="#ff7ad9" stroke="#120e16" stroke-width="2.5"/><rect x="29" y="8" width="6" height="28" fill="#ffc23d"/><text x="32" y="31" font-size="12" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="bold">?</text></svg>';
 const MUS=[{id:'',name:'THEME MUSIC',cost:0},...BONUS];
 const SHOPS=[
@@ -2246,10 +2363,35 @@ const SHOPS=[
  {k:'snd',title:'SOUND PACKS',list:SOUNDS,f:'pack',pv:sndPV},
  {k:'mu',title:'BONUS MUSIC',list:MUS,f:'track',pv:muPV}];
 const MYST=60;
+/* 8.2: GOT A CODE? A right code opens every prize. Only hashes are kept here. It gives no tickets, levels or goals */
+const cdHash=s=>{let a=0x811c9dc5,b=0x1b873593;const t='aminal/snack/drawer/82:'+s;for(let r=0;r<4000;r++)for(let i=0;i<t.length;i++){const c=t.charCodeAt(i)+r;a=Math.imul(a^c,16777619);b=Math.imul(b^c^(a>>>13),2654435761)}return (a>>>0).toString(36)+'-'+(b>>>0).toString(36)};
+const CDS=["130ndj9-1sxb2tz","15aw5ad-f583ur","1jx0605-18lfzwo","290adh-1os5lu3","kos0bp-m0elfk","va6211-1buosf6"];
+function codeGive(){
+  let n=0;const g=k=>{if(!save.own[k]){save.own[k]=1;(save.gift=save.gift||{})[k]=1;n++}};
+  THEMES.forEach((t,i)=>{if(t[2])g('th'+i)});SHIPS.forEach(x=>{if(x.cost)g('sh:'+x.id)});CARS.forEach(x=>{if(x.cost)g('car:'+x.id)});
+  SHOPS.forEach(S=>S.list.forEach(x=>{if(!freeX(x))g(S.k+':'+x.id)}));LOOKS.forEach(x=>{if(x.cost||(x.plays&&!lookOwn(x.id)))g('look:'+x.id)});
+  AKINDS.forEach(k=>{if(!akFound(k.id)){(save.kinds=save.kinds||{})[k.id]=1;n++}});
+  codeBadges();store();return n}
+/* the badges for finding kinds and for owning all of something come along with a code. They pay nothing and do not count for trophies or levels */
+function codeBadges(){
+  save.badges=save.badges||{};['kind5','kindall','fleet','garage','hats','paint','rbow','skins','closet'].forEach(id=>{if(!save.badges[id]){save.badges[id]=today();save.codeBd=(save.codeBd|0)+1}})}
+/* a code that was used before these badges came with it: they come now */
+if(save.codeBd||Object.keys(save.gift||{}).length)codeBadges();
+let codeFoc=false;
+function codeTry(){
+  const i=$('codein'),m=$('codemsg'),v=String(i.value||'').replace(/\s+/g,'').toUpperCase();
+  if(!v){blip(330,.08,'triangle');m.textContent='Type your 5 letters first.';i.focus();return}
+  if(CDS.indexOf(cdHash(v))<0){blip(330,.08,'triangle');m.textContent='Hmm, that one does not fit the lock. Check the letters and try again. You did not lose anything.';i.focus();return}
+  const n=codeGive();
+  /* nothing new, so nothing is drawn again: the line is read out, and the focus goes to OPEN, where no phone keyboard pops up */
+  if(!n){i.value='';m.textContent='It worked, but you already have it all! Aminal counted twice.';blip(700,.06);$('codego').focus();return}
+  drawShop();mascDraw();codeFoc=true;
+  $('codemsg').textContent='It worked! Every prize is open.';
+  trWelcomeCard({ev:[],pay:0},`<svg class="tsv" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy',{kind:'uni',hat:HATS.find(x=>x.id==='legend'),fit:FITS.find(x=>x.id==='tux')})}</svg><h3>THE WHOLE PRIZE SHELF IS YOURS!</h3><p class="big">${n} NEW PRIZE${n===1?'':'S'}</p><p>Aminal tried to wear them all at once. He is stuck in a sleeve. Send snacks.</p>`)}
 /* 7.2.1: every kind of Aminal has a price, from the easy CAT up to the UNICORN. All of them can still be found for free in the games */
 const KPRICE={cat:100,dog:250,bun:500,fox:1000,bear:2000,pan:3500,frog:5000,peng:7500,owl:10000,dino:15000,blue:17500,uni:20000};
 /* a big price (500 or more) asks for a second tap within 4 seconds, so nobody spends a pile of tickets by accident */
-function sureTap(b,cost){if(cost<500||b.dataset.sure)return true;const l=b.querySelector('b');b.dataset.sure='1';l.textContent='TAP AGAIN TO BUY';blip(660,.06);setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;l.textContent=cost+' TICKETS'}},4000);return false}
+function sureTap(b,cost){if(cost<500)return true;if(b.dataset.sure)return yesOK(b.dataset.sure);const l=b.querySelector('b');b.dataset.sure=performance.now();l.textContent='TAP AGAIN TO BUY';blip(660,.06);setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;l.textContent=cost+' TICKETS'}},4000);return false}
 /* hints for a kind that is not found yet. Each tap on a ? gives the next one, and one names a real game he visits */
 let hintN=0;
 function kindHint(id){
@@ -2260,12 +2402,22 @@ function kindHint(id){
   const g=ok[Math.floor(Math.random()*ok.length)].name;
   return ['TRY '+g+' AND WATCH THE TOP','PLAY FOR ABOUT A MINUTE. SOMEONE WILL PEEK IN','A FULL FREE BOX MAY HIDE ONE','SEE A GLOW AT THE TOP? TAP IT'][hintN++%4]}
 const AMI_CAP=0;
+/* 8.2: the full name of a prize from its save key, with its group: GOLD BALL, GOLD SHIP, LAVA THEME */
+function prName(key){
+  if(/^th\d+$/.test(key))return THEMES[+key.slice(2)][0]+' THEME';
+  const [k,id]=key.split(':'),by=l=>(l.find(x=>x.id===id)||{name:''}),n=k==='sh'?by(SHIPS).name:k==='car'?by(CARS).name:k==='look'?by(LOOKS).name:k==='kind'?by(AKINDS).name:by((SHOPS.find(S=>S.k===k)||{list:[]}).list).name;
+  if(k==='hat')return /HAT$/.test(n)?n:n+' (HAT)';
+  if(k==='fit')return /GLASSES$/.test(n)?n:n+({face:' (FACE ITEM)',back:' (BACK ITEM)',fit:' (OUTFIT)'}[fitSlot(by(FITS))]||'');
+  return n+({sh:' SHIP',car:' CAR',look:' LOOK',kind:' KIND',fur:' FUR',ball:' BALL',tr:' TRAIL',snd:' SOUND PACK',mu:' SONG'}[k]||'')}
+/* 8.2: what the player won or bought. Prizes that came from a code do not count for the badges that ask you to collect things */
+const won=k=>!!save.own[k]&&!(save.gift&&save.gift[k]);
+const bdN=()=>Math.max(0,Object.keys(save.badges||{}).length-(save.codeBd|0));
 function boxPool(){
   const pool=[];
-  THEMES.forEach((t,i)=>{if(!ownTheme(i))pool.push(['th'+i,t[0]])});
+  THEMES.forEach((t,i)=>{if(!ownTheme(i))pool.push(['th'+i,prName('th'+i)])});
   SHIPS.forEach(x=>{if(x.cost&&!save.own['sh:'+x.id])pool.push(['sh:'+x.id,x.name+' SHIP'])});
   CARS.forEach(x=>{if(x.cost&&!save.own['car:'+x.id])pool.push(['car:'+x.id,x.name+' CAR'])});
-  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!x.box&&!save.own[S.k+':'+x.id])pool.push([S.k+':'+x.id,x.name])}));
+  SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!x.box&&!save.own[S.k+':'+x.id])pool.push([S.k+':'+x.id,prName(S.k+':'+x.id)])}));
   LOOKS.forEach(x=>{if(x.cost&&!lookOwn(x.id))pool.push(['look:'+x.id,x.name+' LOOK'])});
   return pool}
 function mystery(){const pool=boxPool();if(!pool.length)return null;const w=pool[Math.floor(Math.random()*pool.length)];save.own[w[0]]=1;return w[1]}
@@ -2274,16 +2426,19 @@ function drawShop(){
   const st=(own,use,cost)=>use?['use','IN USE']:own?['','USE']:save.tix>=cost?['can',cost+' TICKETS']:['lock',cost+' TICKETS'];
   const item=(key,name,pv,own,use,cost,rank)=>{const [c,t]=rank&&!own?['lock','LV '+rank+' PRIZE']:st(own,use,cost);return `<button class="prize ${c}" data-k="${key}">${pv}<span>${esc(name)}</span><b>${t}</b></button>`};
   $('shop').innerHTML=`<div class="tixline">${TIX}<span>${save.tix}</span></div>
-   <p class="newsintro">Every round earns tickets: 3 a round, 5 more for a personal best and 10 more for a new top score. Arcade runs earn more the further you get. Trophies, badges, goals and levels pay tickets too. LV prizes are free: just reach that level.</p>
-   <div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${!boxLeft?'':save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${boxLeft?MYST+' TICKETS':'ALL YOURS!'}</b></button><p class="mysnote">${boxLeft?"A random prize you don't have yet. "+boxLeft+' left.':'You have every prize from this box! Next, save up for the Aminals and special outfits below.'}</p></div>
+   <p class="newsintro">Every round earns tickets: 3 a round, 5 more when you beat your old best and 10 more for a new top score. Arcade runs earn more the further you get. Trophies, badges, goals and levels pay tickets too. LV prizes are free: just reach that level.</p>
+   <div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${!boxLeft?'':save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${boxLeft?MYST+' TICKETS':'ALL YOURS!'}</b></button><p class="mysnote">${boxLeft?"A random prize you don't have yet. "+boxLeft+' left.':(FITS.every(x=>!x.box||save.own['fit:'+x.id])&&AKINDS.every(k=>akFound(k.id))?'You have every prize there is! Aminal needs a bigger closet.':'You have every prize from this box! Next, save up for the Aminals and special outfits below.')}</p></div>
    ${lkShop()}
    <div class="sec">KINDS OF AMINAL</div><div class="pgrid">${AKINDS.filter(k=>k.id).map(k=>item('kd:'+k.id,k.name,`<span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span>`,akFound(k.id),curKind().id===k.id,KPRICE[k.id])).join('')}</div>
-   <div class="sec">THEMES</div><div class="pgrid">${THEMES.map((t,i)=>item('th:'+i,t[0],`<span class="sw${i===RBTH?' rbsw':''}" style="filter:${t[1]||'none'}"></span>`,ownTheme(i),(save.theme|0)===i,t[2]||0)).join('')}</div>
+   <div class="sec">THEMES</div><div class="pgrid">${THEMES.map((t,i)=>item('th:'+i,t[0],`<span class="sw${i===RBTH?' rbsw':t[3]==='hc'?' hcsw':''}" style="filter:${t[1]||'none'}"></span>`,ownTheme(i),(save.theme|0)===i,t[2]||0)).join('')}</div>
    <div class="sec">SHIP COLORS: METEOR DODGE</div><div class="pgrid">${SHIPS.map(x=>item('sh:'+x.id,x.name,`<span class="pv">${shipPV(x.c)}</span>`,!x.cost||!!save.own['sh:'+x.id],shipColor()===x.c,x.cost)).join('')}</div>
    <div class="sec">CAR SKINS: LANE DODGE, HILL HOPPER, DRIFT TRACK</div><div class="pgrid">${CARS.map(x=>item('car:'+x.id,x.name,`<span class="pv">${carPV(x)}</span>`,!x.cost||!!save.own['car:'+x.id],carSkin()===x,x.cost)).join('')}</div>
-   ${SHOPS.map(S=>{const cur=pickOwn(S.list,S.k,save[S.f]);return `<div class="sec">${S.title}</div><div class="pgrid">${S.list.map(x=>item(S.k+':'+x.id,x.name,`<span class="pv">${S.pv(x)}</span>`,freeX(x)||!!save.own[S.k+':'+x.id],S.k==='fit'?wornFit(x):cur===x,x.cost,x.rank)).join('')}</div>`}).join('')}`;
+   ${SHOPS.map(S=>{const cur=pickOwn(S.list,S.k,save[S.f]);return `<div class="sec">${S.title}</div><div class="pgrid">${S.list.map(x=>item(S.k+':'+x.id,x.name,`<span class="pv">${S.pv(x)}</span>`,freeX(x)||!!save.own[S.k+':'+x.id],S.k==='fit'?wornFit(x):cur===x,x.cost,x.rank)).join('')}</div>`}).join('')}
+   <div class="codebox"><label for="codein">GOT A CODE?</label><div class="coderow"><input id="codein" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="5 LETTERS"><button class="key" id="codego" type="button">OPEN</button></div><p id="codemsg" role="status"></p></div>`;
 }
+$('shop').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codein'){e.preventDefault();codeTry()}});
 $('shop').addEventListener('click',e=>{
+  if(e.target.closest('#codego')){codeTry();return}
   const b=e.target.closest('.prize');if(!b)return;
   const [kind,id]=b.dataset.k.split(':');let name,cost,own,key;
   if(kind==='lk'){lkShopTap(b,id);return}
@@ -2295,7 +2450,10 @@ $('shop').addEventListener('click',e=>{
       save.tix-=price;ST.spent=(ST.spent|0)+price;(save.kinds=save.kinds||{})[id]=1;jingle();banner('NEW KIND: '+k.name+'!');const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
     save.akind=save.akind===id?'':id;blip(700,.06);store();mascDraw();drawShop();checkBadges();return}
   if(kind==='mys'){
-    if(!boxPool().length){blip(660,.06);return}
+    if(!boxPool().length){const g=goalsEnsure().list.find(x=>x.id==='g_mys'&&!x.done);
+      /* the box is empty, but today's goal or the badge SURPRISE! asks for one: a tap still counts */
+      if(g||!(save.badges||{}).mys){ST.mystery=(ST.mystery|0)+1;jingle();banner('THE BOX IS EMPTY. AMINAL WAS NAPPING IN IT. THAT COUNTS!');goalsCheck();store();checkBadges();drawShop();return}
+      blip(660,.06);return}
     if(save.tix<MYST){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(MYST-save.tix)+' MORE';return}
     const before=save.tix;save.tix-=MYST;const got=mystery();
     if(!got){save.tix=before;banner('YOU OWN EVERYTHING IN THE BOX! NO TICKETS SPENT')}else{ST.spent=(ST.spent|0)+MYST;ST.mystery=(ST.mystery|0)+1;banner('MYSTERY PRIZE: '+got+'!')}
@@ -2305,10 +2463,10 @@ $('shop').addEventListener('click',e=>{
     if(!own&&x.rank){blip(440,.08,'triangle');b.querySelector('b').textContent='REACH LV '+x.rank;return}
     if(!own){if(save.tix<cost){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(cost-save.tix)+' MORE';return}
       if(!sureTap(b,cost))return;
-      save.tix-=cost;ST.spent=(ST.spent|0)+cost;save.own[key]=1;jingle();banner('UNLOCKED: '+name);const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
-    if(kind==='fit')wearFit(id,own);else save[S.f]=id;
+      save.tix-=cost;ST.spent=(ST.spent|0)+cost;save.own[key]=1;jingle();banner('UNLOCKED: '+prName(key));const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
+    if(kind==='fit')wearFit(id,own);else save[S.f]=id;if(kind==='fur')rbOff(id);
     if(kind==='mu')save.song=id?'mu:'+id:'match';
-    if(kind==='snd'){const was=save.sound;save.sound=true;[523,659,784].forEach((f,i)=>setTimeout(()=>blip(f,.1),i*90));setTimeout(()=>{save.sound=was},400)}
+    if(kind==='snd'){sndTry=performance.now()+400;[523,659,784].forEach((f,i)=>setTimeout(()=>blip(f,.1),i*90))}
     else if(kind==='mu'){mus.step=0;drawSongBtn();if(save.music)banner('MUSIC: '+curTrack().name)}
     else if(kind==='tr'){const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
     else if(kind==='fur'||kind==='hat'||kind==='fit')mascDraw();
@@ -2318,7 +2476,7 @@ $('shop').addEventListener('click',e=>{
   else{const x=CARS.find(v=>v.id===id);name=x.name;cost=x.cost;key='car:'+id;own=!cost||!!save.own[key]}
   if(!own){
     if(save.tix<cost){blip(220,.12,'triangle');const lb=b.querySelector('b');lb.textContent='NEED '+(cost-save.tix)+' MORE';return}
-    save.tix-=cost;ST.spent=(ST.spent|0)+cost;save.own[key]=1;jingle();banner('UNLOCKED: '+name);
+    save.tix-=cost;ST.spent=(ST.spent|0)+cost;save.own[key]=1;jingle();banner('UNLOCKED: '+prName(key));
     const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2);
   }else blip(700,.06);
   if(kind==='th'){save.theme=+id;drawTheme();mus.step=0}else if(kind==='sh')save.ship=id;else save.car=id;
@@ -2401,17 +2559,17 @@ const BADGES=[
  ['moon','TO THE MOON','Reach The Moon in Aminal Hungy, or play it 60 times',()=>(ST.hungyBest|0)>=HWORLD[8]||rnds('hungy')>=60],
  ['superh','SUPER HUNGY','Fill the NOM meter in Aminal Hungy',()=>(ST.superH|0)>=1],
  ['snacks','FULL TUMMY','Eat 100 snacks in total',()=>(ST.snacks|0)>=100],
- ['fleet','FLEET ADMIRAL','Own every ship color',()=>SHIPS.every(x=>!x.cost||save.own['sh:'+x.id])],
- ['garage','CAR COLLECTOR','Own every car skin',()=>CARS.every(x=>!x.cost||save.own['car:'+x.id])],
- ['hats','HAT RACK','Own every hat',()=>HATS.every(x=>!x.cost||save.own['hat:'+x.id])],
+ ['fleet','FLEET ADMIRAL','Own every ship color',()=>SHIPS.every(x=>!x.cost||won('sh:'+x.id))],
+ ['garage','CAR COLLECTOR','Own every car skin',()=>CARS.every(x=>!x.cost||won('car:'+x.id))],
+ ['hats','HAT RACK','Own every hat',()=>HATS.every(x=>!x.cost||won('hat:'+x.id))],
  ['dress','DRESSED UP','Put a hat or outfit on Aminal',()=>!!(curHat()||curFit())],
- ['paint','DECORATOR','Own every theme',()=>THEMES.every((t,i)=>ownTheme(i))],
+ ['paint','DECORATOR','Own every theme',()=>THEMES.every((t,i)=>!t[2]||won('th'+i))],
  ['ontime','ON TIME','Fix 10 clocks in CLOCK SHOP',()=>(ST.ckRounds|0)>=1],
  ['mtime','MASTER OF TIME','Fix all 10 clocks on the first try in CLOCK SHOP, or play it 30 times',()=>(ST.ckPerf|0)>=1||rnds('clock')>=30],
  ['paws','CLEAN PAWS','Clear a SNACK SWEEPER board without opening a sock',()=>(ST.swClean|0)>=1],
  ['snackh','SNACK HERO','Clear 5 SNACK SWEEPER boards in one round, or play it 40 times',()=>(ST.swBest|0)>=5||rnds('sweep')>=40],
  ['band','BAND LEADER','Let your beat loop 10 times in BEAT MAKER',()=>(save.beatLoops|0)>=10],
- ['rbow','OVER THE RAINBOW','Own every rainbow prize',()=>!!(save.own['ball:rainbow']&&save.own['fur:rainbow']&&save.own['tr:rainbow']&&save.own['th'+RBTH])],
+ ['rbow','OVER THE RAINBOW','Own every rainbow prize',()=>won('ball:rainbow')&&won('fur:rainbow')&&won('tr:rainbow')&&won('th'+RBTH)],
  ['mys','SURPRISE!','Open a mystery box',()=>(ST.mystery|0)>=1],
  ['spend','BIG SPENDER','Spend 500 tickets',()=>(ST.spent|0)>=500],
  ['rich','TICKET HOARD','Hold 1,000 tickets at once',()=>(save.tix|0)>=1000],
@@ -2423,8 +2581,8 @@ const BADGES=[
  ['t_golf','PUTT PRO','Take the top spot in Mini Golf',()=>!!(ST.topG&&ST.topG.golf)],
  ['t_bowl','PIN PRO','Take the top spot in Bowling',()=>!!(ST.topG&&ST.topG.bowl)],
  ['t_puck','PUCK KING','Take the top spot in Puck Shot',()=>!!(ST.topG&&ST.topG.puck)],
- ['skins','SKIN COLLECTOR','Own every ship color and car skin',()=>SHIPS.concat(CARS).every(x=>!x.cost||save.own[(SHIPS.includes(x)?'sh:':'car:')+x.id])],
- ['closet','WARDROBE','Own every Aminal hat and outfit',()=>HATS.every(x=>!x.cost||save.own['hat:'+x.id])&&FITS.every(x=>!x.cost||save.own['fit:'+x.id])],
+ ['skins','SKIN COLLECTOR','Own every ship color and car skin',()=>SHIPS.concat(CARS).every(x=>!x.cost||won((SHIPS.includes(x)?'sh:':'car:')+x.id))],
+ ['closet','WARDROBE','Own every Aminal hat and outfit',()=>HATS.every(x=>!x.cost||won('hat:'+x.id))&&FITS.every(x=>!x.cost||won('fit:'+x.id))],
  ['h60','ONE MINUTE MUNCH','Last 60 seconds in Aminal Hungy, or play it 20 times',()=>(ST.hBest|0)>=60||rnds('hungy')>=20],
  ['h120','TWO MINUTE MUNCH','Last 2 minutes in Aminal Hungy, or play it 60 times',()=>(ST.hBest|0)>=120||rnds('hungy')>=60],
  ['h300','BIG FEAST','Last 2 and a half minutes in Aminal Hungy, or play it 100 times',()=>(ST.hBest|0)>=150||rnds('hungy')>=100],
@@ -2512,7 +2670,7 @@ function checkBadges(noPay){
 }
 const hm=sec=>{sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?h+'h '+m+'m':m?m+'m':sec+'s'};
 const enc=o=>'FP1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-function dec(code){const c=String(code||'').trim().replace(/\s+/g,'');if(!c.startsWith('FP1-'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||typeof o!=='object'||typeof o.best!=='object'||typeof o.hi!=='object')throw 0;return o}
+function dec(code){const c=String(code||'').trim().replace(/\s+/g,'');if(!c.startsWith('FP1-'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||typeof o!=='object'||typeof o.best!=='object'||typeof o.hi!=='object')throw 0;return cleanIn(o)}
 function wireBackup(){
   const msg=(t,bad)=>{const m=$('bkmsg');m.textContent=t;m.className='msg'+(bad?' bad':'')};
   let armed=false;
@@ -2525,11 +2683,13 @@ function wireBackup(){
   $('bkin').addEventListener('input',()=>{armed=false;$('bkrest').textContent='RESTORE'});
   $('bkrest').addEventListener('click',()=>{
     let o;try{o=dec($('bkin').value)}catch(e){msg("That code doesn't look right. Check that you pasted all of it.",true);return}
-    if(!armed){armed=true;$('bkrest').textContent='TAP TO CONFIRM';msg('This replaces all scores saved now. Tap again to confirm.',true);return}
+    if(!armed){armed=performance.now();$('bkrest').textContent='TAP TO CONFIRM';msg('This replaces all scores saved now. Tap again to confirm.',true);return}if(!yesOK(armed))return;
+    /* 8.2: the game from the code gets a new key first, so another open page can't undo it */
+    if(FROZEN||genMoved())return;if(newGen())GEN=lsGet(GENK);
     const wasMusic=!!save.music;
     Object.keys(save).forEach(k=>delete save[k]);Object.assign(save,{best:{},hi:{},name:'',streak:0,last:'',plays:0,sound:false},o);normSave();save.tixGift=1;if(!THEMES[save.theme|0]||!ownTheme(save.theme|0))save.theme=0;
     Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,{games:{},time:0,bestLevel:0,daily:0,tops:0,maxStack:0,dj:false,bestStreak:save.streak||0},o.stats||{});save.stats=ST;LTIX=-1;
-    verMigrate();store();drawSnd();drawMus();drawTheme();if(save.music&&!wasMusic)musicStart();if(!save.music)musicStop();
+    verMigrate();rbGift();store();drawSnd();drawMus();drawTheme();if(save.music&&!wasMusic)musicStart();if(!save.music)musicStop();
     trophyRestore();drawStats();msg('Restored. Your scores are back.');
   });
 }
@@ -2561,9 +2721,101 @@ function drawStats(){
      <div class="msg" id="bkmsg" role="status"></div>
    </div>
    <div class="sec">BY GAME</div>
-   <div class="board"><table class="gtable">${MODES.filter(m=>!m.noscore).concat(ALT,RUNS.filter(m=>!m.hungy)).map(m=>{const g=ST.games[m.id]||{plays:0};return `<tr><td>${m.name}${oldBestHTML(m)}</td><td>${g.plays} PLAYED</td><td>${table(m).length?esc(topScore(m)):'-'}</td></tr>`}).join('')}</table></div>`;
+   <div class="board"><table class="gtable">${MODES.filter(m=>!m.noscore).concat(ALT,RUNS.filter(m=>!m.hungy)).map(m=>{const g=ST.games[m.id]||{plays:0};return `<tr><td>${m.name}${oldBestHTML(m)}</td><td>${g.plays} PLAYED</td><td>${table(m).length?esc(topScore(m)):'-'}</td></tr>`}).join('')}</table></div>
+   <div class="sohost">${soHTML()}</div>`;
   wireBackup();
 }
+/* has this game got anything a player would miss? */
+const hasPlay=()=>(save.plays|0)>0||(save.tix|0)>100||Object.keys(save.best).length>0||(ST.spent|0)>0||(save.amiN|0)>0||Object.keys(save.own).length>0||Object.keys(save.kinds||{}).length>0||Object.keys(save.badges||{}).length>0;
+const newGen=()=>{try{localStorage.setItem(GENK,Date.now()+'-'+Math.floor(Math.random()*1e9));return true}catch(e){return false}};
+/* a yes button that comes up where a finger just tapped takes no taps for its first 0.6 seconds, so a double tap never answers a question */
+const yesOK=t=>performance.now()-t>=600;
+function soYes(id,f){const t=performance.now();$(id).addEventListener('click',()=>{if(yesOK(t)){blip(440,.06,'triangle');f()}})}
+/* a hold stops when the page is hidden or loses the focus. A page that wakes up, comes back with the BACK button, or hears that another tab changed GENK, looks at it and reloads once. After a change in another tab it waits a moment, so that tab opens the new game first and shows its welcome gift */
+let soStop=()=>{};
+const genLook=()=>{if(!FROZEN)genMoved()};
+window.addEventListener('blur',()=>soStop());
+window.addEventListener('storage',e=>{if(e.key===GENK)setTimeout(genLook,1500)});
+window.addEventListener('pageshow',genLook);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)soStop();else genLook()});
+/* From here on this page saves nothing (FROZEN). It shows a note, then reloads. In a frame a reload can do nothing or leave the screen blank, so the note comes first, and a plain one follows if the page is still here */
+/* each card is a new dialog with its own title, so a screen reader says that title */
+function soBox(h,html){const o=$('sover');if(o)o.remove();const d=document.createElement('div');d.id='sover';d.dataset.th=$('app').dataset.th||'';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',h);d.innerHTML=html;document.body.appendChild(d);$('app').inert=true}
+function soEnd(h,p){soBox(h,'<div class="box" id="soend" tabindex="-1"><h2>'+h+'</h2><p role="status">'+p+'</p></div>');$('soend').focus()}
+function soReload(){
+  FROZEN=true;try{clearStage()}catch(e){}try{mus.hold=true;musicStop()}catch(e){}
+  soEnd('ONE MOMENT','The arcade opens again now. If the screen goes blank, close the arcade and open it again.');
+  setTimeout(()=>{try{location.reload()}catch(e){}},1200);
+  setTimeout(()=>soEnd('ALL SET!','Please close the arcade and open it again to play.'),7000)}
+function wipeGame(){
+  if(pageBehind())return false;store();if(FROZEN)return false;const s=JSON.stringify(save),l=oldAll();
+  /* the game on the device must be the game on the screen, or there is no room left */
+  if(lsGet(KEY)!==s)return false;
+  /* every game stays for its 7 days. A new game nobody played yet is not kept next to them */
+  if((hasPlay()||!oldRead().length)&&!oldPut([{t:oldT(l),s},...l]))return false;
+  const g=newGen();FROZEN=true;try{localStorage.removeItem(KEY)}catch(e){}if(!g)newGen();soReload();return true}
+/* no two copies share a time, so each one can be found again */
+function oldT(l){let t=Date.now();while(l.some(e=>e.t===t))t++;return t}
+/* was the day streak alive when this game was put away? Then the last play day was that day or the day before */
+const soHeld=(o,t)=>[0,1].some(n=>{const d=new Date(t);d.setDate(d.getDate()-n);return dstr(d)===o.last});
+function bringBack(t){
+  const l=oldAll(),e=l.find(x=>x.t===t&&oldFresh(x));if(!e||pageBehind())return false;
+  store();if(FROZEN)return false;const s=JSON.stringify(save),rest=l.filter(x=>x!==e);
+  /* only the waiting broke that streak, so it comes back as if the last play day was yesterday, and it holds if the child plays today */
+  let b;try{const o=cleanIn(JSON.parse(e.s));if(!o||typeof o.best!=='object')return false;if(soHeld(o,e.t)&&o.last!==today()&&o.last!==yesterday())o.last=yesterday();b=JSON.stringify(o)}catch(x){return false}
+  /* the new game is put away first, then the old one goes in. With no room for that, both stay where they are */
+  if(hasPlay()){if(lsGet(KEY)!==s)return false;rest.unshift({t:oldT(l),s});if(!oldPut([rest[0],e,...rest.slice(1)])){oldWrite(l);return false}}
+  try{localStorage.setItem(KEY,b)}catch(x){}
+  if(lsGet(KEY)!==b){oldWrite(l);return false}
+  const g=newGen();FROZEN=true;oldPut(rest);if(!g)newGen();soReload();return true}
+const soN=(n,w)=>n+' '+w+(n===1?'':'s'),soLeft=e=>Math.max(1,Math.min(7,Math.ceil((OLD_MS-(Date.now()-e.t))/864e5)));
+/* a game that waits goes by its initials and its numbers, never by "old": after a swap the newer game waits here too */
+function soHTML(){
+  return oldRead().map((e,i,a)=>{let o={};try{o=JSON.parse(e.s)||{}}catch(x){}const d=new Date(e.t),who=esc(String(o.name||'').trim().slice(0,3)),tk=soN(o.tix|0,'ticket');
+    const when=d=>`${d.getMonth()+1}/${d.getDate()} at ${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${d.getHours()<12?'AM':'PM'}`,w=when(d);
+    const lb=a.length>1?'BRING BACK GAME '+(i+1):'BRING THIS GAME BACK';
+    return `<div class="board sobox"><p>${who?who+': ':''}${a.length>1?`GAME ${i+1} OF ${a.length}`:'A GAME YOU PUT AWAY'}. ${tk}, ${soN(o.plays|0,'round')}. Put away ${w}. It stays ${soLeft(e)>1?'for '+soN(soLeft(e),'more day'):'until '+when(new Date(+e.t+OLD_MS))}.</p><button class="key" data-back="${+e.t}" aria-label="${lb}, ${who?who+', ':''}${tk}, put away ${w}">${lb}</button></div>`}).join('')
+   +'<p class="somsg" id="somsg" role="status"></p><button class="sobtn" id="sobtn">START OVER</button>'}
+/* soFrom is the button that opened the card */
+let soFrom=null;
+function soClose(){if(FROZEN)return;soStop();const d=$('sover');if(d)d.remove();$('app').inert=false;const b=soFrom&&soFrom.isConnected?soFrom:$('sobtn');if(b)b.focus()}
+function soCard(html){soBox(/<h2>(.*?)<\/h2>/.exec(html)[1],'<div class="box">'+html+'</div>');$('sokeep').addEventListener('click',()=>{blip(700,.06);soClose()});$('sokeep').focus({preventScroll:true});$('sover').querySelector('.box').scrollTop=0}
+const SOKEEP='<button class="go" id="sokeep">KEEP MY GAME</button>';
+function soAsk(){
+  soCard(`<h2>START OVER?</h2><h3>THIS GOES AWAY</h3><p>On this device: your 3 letters, tickets, prizes, Aminals, trophies, badges, best scores, level, streak, goals and settings.</p><h3>THIS STAYS</h3><p>${WORLD.on?'Scores you already sent to the world board. Your old game also waits':'Your old game waits'} at the very bottom of STATS for 7 days, in case you change your mind.</p>${SOKEEP}<button class="sobtn" id="sonext">START OVER</button>`);
+  soYes('sonext',soHold)}
+function soHold(){
+  soCard(`<h2>ARE YOU SURE?</h2><p>Your old game waits at the very bottom of STATS for 7 days.</p><p id="sohelp">Press and hold the red button for 3 seconds. Let go to stop.</p><button class="sohold" id="sohold" type="button" aria-describedby="sohelp"><i id="sofill"></i><span>HOLD TO START OVER</span></button><label for="sotype">OR TYPE THE WORD START</label><div class="coderow"><input id="sotype" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button class="key" id="sotypego" type="button">GO</button></div><p class="somsg" id="sostat" role="status"></p>${SOKEEP}`);
+  const h=$('sohold'),f=$('sofill');let t0=0,iv=0,ms=0,pid=null;
+  const say=t=>{const s=$('sostat');if(s)s.textContent=t};
+  const go=()=>{if(!FROZEN&&!wipeGame()&&!FROZEN)soNoRoom()};
+  const stop=soStop=()=>{if(!iv)return;clearInterval(iv);iv=0;f.style.width='0%';say('You let go. Nothing changed.')};
+  /* a quarter second is the most that one look at the clock can add, so a page that slept or got stuck never finishes a hold */
+  const start=id=>{if(iv||FROZEN)return;pid=id;ms=0;t0=performance.now();say('Keep holding.');iv=setInterval(()=>{if(!h.isConnected||document.hidden){stop();return}const n=performance.now();ms+=Math.min(250,n-t0);t0=n;f.style.width=Math.min(100,ms/30)+'%';if(ms>=3000){clearInterval(iv);iv=0;go()}},50)};
+  /* only the finger that started the hold counts. A touch screen ties it to the button and never sends pointerleave, so its moves are checked, with 12 pixels to spare for small hands */
+  h.addEventListener('pointerdown',e=>{if(!e.button&&e.isPrimary!==false)start(e.pointerId)});['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(n=>h.addEventListener(n,e=>{if(e.pointerId===pid)stop()}));h.addEventListener('blur',stop);
+  h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();if(e.pointerId===pid&&(e.clientX<r.left-12||e.clientX>r.right+12||e.clientY<r.top-12||e.clientY>r.bottom+12))stop()});
+  h.addEventListener('contextmenu',e=>e.preventDefault());
+  h.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)start()}});h.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+  const typed=()=>{blip(440,.06,'triangle');if($('sotype').value.trim().toUpperCase()==='START')go();else say('Type the word START first. Nothing changed.')};
+  $('sotypego').addEventListener('click',typed);$('sotype').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();typed()}})}
+/* once, on the front page of a new game: where the old game waits. The welcome gift calls it, so it comes after the gift. It waits for games, cards and other messages, and taps go through it */
+function soTell(){
+  const e=oldRead()[0];if(FROZEN||!newPlayer||!e)return;
+  if(document.hidden||bq.length||trBusy||!$('tmodal').hidden||!$('menu').classList.contains('on')){setTimeout(soTell,800);return}
+  trPush({svg:trSVG(3,null,true),title:'YOUR OLD GAME IS SAFE',line:'It waits at the very bottom of STATS for '+soN(soLeft(e),'day')+'.',pay:0,cls:'soway',ms:7000})}
+function soNoRoom(){
+  soCard(`<h2>NO ROOM RIGHT NOW</h2><p>Your game is safe. Nothing was changed.</p><p>This device has no room to keep your old game for 7 days, so we did not start over.</p><label for="sobk">HERE IS YOUR BACKUP CODE. KEEP IT IN NOTES.</label><textarea id="sobk" readonly></textarea><button class="key" id="socopy" type="button">COPY CODE</button><p class="somsg" id="sostat" role="status"></p>${SOKEEP}`);
+  const v=enc(save),b=$('sobk'),say=t=>{const s=$('sostat');if(s)s.textContent=t};b.value=v;
+  const fall=()=>{b.focus();b.select();b.setSelectionRange(0,v.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}say(ok?'Copied. Paste it into Notes.':'Press and hold the code to copy it.')};
+  $('socopy').addEventListener('click',()=>{try{navigator.clipboard.writeText(v).then(()=>say('Copied. Paste it into Notes.'),fall)}catch(e){fall()}})}
+function soBack(t){
+  const go=()=>{if(!bringBack(t)&&!FROZEN){const m=$('somsg');if(m)m.textContent='That did not work this time. Nothing was changed, and your games are safe.'}};
+  if(!hasPlay()){go();return}
+  soCard(`<h2>SWAP GAMES?</h2><p>The game you picked comes back just like it was. The game you play now is put away for 7 days, so you can swap again.</p>${SOKEEP}<button class="sobtn" id="soswap">SWAP GAMES</button>`);
+  soYes('soswap',()=>{soClose();go()})}
+$('stats').addEventListener('click',e=>{const s=e.target.closest('#sobtn');if(s){soFrom=s;blip(440,.06,'triangle');soAsk();return}const b=e.target.closest('[data-back]');if(b){soFrom=b;blip(700,.06);soBack(+b.dataset.back)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sover'))soClose()});
 let curId=null,playStart=0;
 function pauseGame(){
   if(PAUSED||!G.live||!$('card').hidden||!$('play').classList.contains('on')||curId==='ripple')return;
@@ -2611,7 +2863,7 @@ function fxLive(){if(!G.live||!curId||!$('play').classList.contains('on'))return
 function fxHeat(){return Math.min(1,(FXH.id==='hungy'?(now()-FXH.t0)/1000*.7:FXH.c)/FXT[2])}
 function fxNew(id){const keep=arc&&arc.fx||0;FXH={c:keep,tier:fxTier(keep),n:0,t:now(),k:1,top:0,next:arc&&arc.fxn||keep+12,t0:now(),raw:0,id};parts=[];pops=[];PTR=null;$('stage').classList.remove('shake','squish')}
 function sparks(x,y,n=10,spd=170){if(!FXH.raw&&FXH.id!=='bowl'&&fxLive()){const h=fxHeat();n=Math.max(2,Math.round(n*(.3+.7*h)));spd*=.7+.3*h}
-  const tr=curTrail(),cols=TRC[tr]||FXC,sh=tr==='stars'?'star':tr==='hearts'?'heart':tr==='bubbles'?'bub':'';
+  const tr=curTrail(),cols=TRC[tr]||FXC,sh=tr==='stars'?'star':tr==='hearts'?'heart':tr==='bubbles'?'bub':tr==='rainbow'?'bow':'';
   if(tr==='fire'){n=Math.round(n*1.4);spd*=1.2}else if(sh)n=Math.max(4,Math.round(n*.7));
   const push=(x,y,n,spd)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=spd*(.4+Math.random()*.8);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:.5+Math.random()*.5+(sh?.3:0),c:cols[i%cols.length],c0:cols[i%cols.length],q:i%16,s:sh?8+Math.random()*5:3+Math.random()*3,sh,g:sh==='bub'?-60:380})}};
   push(x,y,n,spd);
@@ -2623,6 +2875,7 @@ function fxRun(){if(fxOn)return;fxOn=true;let last=performance.now();
   const f=()=>{const t=performance.now(),dt=Math.min(.05,(t-last)/1000);last=t;const r=fxSize();fxx.clearRect(0,0,r.width,r.height);
     parts=parts.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g==null?380:p.g)*dt;p.vx*=.98;p.life-=dt;fxx.globalAlpha=Math.max(0,Math.min(1,p.life*2))*(p.edge?Math.max(0,Math.min(1,Math.abs(p.x/r.width-.5)*5-.9)):1);if(p.c0)p.c=lkTrail(p);fxx.fillStyle=p.c;
       if(p.sh==='bub'){fxx.strokeStyle=p.c;fxx.lineWidth=2;fxx.beginPath();fxx.arc(p.x,p.y,p.s/2,0,7);fxx.stroke();fxx.fillRect(p.x-p.s/5,p.y-p.s/5,2,2)}
+      else if(p.sh==='bow'){const h=p.s/2.4,k=TRC.rainbow;for(let i=0;i<3;i++){fxx.fillStyle=lookOf('tr')?p.c:k[(p.q+i)%7];fxx.fillRect(p.x,p.y+i*h,p.s*1.7,h+.3)}}
       else if(p.sh){const m=PXM[p.sh],u=p.s/5;for(let yy=0;yy<5;yy++)for(let xx=0;xx<5;xx++)if(m[yy][xx]==='X'){fxx.fillStyle='#120e16';fxx.fillRect(p.x+xx*u-1,p.y+yy*u-1,u+2,u+2)}fxx.fillStyle=p.c;for(let yy=0;yy<5;yy++)for(let xx=0;xx<5;xx++)if(m[yy][xx]==='X')fxx.fillRect(p.x+xx*u,p.y+yy*u,u+.3,u+.3)}
       else fxx.fillRect(p.x,p.y,p.s,p.s);return p.life>0});
     fxx.textAlign='center';
@@ -6544,7 +6797,7 @@ trMs('tx','TICKETS EARNED IN TOTAL',[[500,30],[2000,60],[5000,120],[10000,250],[
 trMs('sp','TICKETS SPENT',[[100,15,1],[500,40,1],[2500,100,1],[10000,250,1]],()=>ST.spent|0,'tickets spent',n=>'SPEND '+n);
 trMs('tl','TROPHY LEVELS',[[20,30,1],[60,75,1],[120,150,1],[180,250,1],[240,400,1],[300,600,1]],()=>trLevels(),'trophy levels',n=>n+' LEVELS');
 trMs('gd','GOALS DONE',[[10,25,1],[50,75,1],[150,200,1]],()=>ST.goalsDone|0,'goals done',n=>n+' GOALS');
-trMs('bd','BADGES OWNED',[[10,25],[25,60],[50,120],[75,180,1],[100,250,1],[125,350,1]],()=>Object.keys(save.badges||{}).length,'badges',n=>n+' BADGES');
+trMs('bd','BADGES OWNED',[[10,25],[25,60],[50,120],[75,180,1],[100,250,1],[125,350,1]],()=>bdN(),'badges',n=>n+' BADGES');
 trMs('dy','DAYS PLAYED (ANY DAYS)',[[5,20,1],[15,60,1],[30,120,1]],()=>ST.days|0,'days played',n=>n+' DAYS');
 trMs('sk','DAILY STREAK',[[3,15],[7,40]],()=>ST.bestStreak|0,'days in a row',n=>n+'-DAY STREAK');
 trMs('sk','DAILY STREAK',[[30,100]],()=>(ST.days|0)>=45?30:ST.bestStreak|0,'days in a row',n=>n+'-DAY STREAK',()=>({alt:', or play on any 45 days,'}));
@@ -6625,7 +6878,7 @@ function trWelcomeCard(r,html){
   const n=r.ev.filter(e=>!e.ms).reduce((a,e)=>a+e.tier,0),m=r.ev.filter(e=>e.ms).length;
   $('tcard').className='tcard party';
   $('tcard').innerHTML=html?html+'<button class="big-btn" id="tclose">YAY!</button>':`${trSVG(3,'hungy')}<h3>WELCOME TO THE TROPHY ROOM!</h3><p>Your old scores earned ${n} trophy upgrade${n===1?'':'s'} and ${m} milestone${m===1?'':'s'}.</p><p class="big">${TIX}+${r.pay} TICKETS</p><p>Play more to fill every shelf!</p><button class="big-btn" id="tclose">YAY!</button>`;
-  $('tmodal').hidden=false;$('tclose').focus();$('tclose').addEventListener('click',trClose);
+  trTitle();$('tmodal').hidden=false;$('tclose').focus({preventScroll:true});$('tclose').addEventListener('click',trClose);
   jingle();buzz(30);setTimeout(()=>blip(1319,.12),400);
   const c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');
   c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffc23d','#3fd0c0','#ff5a3c','#9b7bff','#8af4ff'][i%5]};animation-delay:${(i%7)*.15}s"></i>`).join('');
@@ -6654,7 +6907,7 @@ function trGoalText(id,i){const t=TR_GOALS[id][i];if(i===0)return 'Finish one ro
 /* announcements: one at a time at the top, with a shine; reduced motion keeps a still glow */
 const trQ=[];let trBusy=false;
 function trPush(o){
-  if(v8Quiet)return;
+  if(v8Quiet||FROZEN)return;
   if(trQ.length>=3){const l=trQ[trQ.length-1];l.n=(l.n||1)+1;l.pay+=o.pay;l.svg=trSVG(3,null,true);l.title='AND '+(l.n-0)+' MORE UPGRADES!';l.line='So many shiny things!';l.cls='';return}
   trQ.push(o);if(!trBusy)trNext()}
 function trNext(){
@@ -6664,7 +6917,7 @@ function trNext(){
   p.innerHTML=`${o.svg}<div><b>${esc(o.title)}</b>${esc(o.line)}${o.pay>0?`<br><span class="tpay">${TIX}+${o.pay} TICKETS</span>`:''}</div>`;
   void p.offsetWidth;p.classList.add('on');jingle();buzz(15);
   try{if($('play').classList.contains('on')){const r=fxSize();sparks(r.width/2,r.height*.3,o.cls?24:34,240)}}catch(e){}
-  setTimeout(()=>{p.classList.remove('on');setTimeout(trNext,300)},2900);
+  setTimeout(()=>{p.classList.remove('on');setTimeout(trNext,300)},o.ms||2900);
 }
 const trPick=a=>a[Math.floor(Math.random()*a.length)];
 function trAnnounce(r){
@@ -6699,7 +6952,7 @@ function rankHTML(){
   const row=(r,k)=>`<div class="rkl${k<=i?' on':''}"><span class="rkpv">${rankPV(r)}</span><span><b>${k<=i?'✔ ':''}LV ${r[0]} ${r[1]}</b><small>${r[3]?'Prize: '+r[3]:'Everyone starts here'}</small></span></div>`;
   return `<div class="board rankb"><h3>YOUR LEVEL</h3><div class="rkhead"><span class="rkpv">${mascPV()}</span><span><b class="rklv">LV ${l.L}</b><b class="rknm">${RANKS[i][1]}${st?' '+'★'.repeat(Math.min(st,5))+(st>5?' x'+st:''):''}</b></span></div>
    <div class="trbar" role="progressbar" aria-valuemin="0" aria-valuemax="${l.need}" aria-valuenow="${l.into}" aria-label="Progress to level ${l.L+1}"><i style="width:${Math.round(l.into/l.need*100)}%"></i></div><p class="trsum">${l.into} OF ${l.need} XP TO LV ${l.L+1}</p>
-   <div class="rkl nx"><span class="rkpv">${nx?rankPV(nx):TIX}</span><span><b>NEXT PRIZE AT LV ${nx?nx[0]:nextStar}</b><small>${nx?nx[3]:'A gold star and '+RSTAR_PAY+' tickets'}</small></span></div>
+   <div class="rkl nx"><span class="rkpv">${nx?rankPV(nx):TIX}</span><span><b>NEXT ${nx&&save.own[nx[2]]?'RANK':'PRIZE'} AT LV ${nx?nx[0]:nextStar}</b><small>${nx?nx[save.own[nx[2]]?1:3]:'A gold star and '+RSTAR_PAY+' tickets'}</small></span></div>
    <details class="rkd"><summary>WHAT COUNTS?</summary><ul><li>Every ticket you earn: 1 XP</li><li>Every ticket you spend: 1 more XP</li><li>Every goal: ${XP.goal} XP</li><li>Every trophy level or milestone: ${XP.tro} XP</li><li>Every badge: ${XP.badge} XP</li></ul><p>Everything counts, and your level never goes down.</p></details>
    <details class="rkd"><summary>SEE ALL RANKS</summary>${RANKS.map(row).join('')}<p>After LV ${RANK_TOP}, every 5 levels adds a gold star and ${RSTAR_PAY} tickets. It never runs out.</p></details></div>`;
 }
@@ -6733,16 +6986,21 @@ function trDetail(key){
      ${t<5&&t>0?`<p class="tsm">OR THE QUICK WAY: ${trGoalText(id,t)}, once you have played ${TR_PLAYS[t]} rounds.</p>`:''}
      <p>BEST: ${bestTxt}<br>ROUNDS: ${pl}</p><div class="tl">${ladder}</div><p class="tsm">The number is the polish each level needs. After LEGEND, every ${STAR_STEP} polish adds a star and ${STAR_PAY} tickets.</p>`;
   }
-  $('tcard').innerHTML=h+`<button class="big-btn" id="tclose">CLOSE</button>`;
+  $('tcard').innerHTML=h+`<button class="big-btn" id="tclose">CLOSE</button>`;trTitle();
   $('tmodal').hidden=false;$('tclose').focus();$('tclose').addEventListener('click',trClose);
 }
+/* the card is announced with its own title, and the focus goes back to the trophy that opened it */
+function trTitle(){$('tcard').setAttribute('aria-label',$('tcard').querySelector('h3').textContent)}
+let trFrom=null;
 let trCols=innerWidth>=700?6:3;
 window.addEventListener('resize',()=>{const c=innerWidth>=700?6:3;if(c!==trCols){trCols=c;if($('trophies').classList.contains('on'))drawTrophies()}});
-function trClose(){$('tmodal').hidden=true;$('tcard').className='tcard'}
+/* a tap next to the card takes the focus away a moment later, so it is given back once more */
+const focBack=f=>{f();setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body)f()},60)};
+function trClose(){$('tmodal').hidden=true;$('tcard').className='tcard';if(trFrom){const b=trFrom;trFrom=null;focBack(()=>{if(b.isConnected)b.focus({preventScroll:true})})}if(codeFoc){codeFoc=false;focBack(()=>{const b=$('codego');if(b&&$('shop').classList.contains('on'))b.focus()})}}
 $('trbtn').addEventListener('click',()=>show('trophies'));
 $('lvbtn').addEventListener('click',()=>{blip(700,.05);show('trophies')});
 $('chestbtn').addEventListener('click',chestOpen);
-$('trophies').addEventListener('click',e=>{const b=e.target.closest('.tro');if(b){blip(660,.05);trDetail(b.dataset.k)}});
+$('trophies').addEventListener('click',e=>{const b=e.target.closest('.tro');if(b){blip(660,.05);trFrom=b;trDetail(b.dataset.k)}});
 $('tmodal').addEventListener('pointerdown',e=>{if(e.target===$('tmodal'))trClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tmodal').hidden)trClose()});
 
@@ -6773,7 +7031,7 @@ const FXJ=(()=>{
     if(text)bigPop(text,x,Math.max(34,y-22),rare?20:[12,13,15,16,15,14][lv]);
     notes(rare?5:2+Math.min(3,lv));buzz(rare||lv>2?[30,40,60]:14);
   }
-  /* Kyle's six feelings: 0 yeah I can do this (calm), 1 ok I got this (a hint), 2 alright this is moving (first confetti),
+  /* The owner's six feelings: 0 yeah I can do this (calm), 1 ok I got this (a hint), 2 alright this is moving (first confetti),
      3 man this is quick (first shake), 4 oh this is fast (bigger), 5 oh god oh god oh god (the whole party).
      The faster it gets, the smaller the words and the more the show stays on the edges and the frame. */
   function step(n){
@@ -6838,10 +7096,11 @@ function chestOpen(auto){
   if(full)FXJ.great(null);
   checkBadges();trAnnounce(trCheck());store();
 }
-function chestAuto(){if(chestFull()&&!$('play').classList.contains('on'))chestOpen(true)}
+function chestAuto(){if(!FROZEN&&chestFull()&&!$('play').classList.contains('on'))chestOpen(true)}
 const CHEST_PRIZE_P=.1;
 /* ---------- welcome back pack: after a day or more away ---------- */
 function welcomeBack(){
+  if(FROZEN)return;
   const n=Date.now(),lp=+save.lastPlayed||0;
   if(!lp||n<lp){save.lastPlayed=n;store();return}
   const el=n-lp;if(el<DAYMS)return;
@@ -6881,10 +7140,10 @@ const rmCur=t=>t==='fur'?pickOwn(FURS,'fur',save.fur):t==='hat'?pickOwn(HATS,'ha
 const lkNeeds=s=>(s==='hat'&&!curHat())||((s==='face'||s==='fit'||s==='back')&&!wornAt(s));
 /* the little picture on a look button: Aminal for the things he wears, a swatch in the right shape for the rest */
 function lkIcon(s,l){
-  if(LKAMI.includes(s))return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('',{lk:l?{[s]:l}:{}})}</svg>`;
+  if(LKAMI.includes(s))return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${lkPic(l,{lk:l?{[s]:l}:{}})}</svg>`;
   const clip={ball:'<circle cx="8" cy="8" r="7"/>',ship:'<path d="M8 1 L15 15 H1Z"/>',car:'<path d="M1 7h3V3h8v4h3v6H1z"/>',tr:'<path d="M2 2h4v4H2zM9 1h3v3H9zM11 7h4v4h-4zM5 9h3v3H5zM1 12h2v2H1zM9 13h3v2H9z"/>',room:'<path d="M1 2h14v12H1z"/>',trim:'<path d="M0 5h16v6H0z"/>'}[s];
   const b={ball:ballBase(),ship:shipColor(),car:carSkin().b||'#3fd0c0',tr:'#ffc23d',room:'#6a5480',trim:'#54455f'}[s];
-  return `<svg viewBox="0 0 16 16" aria-hidden="true"><defs><clipPath id="lkc-${s}">${clip}</clipPath></defs><g clip-path="url(#lkc-${s})">${lkSwatch(l,s,16,16,b)}</g></svg>`}
+  return `<svg viewBox="0 0 16 16" aria-hidden="true"><defs><clipPath id="lkc-${s}">${clip}</clipPath></defs><g clip-path="url(#lkc-${s})">${lkSwatch(l,s,16,16,b)}</g>${(LKDECO[l]||['',''])[1]}</svg>`}
 function lkStrip(s){
   if(lkNeeds(s))return `<div class="lkhead"><b>${LKNAME[s]} LOOK</b><span>Pick something to wear below first</span></div>`;
   const cur=lookOf(s),cf=lkFam(cur),tf=lkTry&&lkTry.s===s?lkFam(lkTry.id):'';
@@ -6917,15 +7176,15 @@ function lkTap(s,id){
   const x=LKX(id);if(!x)return;
   if(lookOwn(id,s)){lkTry=null;setLook(s,id);if(id)lkMain1=id;store();blip(700,.06);lkTrim();drawRoom();mascDraw();rmSay(id?lkName(id)+'!':'BACK TO PLAIN');return}
   if(x.plays){lkTry={s,id};blip(560,.05);drawRoom();rmSay('PLAY '+Math.max(1,x.plays-(save.plays|0))+' MORE TO GET IT');return}
-  if(lkTry&&lkTry.s===s&&lkTry.id===id){
+  if(lkTry&&lkTry.s===s&&lkTry.id===id){if(!yesOK(lkTry.t))return;
     if(save.tix<x.cost){blip(220,.12,'triangle');rmSay('NEED '+(x.cost-save.tix)+' MORE TICKETS');return}
     save.tix-=x.cost;ST.spent=(ST.spent|0)+x.cost;save.own['look:'+x.id]=1;lkTry=null;setLook(s,id);lkMain1=id;store();jingle();banner('UNLOCKED: '+x.name+' LOOK. USE IT ON ANYTHING!');lkTrim();drawRoom();mascDraw();rmSay(lkName(id)+'!');checkBadges();return}
-  lkTry={s,id};blip(560,.05);drawRoom();rmSay('TRYING ON '+lkName(id))}
+  lkTry={s,id,t:performance.now()};blip(560,.05);drawRoom();rmSay('TRYING ON '+lkName(id))}
 /* two ready-made sets in PRIZES */
 function lkShop(){
   const tile=(k,n,pv,own,use,cost,note)=>`<button class="prize ${use?'use':own?'':note?'lock':save.tix>=cost?'can':'lock'}" data-k="lk:${k}"><span class="pv">${pv}</span><span>${n}</span><b>${use?'IN USE':own?'USE':note||cost+' TICKETS'}</b></button>`;
   const sh=FITS.find(x=>x.id==='shades'),rs=!!save.own['fit:shades']&&(!!save.own['set:rshades']||lookOwn('rainbow'));
-  return `<div class="sec">MOVING LOOKS</div><p class="newsintro">Get a look once and put it on anything: fur, hats, glasses, clothes, your ball, even your car. Pick where in YOUR AMINAL.</p><div class="pgrid">${tile('rshades','RAINBOW SUNGLASSES',mascPV({face:sh,lk:{face:'rainbow'}}),rs,rs&&curFace()===sh&&lookOf('face')==='rainbow',lkRsCost())}${LOOKS.filter(x=>x.id).map(x=>tile(x.id,x.name,mascPV({hat:null,fit:null,lk:{fur:x.id}}),lookOwn(x.id),lkFam(lookOf('fur'))===x.id,x.cost,x.plays?(save.plays|0)+'/'+x.plays+' ROUNDS':'')).join('')}</div>`}
+  return `<div class="sec">MOVING LOOKS</div><p class="newsintro">Get a look once and put it on anything: fur, hats, glasses, clothes, your ball, even your car. Pick where in YOUR AMINAL.</p><div class="pgrid">${tile('rshades','RAINBOW SUNGLASSES',mascPV({face:sh,lk:{face:'rainbow'}}),rs,rs&&curFace()===sh&&lookOf('face')==='rainbow',lkRsCost())}${LOOKS.filter(x=>x.id).map(x=>tile(x.id,x.name,mascPV({hat:null,fit:null,lk:{fur:x.id}},x.id),lookOwn(x.id),lkFam(lookOf('fur'))===x.id,x.cost,x.plays?(save.plays|0)+'/'+x.plays+' ROUNDS':'')).join('')}</div>`}
 /* the pair costs less if you already own one half */
 const lkRsCost=()=>lookOwn('rainbow')?50:save.own['fit:shades']?40:80;
 function lkShopTap(b,id){
@@ -6946,7 +7205,7 @@ $('aminalroom').addEventListener('click',e=>{
   const eq=e.target.closest('[data-eq]');
   if(eq){const [t,id]=eq.dataset.eq.split(':'),k=t==='fur'||t==='hat'?t:'fit',S=SHOPS.find(v=>v.k===k),x=S.list.find(v=>v.id===id);lkTry=null;
     if(!freeX(x)&&!save.own[k+':'+id]&&x.rank){blip(440,.08,'triangle');rmSay('REACH LV '+x.rank);return}
-    if(freeX(x)||save.own[k+':'+id]){if(k!=='fit')save[S.f]=id;else if(id)wearFit(id);else wearOff(t);store();blip(700,.06);drawRoom();mascDraw();rmSay(id?'NOW PICK ITS LOOK!':'LOOKING GOOD!')}
+    if(freeX(x)||save.own[k+':'+id]){if(k!=='fit')save[S.f]=id;else if(id)wearFit(id);else wearOff(t);if(k==='fur')rbOff(id);store();blip(700,.06);drawRoom();mascDraw();rmSay(id?'NOW PICK ITS LOOK!':'LOOKING GOOD!')}
     else{blip(220,.1,'triangle');show('shop');setTimeout(()=>{const b=document.querySelector('#shop [data-k="'+k+':'+id+'"]');if(b){b.scrollIntoView({block:'center'});b.classList.add('flash')}},80)}return}
   const kd=e.target.closest('[data-kind]');
   if(kd){const id=kd.dataset.kind;if(akFound(id)){save.akind=id;store();blip(700,.06);drawRoom();mascDraw();rmSay('NEW LOOK!')}else{blip(440,.08,'triangle');const h=kindHint(id);rmSay(h);if(bq.length){bq.length=1;bq[0]=h;$('banner').textContent=h}else banner(h)}return}
@@ -7226,7 +7485,7 @@ const LV_NEED=L=>60+20*L;
 function lvOf(x){let L=1;while(x>=LV_NEED(L)){x-=LV_NEED(L);L++}return {L,into:x,need:LV_NEED(L)}}
 const XP={goal:10,tro:20,badge:25};
 function xpNow(){
-  const x=Math.max(save.life|0,(save.tix|0)+(ST.spent|0))+(ST.spent|0)+XP.goal*(ST.goalsDone|0)+XP.tro*trCount()+XP.badge*Object.keys(save.badges||{}).length;
+  const x=Math.max(save.life|0,(save.tix|0)+(ST.spent|0))+(ST.spent|0)+XP.goal*(ST.goalsDone|0)+XP.tro*trCount()+XP.badge*bdN();
   return save.xp=Math.max(save.xp|0,x)}
 /* [level, rank name, prize key, prize name] */
 const RANKS=[[1,'ARCADE SPROUT','',''],[5,'BUTTON BOOPER','hat:boop','BOOP BUTTON HAT'],[10,'SNACK SCOUT','fit:bib','SNACK BIB'],[15,'JOYSTICK JUGGLER','hat:joy','JOYSTICK HAT'],[20,'TICKET TORNADO','fur:copper','SHINY PENNY FUR'],[25,'WAFFLE WIZARD','hat:waffle','WAFFLE HAT'],[30,'HIGH SCORE HERO','fit:belt','CHAMP BELT'],[35,'BOSS BONKER','hat:horns','BOSS HORNS'],[40,'SKY SKIPPER','fit:wings','FLUFFY WINGS'],[50,'COSMIC CHAMP','fur:cosmic','COSMIC FUR'],[60,'ARCADE LEGEND','hat:legend','LEGEND CROWN']];
@@ -7243,7 +7502,7 @@ function tixWatch(){
     if(from>=1){save.tix+=pay;trPush({svg:trSVG(3,null,true),title:'LEVEL '+lv+'!',line:'Everything you do adds up.',pay})}
   }
   const ri=rankIdx(save.lvPaid|0);
-  while((T.rk|0)<ri){T.rk=(T.rk|0)+1;const r=RANKS[T.rk];save.own[r[2]]=1;trPush({svg:trSVG(10,null),title:'NEW RANK! '+r[1],line:'Your prize: '+r[3]+'. Try it on in YOUR AMINAL.',pay:0,cls:'rank'})}
+  while((T.rk|0)<ri){T.rk=(T.rk|0)+1;const r=RANKS[T.rk],had=save.own[r[2]];save.own[r[2]]=1;if(save.gift)delete save.gift[r[2]];trPush({svg:trSVG(10,null),title:'NEW RANK! '+r[1],line:had?'You had the prize already, so Aminal gives you a high five.':'Your prize: '+prName(r[2])+'. Try it on in YOUR AMINAL.',pay:0,cls:'rank'})}
   const rs=rankStars(save.lvPaid|0);
   if(rs>(T.rs|0)){const p=(rs-(T.rs|0))*RSTAR_PAY;T.rs=rs;save.tix+=p;trPush({svg:trSVG(10,null),title:'GOLD STAR '+rs+'!',line:'Your legend grows.',pay:p,cls:'rank'})}
   LTIX=save.tix|0;
@@ -7268,8 +7527,8 @@ function v8Card(r,gain,l0,l){
 }
 
 const GOALS_D=[
- {id:'g_fam',t:'Play 2 AMINAL HUNGY games',n:2,pay:12,v:()=>rnds('hungy')+CATS.find(c=>c[0]==='AMINAL HUNGY')[1].reduce((a,id)=>a+rnds(id),0),ok:()=>1},
- {id:'g_hungy',t:'Play Aminal Hungy 2 times',n:2,pay:12,v:()=>gstat('hungy').plays|0,ok:()=>1},
+ {id:'g_fam',t:'Play any 2 games from the HUNGY family',n:2,pay:12,v:()=>rnds('hungy')+CATS.find(c=>c[0]==='AMINAL HUNGY')[1].reduce((a,id)=>a+rnds(id),0),ok:()=>1},
+ {id:'g_hungy',t:'Go for 2 runs in AMINAL HUNGY',n:2,pay:12,v:()=>gstat('hungy').plays|0,ok:()=>1},
  {id:'g_diff',t:'Play 3 different games',n:3,pay:12,v:()=>Object.keys((save.goals&&save.goals.pg)||{}).length,ok:()=>1},
  {id:'g_ami',t:'Collect 3 Aminals',n:3,pay:15,v:()=>save.amiN|0,ok:()=>Object.keys(save.best||{}).length>0},
  {id:'g_math',t:'Solve 10 math puzzles',n:10,pay:15,v:()=>ST.mathRight|0,ok:()=>1},
@@ -7329,7 +7588,7 @@ function goalsHTML(){
   return `<div class="goalbox"><h3>TODAY'S GOALS</h3>${G_.list.map(e=>line(e,false)).join('')}<div class="gnote">${G_.bonus?'BONUS CHEST OPENED!':'Finish all 3 for a bonus chest and a SUPER GOAL.'}</div>${G_.sup?`<h3>SUPER GOAL</h3>${line(G_.sup,true)}`:''}${G_.wk?`<h3>THIS WEEK</h3>${line(G_.wk,true)}`:''}<div class="gnote">Goals done: ${ST.goalsDone|0}</div></div>`;
 }
 function drawLevel(){
-  const l=lvOf(xpNow());const G_=goalsEnsure();{const i=rankIdx(l.L),nx=RANKS[i+1],e=$('lvnext');if(e)e.innerHTML=`<b>${RANKS[i][1]}</b> NEXT PRIZE AT LV ${nx?nx[0]+': '+nx[3]:RANK_TOP+(rankStars(l.L)+1)*5+': A GOLD STAR'}`}const dn=G_.list.filter(e=>e.done).length;
+  const l=lvOf(xpNow());const G_=goalsEnsure();{const i=rankIdx(l.L),nx=RANKS[i+1],e=$('lvnext');if(e)e.innerHTML=`<b>${RANKS[i][1]}</b> NEXT ${nx&&save.own[nx[2]]?'RANK':'PRIZE'} AT LV ${nx?nx[0]+': '+nx[save.own[nx[2]]?1:3]:RANK_TOP+(rankStars(l.L)+1)*5+': A GOLD STAR'}`}const dn=G_.list.filter(e=>e.done).length;
   const a=$('lvtag'),b=$('lvfill'),c=$('goaltag');if(a)a.textContent='LV '+l.L;if(b)b.style.width=Math.round(l.into/l.need*100)+'%';if(c)c.textContent=dn+'/'+G_.list.length;
   const gb=$('goalhost');if(gb)gb.innerHTML=goalsHTML();
 }
@@ -7546,7 +7805,7 @@ $('snd').hidden=true;save.visits=(save.visits|0)+1;store();v8Up();checkBadges();
   setTimeout(()=>{const l=$('bootld');if(l)l.style.width='100%'},60);
   const chime=setTimeout(()=>[523,659,784,1047,1319].forEach((f,k)=>setTimeout(()=>blip(f,.09),k*80)),1100);
   const end=()=>{if(done)return;done=true;clearInterval(ty);clearTimeout(auto);b.classList.add('out');setTimeout(()=>b.remove(),420);
-    if(pendingGift){const g=pendingGift;pendingGift=0;setTimeout(()=>{banner('WELCOME GIFT: '+g+' TICKETS');mascSay('TICKETS FOR YOU!','happy',4000)},500)}};
+    if(pendingGift){const g=pendingGift;pendingGift=0;setTimeout(()=>{banner('WELCOME GIFT: '+g+' TICKETS');mascSay('TICKETS FOR YOU!','happy',4000);setTimeout(soTell,4500)},500)}};
   const auto=setTimeout(end,2700);
   b.addEventListener('pointerdown',()=>{clearTimeout(chime);blip(988,.05);setTimeout(()=>blip(1319,.1),70);end()});
 })();
