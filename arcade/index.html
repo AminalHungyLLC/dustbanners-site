@@ -139,6 +139,15 @@ header:has(#hdtix:not([hidden])) #pause{display:none}
 .talk h4{grid-column:1/-1;margin:8px 2px 0;font:11px var(--px);color:var(--soft)}
 .wt{min-height:56px;border-radius:8px;font:10px/1.4 var(--px);padding:6px 4px;box-shadow:0 3px 0 #000;color:#1b1320;word-break:break-word;hyphens:auto}
 .wt.say{animation:bounce .45s}
+.wt.wtw{grid-column:1/-1;min-height:48px}
+.wbtop{position:sticky;top:-12px;z-index:3;background:#0b0810;margin:-12px 0 0;padding:12px 0 8px;grid-column:1/-1}
+.wbsay{display:flex;align-items:center;gap:10px;height:98px;background:#fff8e6;color:#1b1320;border:3px solid #120e16;border-radius:8px;padding:6px 10px;margin-bottom:8px}
+.wbsay span{flex:0 0 56px;width:56px;height:56px}.wbsay svg{display:block;width:56px;height:56px}
+.wbsay b{flex:1;min-width:0;font:18px/1.45 var(--px);text-align:center;overflow-wrap:anywhere}.wbsay b.say{animation:bounce .45s}
+.wbk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wbk .key{font-size:10px;line-height:1.4;padding:4px;color:var(--ink)}
+@media (max-width:479px){.talk{grid-template-columns:repeat(2,minmax(0,1fr))}.wt.wlong{font-size:8px}}
+@media (max-height:660px){.wbk{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wbk .key{font-size:9px;padding:2px}.wbsay{margin-bottom:6px}}
+.stagebar.tylive{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 @media (max-width:559px){.talk{grid-template-columns:repeat(2,minmax(0,1fr))}.wt{font-size:9px;padding:6px 2px}}
 @media (max-width:339px){.wt{font-size:8px}}
 @keyframes bounce{30%{transform:scale(1.12) rotate(-3deg)}60%{transform:scale(.94) rotate(2deg)}}
@@ -1281,6 +1290,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'10.1',date:'DEC 22, 2026',big:true,lead:'TOY BOX IS OVERFLOWING!',items:[
+   'Four new toys and a much bigger WORD BOARD',
+   'ASK AMINAL: he moved into a snow globe and now he knows everything. Ask, shake, and get 100 percent silly wisdom',
+   'SQUISHY AMINAL: poke him, pull him, let go. BOING! He is made of jelly and giggles',
+   'SILLY PIANO: finally, a song that goes QUACK MOO BOING',
+   'FIDGET BOARD: spin it, flip it, click it, pop it. Your thumbs asked for this',
+   'WORD BOARD: 108 words, tongue twisters, 5 voices and a SILLY STORY button. Captain Waffle is involved']},
  {v:'10.0.1',date:'DEC 22, 2026',lead:'TICKETS IN VIEW',items:[
    'Your tickets now stay at the top of PRIZES while you scroll.',
    'Tap something you wear again to take it off.',
@@ -3076,8 +3092,16 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="48" height="48" rx="5" fill="#10142e" stroke="#120e16" stroke-width="2"/><path d="M11 9V4h4v5zM37 9V4h4v5z" fill="#ff8a00"/><rect x="7" y="8" width="38" height="26" fill="#c9b8f2" stroke="#120e16" stroke-width="2"/><rect x="11" y="12" width="30" height="18" fill="#123026"/><g fill="#8dffb0"><rect x="16" y="16" width="3" height="3"/><rect x="16" y="23" width="3" height="3"/><rect x="22" y="19.500" width="6" height="3"/><path d="M31 14h3v3h2v8h-2v3h-3v-3h2v-8h-2z"/></g><rect x="5" y="37" width="42" height="10" fill="#ff8a6b" stroke="#120e16" stroke-width="2"/><g fill="#ffe066"><rect x="25" y="40" width="4" height="4"/><rect x="32" y="40" width="4" height="4"/><rect x="39" y="40" width="4" height="4"/></g></svg>'},
  {id:'wrap',name:'BUBBLE WRAP',noscore:true,hud:'POPS',tip:'No score. An endless sheet of bubbles to pop.',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="4" fill="#2a2132"/><circle cx="14" cy="14" r="7" fill="#b9e6ff" opacity=".8"/><circle cx="38" cy="14" r="7" fill="#b9e6ff" opacity=".8"/><circle cx="14" cy="38" r="7" fill="#b9e6ff" opacity=".8"/><circle cx="38" cy="38" r="7" fill="none" stroke="#b9e6ff" stroke-width="2" opacity=".6"/></svg>'},
- {id:'talk',name:'WORD BOARD',noscore:true,hud:'TAPS',tip:'No score. Tap a funny word and your device says it out loud.',
+ {id:'talk',name:'WORD BOARD',noscore:true,hud:'TAPS',tip:'No score. Tap a funny word to hear it. Make silly stories and change the voice.',
   icon:'<svg viewBox="0 0 52 52"><rect x="3" y="8" width="30" height="24" rx="4" fill="#ffc23d"/><polygon points="10,32 18,32 10,40" fill="#ffc23d"/><rect x="9" y="15" width="18" height="4" fill="#2a1712"/><rect x="9" y="22" width="12" height="4" fill="#2a1712"/><path d="M38 14a10 10 0 010 14M43 9a17 17 0 010 24" stroke="#3fd0c0" stroke-width="3.5" fill="none"/></svg>'},
+ {id:'fortune',name:'ASK AMINAL',noscore:true,noworld:true,hud:'ASKS',tip:'No score. Ask a question, then tap or shake the snow globe. Aminal knows everything. Almost.',
+  icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><circle cx="26" cy="22" r="19" fill="#17466b" stroke="#120e16" stroke-width="2.5" shape-rendering="auto"/><rect x="17" y="17" width="18" height="17" fill="#120e16"/><rect x="18" y="14" width="5" height="5" fill="#ff8a00"/><rect x="29" y="14" width="5" height="5" fill="#ff8a00"/><rect x="18.500" y="18.500" width="15" height="14" fill="#3fd0c0"/><rect x="21" y="22" width="3" height="3.500" fill="#120e16"/><rect x="28" y="22" width="3" height="3.500" fill="#120e16"/><rect x="24" y="27" width="4" height="3" fill="#ff5a7a"/><g fill="#fff"><rect x="13" y="12" width="3" height="3"/><rect x="24" y="7" width="3" height="3"/><rect x="37" y="15" width="3" height="3"/><rect x="11" y="24" width="3" height="3"/><rect x="38" y="26" width="3" height="3"/></g><rect x="10" y="38" width="32" height="10" fill="#c98a4b" stroke="#120e16" stroke-width="2"/></svg>'},
+ {id:'squish',name:'SQUISHY AMINAL',noscore:true,noworld:true,hud:'BOINGS',tip:'No score. Poke him, pull him with a finger or five, and let go. He giggles.',
+  icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="5" fill="#2a6475"/><g transform="translate(5 18) scale(1.3 .85)" shape-rendering="crispEdges"><rect x="0" y="4" width="32" height="28" fill="#120e16"/><rect x="1.600" y="0" width="8" height="8" fill="#ff8a00"/><rect x="22.400" y="0" width="8" height="8" fill="#ff8a00"/><rect x="2.400" y="6.400" width="27.200" height="23.200" fill="#3fd0c0"/><rect x="6.400" y="12" width="4.800" height="5.600" fill="#120e16"/><rect x="20.800" y="12" width="4.800" height="5.600" fill="#120e16"/><rect x="11" y="20" width="10" height="5.600" fill="#ff5a7a"/></g><path d="M26 5v8M18 7l3 6M34 7l-3 6" stroke="#ffe066" stroke-width="3" stroke-linecap="round"/></svg>'},
+ {id:'piano',name:'SILLY PIANO',noscore:true,noworld:true,hud:'NOTES',tip:'No score. Every key is a funny sound. Play a song that goes QUACK MOO BOING.',
+  icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="8" width="48" height="38" fill="#120e16"/><rect x="4" y="10" width="10" height="34" fill="#ff5a5a"/><rect x="15.500" y="10" width="10" height="34" fill="#ffe066"/><rect x="27" y="10" width="10" height="34" fill="#3fd0c0"/><rect x="38.500" y="10" width="10" height="34" fill="#b9a3ff"/><rect x="11" y="10" width="7" height="19" fill="#120e16"/><rect x="34" y="10" width="7" height="19" fill="#120e16"/><g fill="#120e16"><rect x="6" y="34" width="2" height="3"/><rect x="10" y="34" width="2" height="3"/><rect x="6" y="39" width="6" height="2"/><rect x="29" y="34" width="2" height="3"/><rect x="33" y="34" width="2" height="3"/><rect x="30.500" y="39" width="3" height="3"/></g></svg>'},
+ {id:'fidget',name:'FIDGET BOARD',noscore:true,noworld:true,hud:'CLICKS',tip:'No score. Flick the spinner, turn the dial, flip the switches and pop the poppers.',
+  icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="5" fill="#d9a066" stroke="#120e16" stroke-width="2"/><g stroke="#120e16" stroke-width="2"><path d="M20 20L20 9M20 20L10.500 26M20 20L29.500 26" stroke="#120e16" stroke-width="9" stroke-linecap="round"/><circle cx="20" cy="9" r="5" fill="#ff5a5a"/><circle cx="10.500" cy="26" r="5" fill="#3fd0c0"/><circle cx="29.500" cy="26" r="5" fill="#b9a3ff"/><circle cx="20" cy="20" r="4.500" fill="#fff8e6"/><rect x="38" y="8" width="8" height="17" fill="#2a2132"/><rect x="39" y="9" width="6" height="8" fill="#ffc23d"/><circle cx="11" cy="41" r="5" fill="#ff9ad5"/><circle cx="26" cy="41" r="5" fill="#6fb8ff"/><circle cx="41" cy="41" r="5" fill="#ffc23d"/></g></svg>'},
  {id:'ripple',name:'RIPPLES',tip:'No score. Tap and drag to make waves. Add confetti 32 bits at a time, up to 256. Air holes puff it loose when it piles up.',noscore:true,
   icon:'<svg viewBox="0 0 52 52" fill="none" stroke-width="3.5"><circle cx="26" cy="26" r="6" fill="#ff5a3c" stroke="none"/><circle cx="26" cy="26" r="13" stroke="#ff5a3c" opacity=".6"/><circle cx="26" cy="26" r="21" stroke="#3fd0c0" opacity=".5"/></svg>'}
 ];
@@ -3092,7 +3116,7 @@ const CATS=[
  ['PUZZLE AND MEMORY',['odd','dash','pairs','flip','echo','maze','slide','sweep']],
  ['DRIVING AND FLYING',['lanes','hills','drift','plane','boat','lander']],
  ['SPORTS',['hoops','kick','derby','golf','bowl','puck']],
- ['TOYS',['talk','ripple','wrap','beat','dialup']]];
+ ['TOYS',['talk','fortune','squish','piano','fidget','ripple','wrap','beat','dialup']]];
 const MID=id=>ALL.find(x=>x.id===id);
 const fmt=(m,s)=>m.low?Number(s).toFixed(2)+'s':String(s);
 
@@ -3786,7 +3810,7 @@ let curId=null,playStart=0;
 function pauseGame(){
   if(plN){plStop();return plCard()}
   if(PAUSED||!G.live||!$('card').hidden||!$('play').classList.contains('on')||curId==='ripple')return;
-  PAUSED=true;pausedAt=performance.now();musicStop();plCard()}
+  PAUSED=true;pausedAt=performance.now();musicStop();hush();plCard()}
 /* 10.0: the card over a round that waits */
 function plCard(){
   plSeen=performance.now();plWait=plTurned();if(!plWait)plAuto=false;
@@ -8076,24 +8100,248 @@ function noPV(o,y){return mascPV(o).replace('</svg>',`<g transform="translate(5 
 /* two fingers may make the pages bigger, but a game keeps its size: two thumbs would zoom it by accident */
 function zoomLock(on){const v=$('vp'),c='width=device-width, initial-scale=1, viewport-fit=cover'+(on?', maximum-scale=1':'');if(v&&v.getAttribute('content')!==c)v.setAttribute('content',c)}
 function zoomed(){return !!window.visualViewport&&visualViewport.scale>1.02}
-/* ---------- Word board (tap to hear) ---------- */
-const TALK=[['SILLY SOUNDS','#ffc23d',['Bamboozle','Kerfuffle','Gobbledygook','Hullabaloo','Flibbertigibbet','Skedaddle']],
- ['FOOD','#ff8a6b',['Noodle','Pickle','Meatball','Waffle','Burrito','Spork']],
- ['BODY AND GOOFY','#3fd0c0',['Snorkel','Wiggle','Bonk','Boop','Yeet','Bloop']],
- ['OLD-TIMEY','#b9a3ff',['Gadzooks','Hogwash','Lollygag','Codswallop','Cattywampus','Shenanigans']]];
+/* ---------- Word board (tap to hear). Arcade 10.1: 108 words, twisters, a sentence maker and voices ---------- */
+const TALK=[["SILLY SOUNDS","#ffc23d",["Bamboozle","Kerfuffle","Gobbledygook","Hullabaloo","Flibbertigibbet","Skedaddle","Brouhaha","Wobble","Splat","Zoink","Kerplunk","Boing"]],["FOOD","#ff8a6b",["Noodle","Pickle","Meatball","Waffle","Burrito","Spork","Pancake","Broccoli","Guacamole","Macaroni","Marshmallow","Ravioli"]],["BODY AND GOOFY","#3fd0c0",["Snorkel","Wiggle","Bonk","Boop","Yeet","Bloop","Elbow","Tippy-toe","Pinky","Hiccup","Giggle","Snooze"]],["OLD-TIMEY","#b9a3ff",["Gadzooks","Hogwash","Lollygag","Codswallop","Cattywampus","Shenanigans","Balderdash","Hootenanny","Jeepers","Malarkey","Rigmarole","Whippersnapper"]],["FUNNY ANIMALS","#8ad13f",["Platypus","Hippo","Wombat","Narwhal","Llama","Walrus","Puffin","Meerkat","Axolotl","Armadillo","Flamingo","Chinchilla"]],["ANIMAL TALK","#6fb8ff",["Moo","Quack","Ribbit","Meow","Oink","Woof","Gobble gobble","Baa","Buzz","Hoot","Neigh","Cheep"]],["GIZMOS","#ff9ad5",["Thingamajig","Whatchamacallit","Kazoo","Gizmo","Doodad","Whirligig","Yo-yo","Trampoline","Bagpipes","Tuba","Bubble machine","Robot"]],["GREAT BIG WORDS","#ffe066",["Discombobulate","Extraordinary","Supersonic","Rhinoceros","Hippopotamus","Onomatopoeia","Bioluminescent","Magnificent","Spectacular","Refrigerator","Constellation","Humongous"]],["AMINAL SAYS","#5fe0b0",["Beep boop","Nom nom","Hungy","Ta-da","Woo hoo","Wowzers","High five","You rock","Snack time","Boogie","Yippee","Zoom zoom"]]];
+const TALKTW=["Loopy llamas love lemon lollipops","Wiggly walruses want warm waffles","Noisy noodles never nap","Big blue bubbles bounce by","Zippy zebras zoom to the zoo","Merry meerkats munch many muffins","Giggly geese get green grapes","Jolly jellyfish juggle jam jars"];
+const TALKS=[["A sleepy llama","My grandma's robot","A very polite walrus","Two dancing pickles","The mayor of Noodle Town","A penguin in pajamas","Captain Waffle","A shy dinosaur","Seven tiny wizards","The world's fastest snail","A giggling potato","Aminal","My left sock","A brave little teapot","The moon","A disco turtle"],["juggled","painted","sang a song to","built a castle for","danced with","told a joke to","gave a trophy to","knitted a sweater for","raced","wrote a poem about","high-fived","drew a mustache on","threw a party for","played the kazoo for","took a photo of","waved at"],["a meatball","forty rubber ducks","a grumpy cactus","the world's biggest pancake","a confused goose","six jelly sandwiches","a tiny piano","an invisible hippo","a bowl of spaghetti","a very fancy hat","the last taco","a cloud shaped like a cloud","a snoring volcano","a purple banana","your homework","a family of spoons"],["at the library","on a trampoline","in outer space","under the couch","at the dentist","inside a giant shoe","on top of a rainbow","at three in the morning","during math class","in slow motion","while wearing roller skates","in front of everybody","on a pirate ship","at the bus stop","for no reason at all","and then took a nap"]];
+const TALKV=[['NORMAL',.95,1.15],['HIGH',1.05,2],['LOW',.85,.2],['SLOW',.45,1],['FAST',1.7,1.25]];
 function talk(){
-  const g=$('grid');let taps=0,counted=false;
+  const g=$('grid');let taps=0,counted=false,v=0,cur='',told=false,happyT=0;const last={};
   g.style.gridTemplateColumns='minmax(0,1fr)';g.style.maxWidth='520px';g.style.alignContent='start';g.style.overflowY='auto';
-  g.innerHTML='<div class="talk">'+TALK.map(([h,c,ws])=>`<h4>${h}</h4>`+ws.map(w=>`<button class="wt" style="background:${c}" data-w="${w}">${w.toUpperCase()}</button>`).join('')).join('')+'</div>';
+  const face=m=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG(m)}</svg>`;
+  const sent=TALKTW.map((w,i)=>`<button class="wt wtw" style="background:#fff3c4" data-w="${w}">${w.toUpperCase()}</button>`).join('');
+  g.innerHTML=`<div class="wbtop"><div class="wbsay"><span id="wbam">${face()}</span><b id="wbtx" role="status">TAP A WORD!</b></div>
+   <div class="wbk"><button class="key" data-a="rand">RANDOM WORD</button><button class="key" data-a="sent">SILLY STORY</button><button class="key" data-a="voice" id="wbv">VOICE: NORMAL</button><button class="key" data-a="again">SAY AGAIN</button></div></div>
+   <div class="talk">`+TALK.map(([h,c,ws])=>`<h4>${h}</h4>`+ws.map(w=>`<button class="wt${w.length>12?' wlong':''}" style="background:${c}" data-w="${w}">${w.toUpperCase()}</button>`).join('')).join('')+`<h4>TONGUE TWISTERS. SAY ONE 3 TIMES!</h4>${sent}</div>`;
   const can='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+  /* never the same pick twice in a row */
+  const pick=(a,k)=>{let i;do i=Math.floor(Math.random()*a.length);while(a.length>1&&i===last[k]);last[k]=i;return a[i]};
+  const say=w=>{cur=w;const t=$('wbtx');t.textContent=w.toUpperCase();t.className='';
+    /* the letters shrink until the longest word fits on one line and the whole thing fits in 4 lines */
+    const room=t.clientWidth||200,big=Math.max(...w.split(' ').map(x=>x.length));let z=18;const rows=z=>{let n=1,l=0;w.split(' ').forEach(x=>{if(l&&(l+1+x.length)*z>room){n++;l=x.length}else l+=(l?1:0)+x.length});return n};while(z>8&&(big*z>room||rows(z)*z*1.45>76))z--;t.style.fontSize=z+'px';void t.offsetWidth;t.classList.add('say');
+    $('wbam').innerHTML=face('happy');clearTimeout(happyT);happyT=setTimeout(()=>{const a=$('wbam');if(a)a.innerHTML=face()},900);timers.push(happyT);
+    taps++;$('hv1').textContent=taps;buzz(5);if(!counted){counted=true;markPlayed()}
+    if(!can){if(!told){told=true;toast("NO VOICE ON THIS DEVICE. YOU SAY IT, IN A SILLY VOICE!",2200)}return}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.rate=TALKV[v][1];u.pitch=TALKV[v][2];u.lang='en-US';speechSynthesis.speak(u)}catch(_){}};
   g.onclick=e=>{
+    const k=e.target.closest('[data-a]');
+    if(k){const a=k.dataset.a;
+      if(a==='rand')say(pick(pick(TALK,'g')[2],'w'));
+      else if(a==='sent')say(TALKS.map((x,i)=>pick(x,'s'+i)).join(' '));
+      else if(a==='voice'){v=(v+1)%TALKV.length;k.textContent='VOICE: '+TALKV[v][0];say(cur||'Beep boop')}
+      else say(cur||'Beep boop');
+      return}
     const b=e.target.closest('.wt');if(!b)return;
-    b.classList.remove('say');void b.offsetWidth;b.classList.add('say');
-    taps++;$('hv1').textContent=taps;if(!counted){counted=true;markPlayed()}
-    if(!can){toast("THIS DEVICE CAN'T TALK HERE",1400);return}
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.w);u.rate=.95;u.pitch=1.15;u.lang='en-US';speechSynthesis.speak(u)}catch(_){}
-  };
+    b.classList.remove('say');void b.offsetWidth;b.classList.add('say');say(b.dataset.w)};
   return {get:()=>({score:0,count:0})};
+}
+
+/* ---------- Arcade 10.1: four new toys. No score, nothing new in the save. Each one is as much fun with the sound off ---------- */
+const TYO='#120e16';
+const tyBox=(x,y,w,h,c,lw=3)=>{cx.fillStyle=TYO;cx.fillRect(x-lw,y-lw,w+lw*2,h+lw*2);cx.fillStyle=c;cx.fillRect(x,y,w,h)};
+const tyDisc=(x,y,r,c,lw=3)=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=c;cx.fill();cx.strokeStyle=TYO;cx.lineWidth=lw;cx.stroke()};
+const tyFont=s=>{cx.font=s+"px 'Press Start 2P', monospace"};
+const tyText=(t,x,y,s,c,out)=>{tyFont(s);cx.textAlign='center';cx.textBaseline='middle';if(out){cx.lineJoin='round';cx.lineWidth=Math.max(3,s/3);cx.strokeStyle=TYO;cx.strokeText(t,x,y)}cx.fillStyle=c;cx.fillText(t,x,y);cx.textBaseline='alphabetic'};
+/* lines that fit a width. The size drops until the whole thing fits the box, so no word is ever cut off */
+function tyFit(t,w,h,max){for(let s=max;s>=8;s--){tyFont(s);const L=[];let l='';for(const k of t.split(' ')){const n=l?l+' '+k:k;if(l&&cx.measureText(n).width>w){L.push(l);l=k}else l=n}L.push(l);if((L.length*s*1.55<=h&&L.every(q=>cx.measureText(q).width<=w))||s===8)return {s,L}}}
+const tyBag=a=>{let b=[],p;return ()=>{if(!b.length){b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b.length>1&&b[b.length-1]===p)b.unshift(b.pop())}return p=b.pop()}};
+function tyKit(){let n=0,seen=false;
+  /* the back arrow has the focus when a screen opens, and Space would press it */
+  if(document.activeElement===$('back'))$('back').blur();
+  const live=document.createElement('div');live.className='stagebar tylive';live.setAttribute('role','status');$('stage').appendChild(live);
+  return {hit(k=1){n+=k;$('hv1').textContent=n;if(!seen){seen=true;markPlayed()}},say(t){live.textContent=t},n:()=>n,
+    loop(f){let l=0;const s=t=>{const dt=l?Math.min(.05,(t-l)/1000):.016;l=t;cx.clearRect(0,0,W,H);f(dt,t/1000);cx.globalAlpha=1;raf=requestAnimationFrame(s)};raf=requestAnimationFrame(s)},
+    hold(e){try{cv.setPointerCapture(e.pointerId)}catch(_){}},ret:{get:()=>({score:0,count:0})}}}
+
+/* ASK AMINAL: he lives in a snow globe. Ask, then tap or drag to shake. It never asks for the motion sensor */
+const FORTUNES=["YES! SAID THE PICKLE","MY TUMMY SAYS YES","YES, WITH SPRINKLES ON TOP","THE NOODLES SAY YES","A BIG FLUFFY YES","YEPPERS PEPPERS","YES, AND CONFETTI TOO","THE STARS WINKED. THAT MEANS YES","ALL MY SOCKS AGREE","TWO THUMBS UP. I ONLY HAVE PAWS","SIGNS POINT TO WAFFLES","LOOKS SPARKLY TO ME","THE DUCKS VOTED. IT IS A QUACK","IT IS POSSIBLE. SO ARE LLAMAS","YOU ALREADY KNOW, SMARTY PANTS","GOOD THINGS ARE WADDLING YOUR WAY","THE PANCAKE LANDED SMILEY SIDE UP","I ASKED A CLOUD. IT GIGGLED","MAYBE. ASK A POTATO","HMM. LET ME CHEW ON THAT","MAYBE AFTER SNACK TIME","I WAS NAPPING. ASK AGAIN","THE GLOBE IS BUFFERING","ASK AGAIN IN A ROBOT VOICE","ASK AGAIN, BUT WIGGLE","50 PERCENT YES, 50 PERCENT CHEESE","MY CRYSTAL BALL IS A SNOW GLOBE","FIFTY FIFTY. LIKE A ZEBRA","THE ANSWER IS BEHIND YOU. JUST KIDDING","I FORGOT THE QUESTION. IT WAS A GREAT ONE","TOO MUCH SNOW IN HERE. SHAKE AGAIN","SPIN AROUND AND ASK ME AGAIN","THE SNAIL IS BRINGING THE ANSWER. HE IS SLOW","ERROR 404. SNACK NOT FOUND","BLOOP. THAT IS ALL I KNOW","NOT TODAY, SAID THE TURTLE","NOPE, BUT HERE IS A HIGH FIVE","THE WALRUS SAYS NO. HE IS VERY POLITE","NO, BUT YOU LOOK FANTASTIC","NOT YET. EVEN COOKIES NEED TIME","NAH. LET US DANCE INSTEAD","THE BROCCOLI SAYS NO. IT ALWAYS DOES","MY EARS SAY NO. MY FEET SAY BOOGIE","ONLY ON A TUESDAY","ONLY IF A PENGUIN AGREES","WHEN LLAMAS LEARN TO SKATE","THE ANSWER IS PURPLE","THE ANSWER IS 7 MEATBALLS","FIRST, TELL ME A JOKE","I SEE SNOW. SO MUCH SNOW","I SEE A SANDWICH IN SOMEBODY'S FUTURE","SOMEBODY THINKS YOU ARE AWESOME. IT IS ME","YOU ASK THE BEST QUESTIONS","TODAY HAS SPARKLES IN IT","A GIGGLE IS COMING. WAIT FOR IT","PLOT TWIST! YOU ARE THE WIZARD","BEEP BOOP. WISDOM LOADING","THE MOON SAYS HI","OOH, GOOD ONE. I HAVE NO IDEA","ASK ME AGAIN AND I WILL MAKE UP SOMETHING NEW"];
+function fortune(){
+  const T=tyKit(),next=tyBag(FORTUNES),rm=reduceMo();
+  let ox=0,oy=0,vx=0,vy=0,en=0,down=null,busy=0,ans='',age=9,first=true;
+  const snow=[...Array(46)].map((_,i)=>({x:Math.random()*2-1,y:Math.random()*2-1,vx:0,vy:0,s:2+i%3,c:['#ffffff','#bfe6ff','#ffe066','#ff9ad5'][i%4]}));
+  const geo=()=>{const r=Math.min(W*.36,H*.245,190);return {r,x:W/2,y:H*.62-r*.12}};
+  const toss=k=>snow.forEach(s=>{s.vx+=(Math.random()-.5)*k;s.vy-=Math.random()*k});
+  const ask=()=>{if(busy>0)return;busy=rm?.25:.95;ans='';age=0;en=0;first=false;toss(3);buzz(12);blip(330,.1,'triangle')};
+  const done=()=>{ans=next();age=0;T.hit();T.say(ans);jingle();buzz([12,40,12]);const q=geo();if(!rm)sparks(q.x,q.y-q.r,14,190)};
+  T.loop((dt,t)=>{
+    cx.fillStyle='#241b4d';cx.fillRect(0,0,W,H);cx.fillStyle='#3a2d73';for(let i=0;i<26;i++)cx.fillRect((i*97+31)%W,(i*61+17)%(H*.9),3,3);
+    const q=geo(),r=q.r;cx.fillStyle='#5b3b2a';cx.fillRect(0,q.y+r*1.3,W,H);cx.fillStyle='#7a5238';cx.fillRect(0,q.y+r*1.3,W,6);
+    if(busy>0){busy-=dt;if(!rm){ox=Math.sin(t*46)*r*.09*Math.min(1,busy*3);oy=Math.cos(t*39)*r*.04}toss(.25);if(busy<=0){ox=oy=vx=vy=0;done()}}
+    else if(!down){vx+=(-ox*160-vx*11)*dt;vy+=(-oy*160-vy*11)*dt;ox+=vx*dt;oy+=vy*dt}
+    en=Math.max(0,en-dt*220);age+=dt;
+    const x=q.x+ox,y=q.y+oy;
+    /* stand */
+    tyBox(x-r*.72,y+r*.86,r*1.44,r*.2,'#c98a4b');tyBox(x-r*.86,y+r*1.06,r*1.72,r*.24,'#a5662f');
+    tyFont(10);tyText('ASK AMINAL',x,y+r*1.19,Math.max(8,Math.min(14,r*.1)),'#ffe9a8');
+    /* glass */
+    tyDisc(x,y,r,'#17466b',5);cx.save();cx.beginPath();cx.arc(x,y,r-3,0,7);cx.clip();
+    cx.fillStyle='#e8f4ff';cx.beginPath();cx.ellipse(x,y+r*.94,r*1.05,r*.42,0,0,7);cx.fill();
+    const px=r*1.02/16,hop=ans&&age<1&&!rm?Math.abs(Math.sin(age*9))*r*.1*(1-age):0;
+    drawAminal(x-px*8-ox*.35,y+r*.62-px*16-hop,px,busy>0?'open':ans?'happy':'');
+    snow.forEach(s=>{s.vy+=.9*dt;s.vx*=.985;s.vy*=.985;s.x+=s.vx*dt-(down?vx*dt*.002:0);s.y+=s.vy*dt;const d=Math.hypot(s.x,s.y);if(d>.93){s.x*=.93/d;s.y*=.93/d;s.vx*=-.4;s.vy*=-.3}if(s.y>.62){s.y=.62;s.vy=0;s.vx*=.8}
+      cx.fillStyle=s.c;cx.fillRect(x+s.x*r-s.s/2,y+s.y*r-s.s/2,s.s+1,s.s+1)});
+    cx.restore();cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=Math.max(4,r*.05);cx.beginPath();cx.arc(x,y,r*.84,3.5,4.25);cx.stroke();
+    /* the answer cloud */
+    const top=Math.max(12,q.y-r-226),bw=Math.min(W-28,460),bh=Math.max(74,Math.min(200,q.y-r-top-26)),bx=(W-bw)/2,up=ans&&!rm?Math.max(0,1-age*3)*46:0;
+    if(ans){cx.globalAlpha=rm?1:Math.min(1,age*4);for(let i=0;i<3;i++)tyDisc(W/2-6+i*7,top+bh+7+i*7+up*.6,6-i*1.6,'#fff8e6',2);tyBox(bx,top+up,bw,bh,'#fff8e6',4);const f=tyFit(ans,bw-26,bh-20,W>500?28:22);f.L.forEach((l,i)=>tyText(l,W/2,top+up+bh/2+(i-(f.L.length-1)/2)*f.s*1.55,f.s,'#3a1f6b'));cx.globalAlpha=1}
+    else{const f=tyFit(busy>0?'HMMMM!':first?'ASK ME ANYTHING! THEN TAP OR SHAKE ME':'ASK ME ANOTHER!',bw-20,bh-16,18);f.L.forEach((l,i)=>tyText(l,W/2,top+bh/2+(i-(f.L.length-1)/2)*f.s*1.6,f.s,'#ffe066',1))}
+    const nt=tyFit('JUST FOR GIGGLES. ASK A GROWN-UP ABOUT THE BIG STUFF',W-24,34,W>500?12:10);nt.L.forEach((l,i)=>tyText(l,W/2,H-12-(nt.L.length-1-i)*nt.s*1.5,nt.s,'#ffe9a8'))});
+  cv.onpointerdown=e=>{if(down||busy>0)return;T.hold(e);const[x,y]=ptIn(e);down={id:e.pointerId,x,y,lx:x,ly:y,far:0,dir:0,turn:0}};
+  cv.onpointermove=e=>{if(!down||e.pointerId!==down.id||busy>0)return;const[x,y]=ptIn(e),dx=x-down.lx,dy=y-down.ly,r=geo().r;down.lx=x;down.ly=y;down.far+=Math.hypot(dx,dy);
+    if(!rm){ox=Math.max(-r*.35,Math.min(r*.35,(x-down.x)*.6));oy=Math.max(-r*.22,Math.min(r*.22,(y-down.y)*.4))}
+    en+=Math.hypot(dx,dy);if(en>30)snow.forEach(s=>{s.vx-=dx*.012*Math.random();s.vy-=dy*.012*Math.random()+.02});
+    const d=Math.abs(dx)>Math.abs(dy)?Math.sign(dx):2*Math.sign(dy);if(d&&d!==down.dir){down.dir=d;down.turn++}
+    if(en>420&&down.turn>2){down=null;ask()}};
+  const up=e=>{if(!down||e.pointerId!==down.id)return;const tap=down.far<14||down.far>60;down=null;if(tap&&e.type==='pointerup')ask()};
+  cv.onpointerup=up;cv.onpointercancel=up;
+  keyHandler=e=>{if((e.key===' '||e.key==='Enter')&&!(e.target&&e.target.closest&&e.target.closest('button'))){e.preventDefault();ask()}};
+  return T.ret;
+}
+
+/* SQUISHY AMINAL: a jelly Aminal. Poke, pull (as many fingers as you like) and let go */
+function squish(){
+  const T=tyKit(),rm=reduceMo(),N=8,P=[],F=new Map(),line=tyBag(['HEE HEE!','BOING!','THAT TICKLES!','WOBBLE WOBBLE!','AGAIN! AGAIN!','I AM JELLY!','WHEEEE!','SQUISH!','BLOOP!','DO THE BELLY!']);
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)P.push({u:i/N,v:j/N,x:0,y:0,vx:0,vy:0});
+  let word='',wt=0,joy=0;
+  const geo=()=>{const s=Math.min(W*.6,H*.5,330);return {s,x:(W-s)/2,y:H*.54-s/2}};
+  const talkUp=()=>{word=line();wt=1.2;T.say(word)};
+  const at=(u,v,k)=>{const a=Math.min(N-1,Math.floor(u*N)),b=Math.min(N-1,Math.floor(v*N)),p=u*N-a,q=v*N-b,i=b*(N+1)+a;return (P[i][k]*(1-p)+P[i+1][k]*p)*(1-q)+(P[i+N+1][k]*(1-p)+P[i+N+2][k]*p)*q};
+  const near=(p,f)=>{const d=Math.hypot(p.u-f.u,p.v-f.v);return Math.exp(-d*d/(f.big?.16:.09))};
+  function step(h){const K=rm?190:130,D=rm?28:4.2;
+    for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const p=P[j*(N+1)+i];let ax=0,ay=0,n=0;if(i){ax+=P[j*(N+1)+i-1].x;ay+=P[j*(N+1)+i-1].y;n++}if(i<N){ax+=P[j*(N+1)+i+1].x;ay+=P[j*(N+1)+i+1].y;n++}if(j){ax+=P[(j-1)*(N+1)+i].x;ay+=P[(j-1)*(N+1)+i].y;n++}if(j<N){ax+=P[(j+1)*(N+1)+i].x;ay+=P[(j+1)*(N+1)+i].y;n++}
+      p.fx=-p.x*K+(ax/n-p.x)*620-p.vx*D;p.fy=-p.y*K+(ay/n-p.y)*620-p.vy*D;
+      F.forEach(f=>{const w=near(p,f);p.fx+=(f.dx*w-p.x)*w*900;p.fy+=(f.dy*w-p.y)*w*900;p.vx*=1-w*.12;p.vy*=1-w*.12})}
+    P.forEach(p=>{p.vx+=p.fx*h;p.vy+=p.fy*h;p.x=Math.max(-.75,Math.min(.75,p.x+p.vx*h));p.y=Math.max(-.75,Math.min(.75,p.y+p.vy*h))})}
+  const g0=MASC.slice(),gh=MASC.slice(),go=MASC.slice();gh[5]="KGGGBGGGGGGBGGGK";gh[6]="KGGBGBGGGGBGBGGK";gh[8]="KGGGGGKPPKGGGGGK";go[7]="KGGGGKKKKKKGGGGK";go[8]="KGGGKPPPPPPKGGGK";go[9]=".KGGGKKKKKKGGGK.";
+  T.loop((dt,t)=>{
+    cx.fillStyle='#1f4d5c';cx.fillRect(0,0,W,H);cx.fillStyle='#2a6475';for(let i=0;i<W/44+1;i++)for(let j=0;j<H/44+1;j++)if((i+j)%2)cx.fillRect(i*44,j*44,44,44);
+    const q=geo(),S=q.s;for(let k=0;k<4;k++)step(dt/4);joy=Math.max(0,joy-dt);wt=Math.max(0,wt-dt);
+    let big=0;F.forEach(f=>{big=Math.max(big,Math.hypot(f.dx,f.dy))});
+    cx.fillStyle='rgba(10,8,16,.35)';cx.beginPath();cx.ellipse(W/2,q.y+S*1.02,S*.5,S*.07,0,0,7);cx.fill();
+    const br=rm||F.size?0:Math.sin(t*2)*.012,mc=mascCols(big>.28?go:F.size||joy>0?gh:g0),mk=mc.mk||{};let see=false;for(const k in mk)if('ti'.includes(mk[k][2][0])){see=true;break}
+    const X=[],Y=[];for(let j=0;j<=16;j++)for(let i=0;i<=16;i++){const u=i/16,v=j/16;X.push(q.x+(u+at(u,v,'x')-(u-.5)*br)*S);Y.push(q.y+(v+at(u,v,'y')+(1-v)*br*2)*S)}
+    cx.lineWidth=1;cx.lineJoin='round';
+    for(let j=0;j<16;j++)for(let i=0;i<16;i++){const c0=mc[j][i];if(!c0)continue;const c=c0==='var(--rbf)'?rbHsl(rbHue()):c0,a=j*17+i;cx.beginPath();cx.moveTo(X[a],Y[a]);cx.lineTo(X[a+1],Y[a+1]);cx.lineTo(X[a+18],Y[a+18]);cx.lineTo(X[a+17],Y[a+17]);cx.closePath();cx.fillStyle=c;cx.fill();if(!see){cx.strokeStyle=c;cx.stroke()}}
+    if(wt>0){const f=tyFit(word,W-30,60,24);f.L.forEach((l,i)=>tyText(l,W/2,Math.max(26,q.y-S*.2)+i*f.s*1.5-(rm?0:(1.2-wt)*14),f.s,'#ffe066',1))}
+    else if(!T.n()&&!F.size){const f=tyFit('POKE ME! PULL ME! LET GO!',W-30,60,16);f.L.forEach((l,i)=>tyText(l,W/2,Math.max(24,q.y-S*.2)+i*f.s*1.6,f.s,'#ffffff',1))}});
+  cv.onpointerdown=e=>{T.hold(e);const[x,y]=ptIn(e),q=geo(),u=(x-q.x)/q.s,v=(y-q.y)/q.s;if(u<-.12||u>1.12||v<-.12||v>1.12||F.size>4)return;
+    F.set(e.pointerId,{u:Math.max(0,Math.min(1,u)),v:Math.max(0,Math.min(1,v)),x,y,dx:0,dy:0,t:performance.now()});
+    P.forEach(p=>{const a=p.u-u,b=p.v-v,d=Math.hypot(a,b)||.01,w=Math.exp(-d*d/.05);p.vx+=a/d*w*(rm?.5:2.4);p.vy+=b/d*w*(rm?.5:2.4)});joy=.8;blip(300+(1-v)*300,.07,'sine',.09);buzz(6)};
+  cv.onpointermove=e=>{const f=F.get(e.pointerId);if(!f)return;const[x,y]=ptIn(e),s=geo().s;let a=(x-f.x)/s,b=(y-f.y)/s;const d=Math.hypot(a,b),m=.62;if(d>m){a*=m/d;b*=m/d}f.dx=a;f.dy=b};
+  const up=e=>{const f=F.get(e.pointerId);if(!f)return;F.delete(e.pointerId);const d=Math.hypot(f.dx,f.dy);T.hit();joy=1.2;if(wt<.5)talkUp();
+    if(d>.2){blip(240,.22,'triangle',.1);setTimeout(()=>blip(420,.14,'triangle',.08),110);buzz([8,30,8]);const[x,y]=ptIn(e);if(!rm)sparks(x,y,8,150)}else blip(560,.06,'sine',.08)};
+  cv.onpointerup=up;cv.onpointercancel=up;
+  keyHandler=e=>{if((e.key===' '||e.key==='Enter')&&!(e.target&&e.target.closest&&e.target.closest('button'))){e.preventDefault();if(e.repeat)return;const u=.25+Math.random()*.5,v=.25+Math.random()*.5;
+    P.forEach(p=>{const a=p.u-u,b=p.v-v,d=Math.hypot(a,b)||.01,w=Math.exp(-d*d/.05);p.vx+=a/d*w*(rm?.5:3.4);p.vy+=b/d*w*(rm?.5:3.4)});joy=1.2;T.hit();blip(300+(1-v)*300,.07,'sine',.09);buzz(6);if(wt<.5)talkUp()}};
+  T.say('SPACE POKES AMINAL');
+  return T.ret;
+}
+
+/* SILLY PIANO: 13 keys in tune, and every key is a different funny sound. It has its own voices, so a sound pack never changes them */
+const PIANO=[['BOING',0,'#ff5a5a'],['QUACK',2,'#ff9a3c'],['MEOW',4,'#ffe066'],['HONK',5,'#8ad13f'],['BLOOP',7,'#3fd0c0'],['MOO',9,'#6fb8ff'],['RIBBIT',11,'#b9a3ff'],['WHEE',12,'#ff9ad5'],
+ ['ZIP',1,'#f6ede4',0],['SQUEAK',3,'#f6ede4',1],['BEEP',6,'#f6ede4',3],['WAH',8,'#f6ede4',4],['DING',10,'#f6ede4',5]];
+function pianoHit(k){
+  if(!save.sound)return;
+  try{if(!ac)ac=new AC();if(ac.state==='suspended')ac.resume();
+    const f=261.63*Math.pow(2,PIANO[k][1]/12),T0=ac.currentTime+.005;
+    /* v(wave, pitch steps [seconds, times the note], length, loudness, filter, wobble per second) */
+    const v=(type,pts,d,vol,lp,vib,at=0)=>{const t=T0+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;pts.forEach(([a,m],i)=>i?o.frequency.exponentialRampToValueAtTime(f*m,t+a):o.frequency.setValueAtTime(f*m,t));
+      let l=null;if(vib){l=ac.createOscillator();const lg=ac.createGain();l.frequency.value=vib;lg.gain.value=f*.07;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d+.05)}
+      g.gain.setValueAtTime(.0005,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+d*.5);g.gain.exponentialRampToValueAtTime(.0005,t+d);
+      let n=o;if(lp){const q=ac.createBiquadFilter();q.type='bandpass';q.frequency.value=lp;q.Q.value=1.6;o.connect(q);n=q}n.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)};
+    [()=>v('sine',[[0,.6],[.08,1.5],[.16,1],[.5,1]],.5,.14,0,11),()=>{v('sawtooth',[[0,1.25],[.12,1]],.15,.2,1100);v('sawtooth',[[0,1.25],[.14,.95]],.17,.2,1000,0,.17)},()=>v('triangle',[[0,1],[.16,1.5],[.5,1]],.52,.13,0,6),
+     ()=>v('square',[[0,1],[.3,1]],.32,.12,700),()=>v('sine',[[0,.7],[.14,2]],.18,.16),()=>v('sawtooth',[[0,.5],[.25,.56],[.7,.47]],.7,.2,420),
+     ()=>{v('sawtooth',[[0,.5],[.09,.6]],.11,.2,800,38);v('sawtooth',[[0,.55],[.14,.9]],.17,.2,950,38,.13)},()=>v('sine',[[0,.5],[.3,2],[.55,1]],.58,.11,0,9),
+     ()=>v('sawtooth',[[0,.5],[.16,4]],.18,.05),()=>v('sine',[[0,3],[.07,4.2],[.15,3.4]],.17,.07),()=>v('square',[[0,2],[.12,2]],.14,.045),()=>v('sawtooth',[[0,1],[.2,1.02],[.6,.8]],.62,.17,850,5),()=>{v('sine',[[0,2],[.8,2]],.85,.1);v('sine',[[0,5.4],[.3,5.4]],.32,.03)}][k]()}catch(e){}
+}
+function piano(){
+  const T=tyKit(),rm=reduceMo(),F=new Map(),dn=PIANO.map(()=>0),fly=[];let told=false,joy=0,lean=0,n=0;const kb=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+  const geo=()=>{const m=6,kw=(W-m*2)/8,top=Math.max(150,H*.44);return {m,kw,top,h:H-top-10,bh:(H-top-10)*.56,bw:Math.max(30,kw*.72)}};
+  const amw=q=>Math.max(4,Math.min(q.top*.5,W*.34)/16)*16;
+  const rect=i=>{const q=geo(),b=PIANO[i][3];return b==null?[q.m+i*q.kw+1.5,q.top,q.kw-3,q.h]:[q.m+(b+1)*q.kw-q.bw/2,q.top,q.bw,q.bh]};
+  const find=(x,y)=>{for(let i=12;i>=0;i--){const r=rect(i);if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3])return i}return -1};
+  const hit=i=>{dn[i]=1;joy=.7;lean=(PIANO[i][1]-6)/6;n++;T.hit();T.say(PIANO[i][0]);pianoHit(i);buzz(6);const r=rect(i),q=geo(),sd=r[0]+r[2]/2<W/2?0:1,am=amw(q)*.5+W*.045,lane=W/2-am-8,s=Math.max(8,Math.min(20,Math.floor(lane/(PIANO[i][0].length+1.3)))),y=q.top-34;let lim=y-s-10;for(let k=fly.length-1;k>=0;k--)if(fly[k].sd===sd){fly[k].y=Math.min(fly[k].y,lim);lim=fly[k].y-fly[k].s-10}fly.push({t:PIANO[i][0]+'!',sd,s,x:sd?W-4-lane/2:4+lane/2,y,c:PIANO[i][2],l:1});if(fly.length>8)fly.shift();if(!save.sound&&!told){told=true;toast('SOUND IS OFF. TAP THE SPEAKER UP TOP',2200)}};
+  /* a small face for each key, all different, so a key is never known by its color only */
+  const face=(i,x,y,s,on)=>{const o=on?1:0,k=(a,b,w,h,c=TYO)=>{cx.fillStyle=c;cx.fillRect(x+a*s,y+b*s,w*s,h*s)};
+    if(i===0){k(-3,-3,2,2);k(1,-3,2,2);k(-2,1-o,4,1+o*2)}else if(i===1){k(-3,-3,1,2);k(2,-3,1,2);k(-3,0,6,1+o,'#c24a00');k(-2,2+o,4,1,'#c24a00')}
+    else if(i===2){k(-4,-5,2,2);k(2,-5,2,2);k(-3,-2,2,1+o);k(1,-2,2,1+o);k(-1,1,2,1,'#ff5a7a');k(-5,1,2,.5);k(3,1,2,.5)}else if(i===3){k(-3,-3,2,2);k(1,-3,2,2);k(-2,0,4,3+o,'#ff3b3b')}
+    else if(i===4){k(-3,-2,1,2);k(2,-2,1,2);k(-1-o*.5,1,2+o,2+o)}else if(i===5){k(-3,-3,2,2);k(1,-3,2,2);k(-3,0,6,3+o,'#ffb3c7');k(-2,1,1,1);k(1,1,1,1)}
+    else if(i===6){k(-4,-5,3,3,'#fff');k(1,-5,3,3,'#fff');k(-3,-4,1,1);k(2,-4,1,1);k(-4,0,8,1+o*2)}else if(i===7){k(-3,-3,2,1);k(1,-3,2,1);k(-3,0,6,2+o);k(-2,2,4,1,'#ff5a7a')}
+    else{const e=(i-8)%5;k(-2,-2,1,e===1?2:1);k(1,-2,1,e===4?2:1);if(e===0)k(-2,1,4,1);else if(e===1)k(-.5,1,1,1+o);else if(e===2)k(-2,1,4,2);else if(e===3){k(-2,2,1,1);k(-1,1,2,1);k(1,2,1,1)}else k(-1,1,2,2+o)}};
+  T.loop((dt,t)=>{
+    cx.fillStyle='#3a1f4d';cx.fillRect(0,0,W,H);const q=geo();
+    cx.fillStyle='#8c2f4a';for(let i=0;i<W/36+1;i++)cx.fillRect(i*36,0,20,14);cx.fillStyle='#a5662f';cx.fillRect(0,q.top-14,W,14);cx.fillStyle=TYO;cx.fillRect(0,q.top-3,W,H);
+    joy=Math.max(0,joy-dt);lean*=1-dt*2;const px=amw(q)/16,hop=joy&&!rm?Math.abs(Math.sin(joy*12))*12:0;
+    drawAminal(W/2-px*8+(rm?0:lean*W*.045),q.top-14-px*16-hop,px,joy>.35?'open':joy?'happy':'',lean<0);
+    PIANO.forEach((p,i)=>{const r=rect(i),d=dn[i]>0,b=p[3]!=null;dn[i]=[...F.values()].includes(i)?1:Math.max(0,dn[i]-dt*6);const y=r[1]+(d?5:0);
+      if(b){cx.fillStyle=TYO;cx.fillRect(r[0]-2,r[1],r[2]+4,r[3]+3);cx.fillStyle=d?'#8a6fb0':'#4a3560';cx.fillRect(r[0],y,r[2],r[3]-5);cx.fillStyle=d?'#fff3c4':'#f6ede4';const s=Math.min(r[2]/9,5);cx.fillRect(r[0]+r[2]/2-s*3.6,y+r[3]*.66-s*3.6,s*7.2,s*7.2);face(i,r[0]+r[2]/2,y+r[3]*.66,s,d)}
+      else{cx.fillStyle=p[2];cx.fillRect(r[0],y,r[2],r[3]-5);cx.fillStyle='rgba(255,255,255,.45)';cx.fillRect(r[0],y,4,r[3]-5);cx.fillStyle='rgba(18,14,22,.3)';cx.fillRect(r[0],y+r[3]-13,r[2],8);face(i,r[0]+r[2]/2,y+r[3]*.79,Math.min(r[2]/11,6),d);if(d){cx.strokeStyle='#fff';cx.lineWidth=3;cx.strokeRect(r[0]+2,y+2,r[2]-4,r[3]-9)}}});
+    for(let i=fly.length-1;i>=0;i--){const f=fly[i];f.l-=dt*1.1;f.y-=(rm?0:70)*dt;if(f.l<=0||f.y<26){fly.splice(i,1);continue}cx.globalAlpha=Math.min(1,f.l*2);tyText(f.t,f.x,f.y,f.s,f.c,1)}cx.globalAlpha=1;
+    if(!n){const f=tyFit(kb?'PRESS A KEY! KEYS A TO K WORK TOO':'PRESS A KEY!',W-24,56,18);f.L.forEach((l,i)=>tyText(l,W/2,34+i*f.s*1.5,f.s,'#ffe066',1))}});
+  cv.onpointerdown=e=>{T.hold(e);const[x,y]=ptIn(e),i=find(x,y);F.set(e.pointerId,i);if(i>=0)hit(i)};
+  cv.onpointermove=e=>{if(!F.has(e.pointerId))return;const[x,y]=ptIn(e),i=find(x,y);if(i!==F.get(e.pointerId)){F.set(e.pointerId,i);if(i>=0)hit(i)}};
+  cv.onpointerup=cv.onpointercancel=e=>{F.delete(e.pointerId)};
+  keyHandler=e=>{const i='asdfghjkwetyu'.indexOf((e.key||'').toLowerCase());if(i>=0&&e.key.length===1&&!e.repeat)hit(i)};
+  T.say('KEYS A TO K PLAY THE PIANO');
+  return T.ret;
+}
+
+/* FIDGET BOARD: a spinner, a dial, a slider, three switches and six poppers. Everything clicks */
+function fidget(){
+  const T=tyKit(),rm=reduceMo(),F=new Map(),sw=[0,0,0],sa=[0,0,0],po=[0,0,0,0,0,0],C=['#ff5a5a','#ffc23d','#3fd0c0','#6fb8ff','#b9a3ff','#ff9ad5'];
+  let an=0,av=0,dial=0,sl=2,fast=0,cheerT=0,ticks=0,still=0;
+  const click=(f,ms=6)=>{blip(f,.03,'square',.05);buzz(ms);T.hit()};
+  const geo=()=>{const m=12,w=W-m*2,u=H-m*2,r=Math.min(w*.25,u*.162);return {m,w,sx:m+w*.31,sy:m+u*.2,r,dx:m+w*.8,dy:m+u*.2,dr:Math.min(w*.15,u*.12),ly:m+u*.47,lx:m+w*.1,lw:w*.8,wy:m+u*.655,wh:u*.12,py:m+u*.89,pr:Math.min(w/14,u*.06)}};
+  const parts=(x,y)=>{const q=geo();if(Math.hypot(x-q.sx,y-q.sy)<q.r*1.25)return ['spin'];if(Math.hypot(x-q.dx,y-q.dy)<q.dr*1.5)return ['dial'];if(Math.abs(y-q.ly)<34)return ['slide'];
+    if(Math.abs(y-q.wy)<q.wh*.75){const i=Math.floor((x-q.m)/(q.w/3));if(i>=0&&i<3)return ['sw',i]}
+    if(Math.abs(y-q.py)<q.pr*1.7){const i=Math.floor((x-q.m)/(q.w/6));if(i>=0&&i<6)return ['pop',i]}return null};
+  const slideTo=x=>{const q=geo(),n=Math.max(0,Math.min(6,Math.round((x-q.lx)/q.lw*6)));slideN(n)};
+  const slideN=n=>{if(n>=0&&n<=6&&n!==sl){sl=n;click(330+n*70);T.say('SLIDER '+n)}},turn=g=>{dial+=g;const v=((dial%12)+12)%12;click(500+v*30,4);T.say('DIAL '+v)};
+  T.loop((dt,t)=>{const q=geo();
+    cx.fillStyle='#5b3b2a';cx.fillRect(0,0,W,H);tyBox(6,6,W-12,H-12,'#d9a066',3);cx.fillStyle='#c98a4b';for(let y=20;y<H-16;y+=26)cx.fillRect(9,y,W-18,3);
+    /* spinner */
+    if(![...F.values()].some(f=>f.k==='spin')){if(rm)still+=av*dt;else an+=av*dt;av*=Math.exp(-dt*.42);if(Math.abs(av)<.05)av=0}
+    const seg=Math.floor((an+still)/2.0944);if(seg!==ticks){ticks=seg;if(Math.abs(av)<9){blip(700+Math.abs(av)*30,.015,'square',.025)}}
+    const wild=Math.abs(av)>16;if(wild&&!fast){fast=1;cheerT=1.3;T.say('WHEEEE!')}if(Math.abs(av)<6)fast=0;cheerT=Math.max(0,cheerT-dt);
+    tyDisc(q.sx,q.sy,q.r*1.18,'#7a5238',3);const vis=an;
+    for(let i=0;i<3;i++){const a=vis+i*2.0944,x=q.sx+Math.cos(a)*q.r*.7,y=q.sy+Math.sin(a)*q.r*.7;cx.strokeStyle=TYO;cx.lineWidth=q.r*.5;cx.beginPath();cx.moveTo(q.sx,q.sy);cx.lineTo(x,y);cx.stroke();cx.strokeStyle='#f6ede4';cx.lineWidth=q.r*.5-6;cx.beginPath();cx.moveTo(q.sx,q.sy);cx.lineTo(x,y);cx.stroke()}
+    for(let i=0;i<3;i++){const a=vis+i*2.0944,x=q.sx+Math.cos(a)*q.r*.7,y=q.sy+Math.sin(a)*q.r*.7;tyDisc(x,y,q.r*.36,C[i*2]);cx.fillStyle='#fff';if(i===0)cx.fillRect(x-4,y-4,8,8);else if(i===1){cx.beginPath();cx.arc(x,y,5,0,7);cx.fill()}else{cx.beginPath();cx.moveTo(x,y-6);cx.lineTo(x+6,y+5);cx.lineTo(x-6,y+5);cx.fill()}}
+    tyDisc(q.sx,q.sy,q.r*.46,'#fff8e6');const px=q.r*.62/16;drawAminal(q.sx-px*8,q.sy-px*8,px,wild?'open':av?'happy':'');
+    if(cheerT>0)tyText('WHEEEE!',q.sx,q.sy+q.r*1.05,14,'#ffe066',1);else if(!T.n())tyText('FLICK ME',q.sx,q.sy+q.r*1.05,11,'#ffffff',1);
+    /* dial */
+    for(let i=0;i<12;i++){const a=i*.5236-1.5708,on=i===((dial%12)+12)%12;cx.fillStyle=on?'#ffe066':'#7a5238';const s=on?9:6;cx.fillRect(q.dx+Math.cos(a)*q.dr*1.3-s/2,q.dy+Math.sin(a)*q.dr*1.3-s/2,s,s)}
+    tyDisc(q.dx,q.dy,q.dr,'#b9a3ff');cx.save();cx.translate(q.dx,q.dy);cx.rotate(dial*.5236);cx.fillStyle=TYO;cx.fillRect(-4,-q.dr*.9,8,q.dr*.6);cx.restore();
+    /* slider */
+    tyBox(q.lx-8,q.ly-7,q.lw+16,14,'#54455f');for(let i=0;i<7;i++){const x=q.lx+i*q.lw/6;cx.fillStyle=i<=sl?C[i%6]:'#7a5238';const h=6+i*2;cx.fillRect(x-4,q.ly-14-h,8,h)}
+    tyBox(q.lx+sl*q.lw/6-13,q.ly-19,26,38,'#ff5a3c');cx.fillStyle='#ffd1c2';cx.fillRect(q.lx+sl*q.lw/6-7,q.ly-3,14,2);cx.fillRect(q.lx+sl*q.lw/6-7,q.ly+3,14,2);
+    /* switches with lamps */
+    sw.forEach((on,i)=>{sa[i]+=((on?1:0)-sa[i])*(rm?1:Math.min(1,dt*22));const x=q.m+(i+.5)*q.w/3,h=q.wh,ww=Math.min(56,q.w/5);tyBox(x-ww/2-10,q.wy-h/2,ww*.72,h,'#2a2132');tyBox(x-ww/2-6,q.wy+h/2-4-h*.46-sa[i]*(h*.46),ww*.72-8,h*.46,on?C[i]:'#b9a9b8',2);
+      const lx=x+ww*.5,ly=q.wy;tyDisc(lx,ly,12,on?C[i]:'#54455f');if(on){cx.strokeStyle='#fff8e6';cx.lineWidth=3;for(let k=0;k<8;k++){const a=k*.7854;cx.beginPath();cx.moveTo(lx+Math.cos(a)*16,ly+Math.sin(a)*16);cx.lineTo(lx+Math.cos(a)*21,ly+Math.sin(a)*21);cx.stroke()}}tyText(on?'ON':'OFF',lx,ly+32,9,TYO)});
+    /* poppers: in or out */
+    po.forEach((d,i)=>{const x=q.m+(i+.5)*q.w/6,r=q.pr;if(d){tyDisc(x,q.py,r,'#7a5238');tyDisc(x,q.py+1,r*.72,C[i],2);cx.fillStyle='rgba(18,14,22,.45)';cx.beginPath();cx.arc(x,q.py+1,r*.72,0,7);cx.fill()}else{tyDisc(x,q.py+3,r,TYO);tyDisc(x,q.py-3,r,C[i]);cx.fillStyle='rgba(255,255,255,.7)';cx.fillRect(x-r*.45,q.py-3-r*.5,r*.4,r*.3)}})});
+  cv.onpointerdown=e=>{T.hold(e);const[x,y]=ptIn(e),p=parts(x,y);if(!p)return;const q=geo(),f={k:p[0],i:p[1],t:performance.now()};
+    if(f.k==='spin'){f.a=Math.atan2(y-q.sy,x-q.sx);f.v=0;f.mv=0;f.old=av}else if(f.k==='dial'){f.a=Math.atan2(y-q.dy,x-q.dx);f.sum=0;f.mv=0}
+    else if(f.k==='slide')slideTo(x);else if(f.k==='sw'){sw[f.i]^=1;click(sw[f.i]?880:440,9);T.say('SWITCH '+(f.i+1)+(sw[f.i]?' ON':' OFF'));if(sw.every(Boolean)){cheerT=1.3;if(!rm)sparks(W/2,q.wy,12,170)}}else if(f.k==='pop')pop1(f.i);
+    F.set(e.pointerId,f)};
+  function pop1(i){po[i]^=1;T.say('BUTTON '+(i+1)+(po[i]?' IN':' OUT'));click(po[i]?520+i*60:760+i*60,8);if(po.every(Boolean)||po.every(v=>!v)){const q=geo();if(!rm)sparks(W/2,q.py-20,14,190)}}
+  cv.onpointermove=e=>{const f=F.get(e.pointerId);if(!f)return;const[x,y]=ptIn(e),q=geo();
+    if(f.k==='slide')slideTo(x);
+    else if(f.k==='pop'){const p=parts(x,y);if(p&&p[0]==='pop'&&p[1]!==f.i){f.i=p[1];pop1(f.i)}}
+    else if(f.k==='spin'||f.k==='dial'){const s=f.k==='spin',a=Math.atan2(y-(s?q.sy:q.dy),x-(s?q.sx:q.dx));let d=a-f.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;f.a=a;f.mv+=Math.abs(d);
+      if(s){const t=performance.now(),h=Math.max(.008,(t-f.t)/1000);f.t=t;an+=d;f.v=f.v*.5+d/h*.5}else{f.sum+=d;while(Math.abs(f.sum)>.5236){const g=Math.sign(f.sum);f.sum-=g*.5236;turn(g)}}}};
+  const up=e=>{const f=F.get(e.pointerId);if(!f)return;F.delete(e.pointerId);
+    if(f.k==='spin'){if(f.mv<.08)av=(f.old||0)+(f.old<0?-9:9);else av=performance.now()-f.t>120?0:f.v;av=Math.max(-32,Math.min(32,av));if(av)click(600,10)}
+    else if(f.k==='dial'&&f.mv<.08)turn(1)};
+  cv.onpointerup=up;cv.onpointercancel=up;
+  keyHandler=e=>{const k=(e.key||'').toLowerCase(),i='123456'.indexOf(k),j='asd'.indexOf(k);
+    if((e.key===' '||e.key==='Enter')&&!(e.target&&e.target.closest&&e.target.closest('button'))){e.preventDefault();if(!e.repeat){av=Math.max(-32,Math.min(32,av+9));click(600,10);T.say('SPIN!')}}
+    else if(k==='arrowleft'||k==='arrowright'){e.preventDefault();slideN(sl+(k==='arrowleft'?-1:1))}
+    else if(k==='arrowup'||k==='arrowdown'){e.preventDefault();turn(k==='arrowup'?1:-1)}
+    else if(e.repeat||k.length!==1)return;
+    else if(i>=0)pop1(i);
+    else if(j>=0){sw[j]^=1;click(sw[j]?880:440,9);T.say('SWITCH '+(j+1)+(sw[j]?' ON':' OFF'))}};
+  T.say('KEYS: SPACE SPINS. 1 TO 6 POP. A, S AND D ARE SWITCHES. ARROWS MOVE THE SLIDER AND THE DIAL');
+  return T.ret;
 }
 
 /* ---------- Ripples (no score) ---------- */
@@ -9170,7 +9418,7 @@ function driftCard(c){
   let armT=0;const arm=e=>{if(e&&(e.target!==cr||e.animationName!=='coinrun'))return;clearTimeout(armT);armT=setTimeout(()=>{try{if(!document.hidden&&$('menu').classList.contains('on')&&save.sound)blip(1250,.05,'square',.04)}catch(e){}},15450)};
   cr.addEventListener('animationstart',arm);cr.addEventListener('animationiteration',arm);
 })();
-const GAMES={sling:zoom8(sling),squeeze:zoom8(squeeze),twins:zoom8(twins),trail:zoom8(trail),pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,hrderby:derby,golf,bowl,puck,wrap,talk,ripple,beat,dialup,sweep:snackSweep,clock:clockShop,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
+const GAMES={sling:zoom8(sling),squeeze:zoom8(squeeze),twins:zoom8(twins),trail:zoom8(trail),pop,odd,dash,snap,pairs,catch:catcher,flip,words,echo,aim,plane,boat,stack,reflex,rhythm,maze,paddle,lanes,hills,drift,meteor,rope,slide,lander,hungy,hoops,kick,derby,hrderby:derby,golf,bowl,puck,wrap,talk,fortune,squish,piano,fidget,ripple,beat,dialup,sweep:snackSweep,clock:clockShop,math:mountain,bee,qsum,qspell,driftroad:driftRoad};
 /* ---------- Arcade 10.0: driving, flying and throwing games ---------- */
 /* FIX-14, several fingers. Hold games hold while any finger is down. In drag games the first finger steers, and when it leaves, the next one takes the wheel.
    The game itself only ever hears of one finger: down when the first one comes, up when the last one goes. An up without a number lifts them all */
@@ -9207,7 +9455,7 @@ function field8(f,o,drag){F8=o.arcade?null:[1,0,0];const g=onField(f)(o);
   if(F8&&drag)['onpointerdown','onpointermove'].forEach(k=>{const h0=cv[k];cv[k]=e=>{const q=ptIn(e);h0({pointerId:e.pointerId,pointerType:e.pointerType,clientX:e.clientX-q[0]+(q[0]-F8[1])/F8[0],clientY:e.clientY-q[1]+(q[1]-F8[2])/F8[0]})}});
   return g}
 /* where the tones or the voice matter, the arcade song waits outside. It comes back when the round ends */
-['echo','talk'].forEach(id=>{const g0=GAMES[id];GAMES[id]=o=>{mus.hold=true;musicStop();return g0(o)}});
+['echo','talk','piano'].forEach(id=>{const g0=GAMES[id];GAMES[id]=o=>{mus.hold=true;musicStop();return g0(o)}});
 lkTrim();
 /* ---------- 10.0: the TICKET PARTY. With nothing left to buy, 1,000 tickets give about ten seconds of fireworks, confetti and a tune of our own ---------- */
 const PARTY=1000,PCOL=['#ffc23d','#3fd0c0','#ff5a3c','#9b7bff','#8af4ff'];
