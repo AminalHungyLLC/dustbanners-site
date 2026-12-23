@@ -1290,7 +1290,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
- {v:'10.1.1',date:'DEC 22, 2026',items:[
+ {v:'10.1.2',date:'DEC 22, 2026',lead:'RUN FOR THE WORLD BOARD',items:[
+   'AMINAL HUNGY has a world board! How many meters can you run? On dustbanners.com/arcade, tap SEND TO WORLD after a run',
+   'DRIFT TRACK: ROAD COURSE has a world board too',
+   'This page now opens with the newest notes showing']},
+ {v:'10.1.1',date:'DEC 22, 2026',lead:'BUBBLES WITHOUT A CLOCK',items:[
    'BUBBLE POP has no clock now! You get 5 hearts, and a bubble that floats away costs one',
    'It starts slow and speeds up little by little, so good rounds can last much longer',
    'It is a new game now, so its high scores start fresh',
@@ -3114,7 +3118,7 @@ const MODES=[
  {id:'ripple',name:'RIPPLES',tip:'No score. Tap and drag to make waves. Add confetti 32 bits at a time, up to 256. Air holes puff it loose when it piles up.',noscore:true,
   icon:'<svg viewBox="0 0 52 52" fill="none" stroke-width="3.5"><circle cx="26" cy="26" r="6" fill="#ff5a3c" stroke="none"/><circle cx="26" cy="26" r="13" stroke="#ff5a3c" opacity=".6"/><circle cx="26" cy="26" r="21" stroke="#3fd0c0" opacity=".5"/></svg>'}
 ];
-const ALT=[{id:'hrderby',lives:5,cardExtra:leagueCard,name:'HOME RUN DERBY',tip:'Just you and the pitcher. Swing when the ring closes. Send it over the fence!',hud:'SCORE',end:'DERBY POINTS',icon:''},{id:'driftroad',lives:5,name:'DRIFT TRACK: ROAD COURSE',cardExtra:driftCard,noworld:true,tip:'Winding road courses. No time limit. You have 5 lives and win one back every 3 laps. Hold the left half to steer left and the right half to steer right. Drift through the cone gates. A cone costs a life.',hud:'SCORE',end:'DRIFT POINTS',icon:''}];
+const ALT=[{id:'hrderby',lives:5,cardExtra:leagueCard,name:'HOME RUN DERBY',tip:'Just you and the pitcher. Swing when the ring closes. Send it over the fence!',hud:'SCORE',end:'DERBY POINTS',icon:''},{id:'driftroad',lives:5,name:'DRIFT TRACK: ROAD COURSE',cardExtra:driftCard,tip:'Winding road courses. No time limit. You have 5 lives and win one back every 3 laps. Hold the left half to steer left and the right half to steer right. Drift through the cone gates. A cone costs a life.',hud:'SCORE',end:'DRIFT POINTS',icon:''}];
 const ALL=[...RUNS,...MODES,...ALT];
 /* menu categories: every free-play game sits in one */
 const CATS=[
@@ -3127,7 +3131,7 @@ const CATS=[
  ['SPORTS',['hoops','kick','derby','golf','bowl','puck']],
  ['TOYS',['talk','fortune','squish','piano','fidget','ripple','wrap','beat','dialup']]];
 const MID=id=>ALL.find(x=>x.id===id);
-const fmt=(m,s)=>m.low?Number(s).toFixed(2)+'s':String(s);
+const fmt=(m,s)=>m.low?Number(s).toFixed(2)+'s':m.hungy?s+' M':String(s);
 
 /* world board (6.2): opt-in. Nothing leaves this device unless the player taps SEND TO WORLD.
    Only the game, 3 letters and the score are sent. No names, no emails. */
@@ -3142,7 +3146,8 @@ function wRude(raw){
   return cs.some(c=>WBLOCK.includes(c));
 }
 const wKey=m=>(gvOf(m.id)!=='1.0')?m.id+'@'+gvOf(m.id):m.id;
-const wOK=m=>!!m&&!m.noscore&&!m.hungy&&!m.daily&&!m.noworld;
+const wOK=m=>!!m&&!m.noscore&&!m.daily&&!m.noworld;
+const wBtn=(m,s)=>WORLD.on&&wOK(m)&&s>0?'<button class="alt wsend" id="wsend">SEND TO WORLD</button><div class="wmsg" id="wmsg" role="status"></div>':'';
 function wInit(){const n=String(save.name||'').toUpperCase();return /^[A-Z]{3}$/.test(n)&&!wRude(n)?n:''}
 function wFetch(path,opt){
   const ac=typeof AbortController==='function'?new AbortController():null;
@@ -3249,7 +3254,7 @@ function drawMenu(){try{drawStart();const a0=document.activeElement;if(!a0||a0==
 function drawScores(){
   const top=WORLD.on?'<div class="wintro">Tap WORLD on a game to see the top 100 players everywhere.</div>'
     :`<div class="wintro"><a class="wlink" id="wlink" href="${WORLD.page}" target="_blank" rel="noopener">WORLD BOARD</a><div>Opens dustbanners.com/arcade, where the world top 100 lives.</div></div>`;
-  $('scores').innerHTML=top+[...RUNS.filter(m=>!m.hungy),...MODES.filter(m=>!m.noscore),...ALT].map(m=>`<div class="board"><h3><span>${m.daily?'DAILY (TODAY)':m.name}</span>${WORLD.on&&wOK(m)?`<button class="wbtn" data-w="${m.id}" aria-label="WORLD top 100: ${esc(m.name)}">WORLD</button>`:''}</h3>${tableHTML(m)}</div>`).join('');
+  $('scores').innerHTML=top+[...RUNS,...MODES.filter(m=>!m.noscore),...ALT].map(m=>`<div class="board"><h3><span>${m.daily?'DAILY (TODAY)':m.name}</span>${WORLD.on&&wOK(m)?`<button class="wbtn" data-w="${m.id}" aria-label="WORLD top 100: ${esc(m.name)}">WORLD</button>`:''}</h3>${m.hungy?`<div class="empty">${esc(bestLine(m))}</div>`:tableHTML(m)}</div>`).join('');
   $('scores').querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>wView(MID(b.dataset.w))));
 }
 function drawNews(){
@@ -3258,9 +3263,9 @@ function drawNews(){
 }
 function newsHTML(){
   const body=r=>`<div class="vdate">${esc(r.date)}</div><ul>${r.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-  const fold=(id,name,one,inner,big)=>`<div class="board vbox vfold${big?' big':''}"><button type="button" class="vhead" aria-expanded="false" aria-controls="${id}"><span class="varr" aria-hidden="true"></span><span class="vname">${esc(name)}</span><span class="vone">${esc(one)}</span></button><div class="vbody" id="${id}" hidden>${inner}</div></div>`;
+  const fold=(id,name,one,inner,big,open)=>`<div class="board vbox vfold${big?' big':''}"><button type="button" class="vhead" aria-expanded="${open?'true':'false'}" aria-controls="${id}"><span class="varr" aria-hidden="true"></span><span class="vname">${esc(name)}</span><span class="vone">${esc(one)}</span></button><div class="vbody" id="${id}"${open?'':' hidden'}>${inner}</div></div>`;
   const r0=VERSIONS[0];
-  const cur=fold('vb-current','ARCADE '+r0.v+' CURRENT',r0.lead,body(r0),r0.big);
+  const cur=fold('vb-current','ARCADE '+r0.v+' CURRENT',r0.lead||'',body(r0),r0.big,true);
   const gv=fold('vb-games','GAME VERSIONS','Each game has its own number',`<ul>${[...RUNS,...MODES].map(m=>`<li>${esc(titleCase(m.name))} v${gvShow(m.id)}</li>`).join('')}</ul>`);
   const old=VERSIONS.slice(1).map((r,i)=>{const t=r.lead||(r.items&&r.items[0])||'';return fold('vb-'+i,'VERSION '+r.v,t.length>70?t.slice(0,71).replace(/[\s,.:;]*\s\S*$/,''):t,body(r),r.big)}).join('');
   return cur+gv+old;
@@ -4086,7 +4091,7 @@ function results(m,score,label,hl){
   if(le){n=le.n;rec=le.pb;if(hl===0){n+=10;rec=true}}
   if(rec)cheer=m.daily?'THE DAILY':m.name;
   c.innerHTML=`${rec?`<svg class="mini" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy')}</svg>`:''}<p>${esc(label)}</p><div class="score">${esc(fmt(m,score))}</div>${n?`<div class="earn">${TIX}+${n} TICKETS</div>`:''}${polHTML(m.id)}${tableHTML(m,hl)}
-   <div class="btns"><button class="go" id="again">PLAY AGAIN</button>${WORLD.on&&wOK(m)&&score>0?'<button class="alt wsend" id="wsend">SEND TO WORLD</button><div class="wmsg" id="wmsg" role="status"></div>':''}<button class="alt" id="other">OTHER GAMES</button></div>`;
+   <div class="btns"><button class="go" id="again">PLAY AGAIN</button>${wBtn(m,score)}<button class="alt" id="other">OTHER GAMES</button></div>`;
   if($('wsend'))$('wsend').addEventListener('click',()=>{if(!$('wsend').dataset.sent)wSend(m,score,$('wsend'),$('wmsg'))});
   $('again').addEventListener('click',()=>open(m.id));
   $('other').addEventListener('click',()=>{stopAll();show('menu')});
@@ -7590,7 +7595,8 @@ function startHungy(m){
           <p>${r.snacks} snack${r.snacks===1?'':'s'} eaten. ${r.tix} tickets grabbed, plus ${bonus} for distance.</p>
           <p>GUEST BOOK: ${guestCount()} OF ${HGUESTS.length}${r.met?' ('+r.met+' NEW!)':''}</p>${r.hol?'<p>'+esc(r.hol)+'</p>':''}
           <div class="earn">${TIX}+${earn} TICKETS</div>${polHTML('hungy')}
-          <div class="btns"><button class="go" id="again">RUN AGAIN</button><button class="alt" id="other">MENU</button></div>`;
+          <div class="btns"><button class="go" id="again">RUN AGAIN</button>${wBtn(m,r.dist)}<button class="alt" id="other">MENU</button></div>`;
+        if($('wsend'))$('wsend').addEventListener('click',()=>{if(!$('wsend').dataset.sent)wSend(m,r.dist,$('wsend'),$('wmsg'))});
         $('again').addEventListener('click',()=>{c.hidden=true;go()});
         $('other').addEventListener('click',()=>{stopAll();show('menu')});
         if(best&&r.dist>50)setTimeout(()=>bigCheer('BEST RUN!'),120);else jingle();
