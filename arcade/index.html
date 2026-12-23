@@ -1291,6 +1291,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'10.2.1',date:'DEC 22, 2026',lead:'HELLO, EARTH!',items:[
+   'MOON LANDER: you are on the moon, so now you see the Earth in the sky']},
  {v:'10.2',date:'DEC 22, 2026',lead:'EASIER STARTS',items:[
    'PUCK SHOT: you have teammates! Pass to the player with a star and they shoot for you. A second one joins after 6 goals',
    'HUNGY TWINS has two sliders, L and R, so your thumbs have room',
@@ -5361,6 +5363,11 @@ function slide(o){
 }
 
 /* ---------- Moon lander ---------- */
+/* 10.2.1: the Earth, seen from the moon: a small ball of pixels that turns slowly. g = land, w = cloud or snow, a dot = sea */
+const EARTHMAP=['wwwwwwwwwwwwwwwwwwwwwwww','..gggg.w...gg.ggggggww..','.gggggww..ggggggggggg...','..gggg....gg.ggggggg.g..','...gg.....gggg.ggggg....','ww..gg...ggggg..gg.g..ww','....gggg.ggggg...g.gg...','....ggggg.gggww.....g...','.w...ggg...gg.g..www.gg.','.....gg....gg.......ggg.','.....g..ww...........g..','wwwwwwwwwwwwwwwwwwwwwwww'];
+function earthAt(X,Y,t){const s=4,k=reduceMo()?0:Math.floor(t/700)%24;
+  for(let j=0;j<12;j++)for(let i=0;i<12;i++){const d=Math.hypot(i-5.5,j-5.5);if(d>6.1)continue;const c=EARTHMAP[j][(i+k)%24],dark=Math.hypot(i-3.5,j-3.5)>6.2;
+    cx.fillStyle=c==='g'?(dark?'#2a6e35':'#4fae54'):c==='w'?(dark?'#a9bccf':'#f4f8ff'):(dark?'#1c4699':'#2f7be0');cx.fillRect(X+(i-6)*s,Y+(j-6)*s,s,s)}}
 function lander(o){return field8(lander8,o)}
 function lander8(o){frame=onField(frame);setup=onField(setup);
   let score=0,count=0,round=0,y=0,vy=0,fuel=100,hold=false,state='fly',bits=[],msg='',msgT=0,started=false,flame=0;
@@ -5377,7 +5384,7 @@ function lander8(o){frame=onField(frame);setup=onField(setup);
         if(vy<=75){state='landed';round++;count++;const soft=vy<35,pts=20+Math.round(fuel/4)+(soft?20:0);score+=pts;msg=(soft?'SOFT ':'')+'LANDING +'+pts;msgT=1.2;jingle();buzz(12);o.tick({score,count});if(G.live)timers.push(setTimeout(setup,o.arcade?1100:climb(round,[0,1100,10,600],450)))}
         else{state='crash';msg='TOO FAST';msgT=1.2;for(let k=0;k<26;k++){const a=-Math.random()*Math.PI,v=60+Math.random()*220;bits.push({x:LX(),y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.9,c:k%2?'#b9a9b8':'#ff8a00'})}sadTone();buzz([30,60,30]);timers.push(setTimeout(()=>o.arcade?o.fail():o.done(),1000))}}}
     cx.clearRect(0,0,W,H);
-    cx.fillStyle='#f6ede4';cx.beginPath();cx.arc(W-50,50,22,0,7);cx.fill();cx.fillStyle='#d8cfc6';cx.fillRect(W-60,42,6,6);cx.fillRect(W-46,56,5,5);
+    earthAt(W-50,52,t);
     cx.fillStyle='#3a2f44';cx.fillRect(0,PADY(),W,H-PADY());cx.fillStyle='#3fd0c0';cx.fillRect(LX()-40,PADY()-4,80,6);
     if(state!=='crash'){const x=LX();cx.fillStyle='#b9a9b8';cx.fillRect(x-14,y-14,28,20);cx.fillStyle='#3fd0c0';cx.fillRect(x-6,y-10,12,8);
       cx.strokeStyle='#b9a9b8';cx.lineWidth=3;cx.beginPath();cx.moveTo(x-12,y+6);cx.lineTo(x-18,y+16);cx.moveTo(x+12,y+6);cx.lineTo(x+18,y+16);cx.stroke();
@@ -8965,7 +8972,7 @@ function bossWin(){
 const GAME_V={arcade:'1.1',twins:'1.1',squeeze:'1.1',hungy:'3.1',derby:'2.3',hrderby:'1.1',kick:'1.3',golf:'1.2',puck:'1.5',odd:'1.5',math:'1.0',bee:'1.0',drift:'2.3',driftroad:'2.3',snap:'1.3',aim:'1.1',rope:'1.3',hoops:'1.1',catch:'1.2',maze:'1.1',words:'1.1',pop:'1.2',stack:'1.3',reflex:'1.1',rhythm:'1.4',plane:'1.3',boat:'1.2',paddle:'1.1',lanes:'1.2',hills:'1.3',meteor:'1.2',lander:'1.2'};
 const gvOf=id=>GAME_V[id]||'1.0';
 /* 10.1.1: the third digit counts fixes. It is only shown: scores and world boards go by gvOf. A new number in GAME_V takes the game out of this list */
-const GAME_FIX={hungy:2,hoops:2,flip:2,clock:2,math:2,bee:2,aim:1,odd:1,pairs:1,catch:1,words:1,echo:1,reflex:1,maze:1,paddle:1,slide:1,derby:2,golf:1,bowl:1,wrap:1,beat:1,sweep:2,talk:2,piano:1,fidget:1,daily:1};
+const GAME_FIX={hungy:2,hoops:2,flip:2,clock:2,math:2,bee:2,aim:1,odd:1,pairs:1,catch:1,words:1,echo:1,reflex:1,maze:1,paddle:1,slide:1,derby:2,golf:1,bowl:1,wrap:1,beat:1,sweep:2,talk:2,lander:1,piano:1,fidget:1,daily:1};
 const gvShow=id=>gvOf(id)+(GAME_FIX[id]?'.'+GAME_FIX[id]:'');
 function verMigrate(){if(!save.ver||typeof save.ver!=='object')save.ver={};if(!save.verMsg||typeof save.verMsg!=='object')save.verMsg={};let ch=false;Object.keys(GAME_V).forEach(id=>{const v=GAME_V[id];if(v==='1.0')return;const pv=save.ver[id]||'1.0';if(pv===v)return;if(id==='hungy'&&pv==='3.0'){save.ver[id]=v;ch=true;return}let had=false;if(save.best[id]!=null){{const q=id+'@'+pv,b0=save.best[q];save.best[q]=b0==null?save.best[id]:Math.max(b0,save.best[id])}delete save.best[id];had=true}if(Array.isArray(save.hi[id])){if(save.hi[id].length){had=true;const q=id+'@'+pv,k0={};save.hi[q]=!(save.hi[q]||[]).length?save.hi[id]:[...(Array.isArray(save.hi[q])?save.hi[q]:[]),...save.hi[id]].filter(e=>{const k=JSON.stringify(e);return k0[k]?0:k0[k]=1}).sort((a,b)=>b.s-a.s).slice(0,5)}delete save.hi[id]}if(id==='hungy'){if(ST.hBest){ST['hBest@'+pv]=ST.hBest;ST.hBest=0;had=true}if(ST.hungyBest){ST['hungyBest@'+pv]=ST.hungyBest;ST.hungyBest=0;had=true}}if(id==='driftroad'&&ST.driftBest&&Object.keys(ST.driftBest).length){ST['driftBest@'+pv]=ST.driftBest;ST.driftBest={};ST.driftGhost={};had=true}save.ver[id]=v;if(had)save.verMsg[id]=1;ch=true});if(ch)store()}
 verMigrate();
