@@ -147,6 +147,7 @@ header:has(#hdtix:not([hidden])) #pause{display:none}
 .wbk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wbk .key{font-size:10px;line-height:1.4;padding:4px;color:var(--ink)}
 @media (max-width:479px){.talk{grid-template-columns:repeat(2,minmax(0,1fr))}.wt.wlong{font-size:8px}}
 @media (max-height:660px){.wbk{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wbk .key{font-size:9px;padding:2px}.wbsay{margin-bottom:6px}}
+@media (max-height:500px){.wbtop{position:static}}
 .stagebar.tylive{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 @media (max-width:559px){.talk{grid-template-columns:repeat(2,minmax(0,1fr))}.wt{font-size:9px;padding:6px 2px}}
 @media (max-width:339px){.wt{font-size:8px}}
@@ -1290,6 +1291,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'10.2',date:'DEC 22, 2026',lead:'EASIER STARTS',items:[
+   'PUCK SHOT: you have teammates! Pass to the player with a star and they shoot for you. A second one joins after 6 goals',
+   'HUNGY TWINS has two sliders, L and R, so your thumbs have room',
+   'Test players went through every game. These games now start easier and still get hard: HILL HOPPER, PAPER PLANE, BEAT TAP and HUNGY SQUEEZE',
+   'STACK UP speeds up more slowly, so you can build a taller tower',
+   'ARCADE RUN and DAILY CHALLENGE: every WORD SPIN stage can be finished now',
+   'The start cards of BASEBALL and SNACK SWEEPER tell you everything',
+   'WORD BOARD, SILLY PIANO and FIDGET BOARD work on a small phone held sideways',
+   'New high scores for ARCADE RUN, PUCK SHOT, HUNGY TWINS, STACK UP and the four easier games. Tickets, prizes and trophies stay']},
  {v:'10.1.2',date:'DEC 22, 2026',lead:'RUN FOR THE WORLD BOARD',items:[
    'AMINAL HUNGY has a world board! How many meters can you run? On dustbanners.com/arcade, tap SEND TO WORLD after a run',
    'DRIFT TRACK: ROAD COURSE has a world board too',
@@ -3089,13 +3099,13 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" fill="#2f9e55" stroke="#6b3a1f" stroke-width="4"/><circle cx="34" cy="16" r="5" fill="#0b0810"/><rect x="33" y="2" width="2" height="14" fill="#f6ede4"/><path d="M35 3 l10 3 -10 3z" fill="#ff3b3b"/><rect x="10" y="26" width="22" height="6" fill="#a26a33" stroke="#120e16" stroke-width="2"/><circle cx="18" cy="42" r="5" fill="#fff" stroke="#120e16" stroke-width="2.5"/></svg>'},
  {id:'bowl',name:'BOWLING',untimed:true,tip:'A full 10-frame game. Swipe up to roll, at an angle to curve.',hud:'SCORE',end:'FINAL BOWLING SCORE',
   icon:'<svg viewBox="0 0 52 52"><rect x="10" y="2" width="32" height="48" fill="#d9a066"/><g stroke="#120e16" stroke-width="2"><ellipse cx="20" cy="10" rx="4" ry="5" fill="#fff"/><ellipse cx="32" cy="10" rx="4" ry="5" fill="#fff"/><ellipse cx="26" cy="18" rx="4" ry="5" fill="#fff"/></g><circle cx="26" cy="40" r="8" fill="#7a5cff" stroke="#120e16" stroke-width="2.5"/></svg>'},
- {id:'puck',lives:5,grace:800,earn:5,name:'PUCK SHOT',tip:'5 lives. Earn bonus lives: 5 goals win one. Swipe to slide the puck past the defenders and the goalie into the net. The banana peel trips the goalie. The penguin steals your puck.',hud:'SCORE',end:'GOAL POINTS',
+ {id:'puck',lives:5,grace:800,earn:5,name:'PUCK SHOT',tip:'5 lives. Earn bonus lives: 5 goals win one. Swipe to slide the puck past the defenders and the goalie into the net. Or pass to a teammate with a star, who shoots for you. The banana peel trips the goalie. The penguin steals your puck.',hud:'SCORE',end:'GOAL POINTS',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" fill="#e9f5fb"/><path d="M14 14 V4 H38 V14" fill="none" stroke="#d33" stroke-width="3"/><rect x="0" y="25" width="52" height="3" fill="#d33"/><rect x="28" y="18" width="16" height="12" fill="#ff3b3b" stroke="#120e16" stroke-width="2"/><ellipse cx="18" cy="42" rx="8" ry="5" fill="#120e16" stroke="#7a8a9a" stroke-width="2"/></svg>'},
  {id:'sling',lives:5,grace:700,earn:10,more:1,name:'HUNGY SLING',tip:'Pull down, aim and let go. Your sticky arrows catch flying snacks. Watch the wind! The lucky star puts the wind to bed. The pigeon is not a snack.',hud:'SCORE',end:'SNACK POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="48" height="48" rx="5" fill="#294277"/><path d="M12 30 Q26 14 40 30" fill="none" stroke="#c98a4b" stroke-width="4"/><path d="M12 30 L26 40 L40 30" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="24.5" y="14" width="3" height="25" fill="#d9a066"/><rect x="20" y="9" width="12" height="6" fill="#ff5a3c" stroke="#120e16" stroke-width="1.5"/><rect x="17" y="35.2" width="17.6" height="15.4" fill="#120e16"/><rect x="17.88" y="33" width="4.4" height="4.4" fill="#ff8a00"/><rect x="29.32" y="33" width="4.4" height="4.4" fill="#ff8a00"/><rect x="18.32" y="36.52" width="14.96" height="12.76" fill="#3fd0c0"/><rect x="20.52" y="39.6" width="2.64" height="3.08" fill="#120e16"/><rect x="28.44" y="39.6" width="2.64" height="3.08" fill="#120e16"/><rect x="23.6" y="44" width="4.4" height="3.08" fill="#ff5a7a"/><circle cx="43" cy="10" r="6" fill="#ff6fc0" stroke="#120e16" stroke-width="2"/><circle cx="43" cy="10" r="2" fill="#294277"/></svg>'},
  {id:'squeeze',lives:5,grace:700,earn:12,more:1,name:'HUNGY SQUEEZE',tip:'Stretch and turn Aminal with two fingers to fit the hole. The gopher moves the hole. One finger works too: drag his belly to move him, drag anywhere else to stretch him.',hud:'SCORE',end:'SQUISH POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="48" height="48" fill="#b0503a"/><path d="M2 14h48M2 27h48M2 40h48" stroke="#7c3324" stroke-width="2"/><ellipse cx="26" cy="26" rx="12" ry="22" fill="#1b2348" stroke="#ffe066" stroke-width="3"/><g transform="translate(16 7) scale(.62 1.2)"><rect x="0" y="4" width="32" height="28" fill="#120e16"/><rect x="1.6" y="0" width="8" height="8" fill="#ff8a00"/><rect x="22.4" y="0" width="8" height="8" fill="#ff8a00"/><rect x="2.4" y="6.4" width="27.2" height="23.2" fill="#3fd0c0"/><rect x="6.4" y="12" width="4.8" height="5.6" fill="#120e16"/><rect x="20.8" y="12" width="4.8" height="5.6" fill="#120e16"/><rect x="12" y="20" width="8" height="5.6" fill="#ff5a7a"/></g></svg>'},
- {id:'twins',lives:5,grace:700,earn:25,more:1,name:'HUNGY TWINS',tip:'One Aminal for each thumb. Catch the snacks on both sides and dodge the stinky socks. The lucky star gives them big bites. One finger can hop from side to side.',hud:'SCORE',end:'TWIN POINTS',
+ {id:'twins',lives:5,grace:700,earn:25,more:1,name:'HUNGY TWINS',tip:'One Aminal for each thumb. Slide the L and the R at the bottom. Catch the snacks on both sides and dodge the stinky socks. The lucky star gives them big bites. One finger can hop from side to side.',hud:'SCORE',end:'TWIN POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="24" height="48" fill="#1d3a5c"/><rect x="26" y="2" width="24" height="48" fill="#6a3272"/><rect x="24.5" y="2" width="3" height="48" fill="#f6ede4"/><rect x="4" y="30.2" width="17.6" height="15.4" fill="#120e16"/><rect x="4.88" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="16.32" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="5.32" y="31.52" width="14.96" height="12.76" fill="#3fd0c0"/><rect x="7.52" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="15.44" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="10.6" y="39" width="4.4" height="3.08" fill="#ff5a7a"/><rect x="30.5" y="30.2" width="17.6" height="15.4" fill="#120e16"/><rect x="31.38" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="42.82" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="31.82" y="31.52" width="14.96" height="12.76" fill="#3fd0c0"/><rect x="34.02" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="41.94" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="37.1" y="39" width="4.4" height="3.08" fill="#ff5a7a"/><circle cx="13" cy="13" r="6" fill="#ff3b3b" stroke="#120e16" stroke-width="2"/><path d="M33 8h13l-6.500 12z" fill="#ff9d2e" stroke="#120e16" stroke-width="2"/></svg>'},
  {id:'trail',lives:5,grace:700,earn:20,more:1,name:'HUNGY TRAIL',tip:'Draw a line and Aminal walks it. Put many snacks on one line for more points. Go around the stinky socks. The lucky star makes the socks nap.',hud:'SCORE',end:'TRAIL POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="48" height="48" rx="5" fill="#266744"/><path d="M14 38 Q8 14 24 16 T42 12" fill="none" stroke="#120e16" stroke-width="7"/><path d="M14 38 Q8 14 24 16 T42 12" fill="none" stroke="#fff3c4" stroke-width="3.500"/><rect x="6" y="33.2" width="17.6" height="15.4" fill="#120e16"/><rect x="6.88" y="31" width="4.4" height="4.4" fill="#ff8a00"/><rect x="18.32" y="31" width="4.4" height="4.4" fill="#ff8a00"/><rect x="7.32" y="34.52" width="14.96" height="12.76" fill="#3fd0c0"/><rect x="9.52" y="37.6" width="2.64" height="3.08" fill="#120e16"/><rect x="17.44" y="37.6" width="2.64" height="3.08" fill="#120e16"/><rect x="12.6" y="42" width="4.4" height="3.08" fill="#ff5a7a"/><circle cx="42" cy="12" r="6" fill="#ff3b3b" stroke="#120e16" stroke-width="2"/><circle cx="24" cy="17" r="5" fill="#ffc23d" stroke="#120e16" stroke-width="2"/></svg>'},
@@ -4025,7 +4035,7 @@ const RULES={
  snap:['No limit','5. A miss gives a short safe moment. Earn bonus lives: every 8 hits wins one, up to 9','Points for each tap in the gold zone. The middle earns more','You miss the gold zone 5 times'],
  pairs:['No limit. Your time shows at the end','none','Your time. The lowest time wins','You match all 8 pairs'],
  catch:['No limit','5. Hearts give a life back, and so do gold stars. Bonus lives go up to 9','1 point for each star. Gold stars are worth 5','5 stars fall past your tray'],
- sweep:['No clock','3. Opening a sock costs one. Clearing a board wins one back, up to 3','1 point for each snack square. Clearing a board adds a bonus, and 10 more if you opened no socks','You run out of lives'],
+ sweep:['No clock','3. Opening a sock costs one. Clearing a board wins one back, up to 3','1 point for each snack square. Clearing a board adds a bonus, and 10 more if you opened no socks','You run out of lives. Later boards sometimes need a guess'],
  flip:['No clock. Your own time shows at the end, just for you','none','Points for each board you solve. Fewer taps earn more','You solve 5 boards'],
  words:['No time limit. Your time shows at the end. Finish faster for more stars','none','Points for each letter you spell. Stars add a bonus: 3 stars for a fast finish, 2 for a good one, 1 for finishing','You spell all 10 words'],
  echo:['No clock','1','1 point for each round you remember','You tap a wrong light'],
@@ -4054,7 +4064,7 @@ const RULES={
  squeeze:['No clock, but the walls come faster','5. 12 holes win one, then 24 more, then 36, up to 9','2 points for each hole, 3 for a perfect squish','You bonk into 5 walls'],
  twins:['No limit','5. 25 snacks win one, then 50 more, then 75, up to 9','1 point for each snack, and 1 more when both eat at the same time','5 times a snack hits the floor or somebody eats a sock'],
  trail:['No clock. The ring around a snack shows how long it waits','5. 20 snacks win one, then 40 more, then 60, up to 9','1 to 5 points for each snack. More snacks on your line means more points','5 times a bird takes a snack or you bump a sock'],
- puck:['No limit','5. Earn bonus lives: every 5 goals wins one, up to 9','Points for each goal. Corners score 3','5 shots are blocked, saved or stop short']};
+ puck:['No limit','5. Earn bonus lives: every 5 goals wins one, up to 9','2 points a goal, 3 in a corner. A teammate goal adds 1','5 shots are blocked, saved, wide, too short or taken by the penguin']};
 const rulesHTML=id=>{const r=RULES[id];if(!r)return '';return `<div class="rules" aria-label="Rules"><p><b>TIME:</b> ${esc(r[0])}</p><p><b>LIVES:</b> ${esc(r[1])}</p><p><b>SCORE:</b> ${esc(r[2])}</p><p><b>ENDS:</b> ${esc(r[3])}</p></div>`};
 function verNote(m){const f=save.verMsg&&save.verMsg[m.id];if(f){delete save.verMsg[m.id];store()}return f?'<p class="newrec">NEW VERSION, NEW RECORDS!</p>':''}
 ['rhythm','snap','stack','rope'].forEach(id=>{MID(id).cardExtra=bandCard});
@@ -4678,10 +4688,10 @@ function plane8(o){frame=onField(frame);
   const PX=()=>Math.max(60,W*.24),GROUND=26;
   py=H*.45;
   for(let i=0;i<5;i++)clouds.push({x:Math.random()*W,y:20+Math.random()*H*.5,s:.4+Math.random()*.6});
-  const speed=()=>o.arcade?Math.min(270,135+count*5+o.diff*10):climb(count,[0,120,6,135,18,180,35,240,60,310,100,400],520);let lastC=H*.45;
+  const speed=()=>o.arcade?Math.min(270,135+count*5+o.diff*10):climb(count,[0,95,4,108,10,140,18,180,35,240,60,310,100,400],520);let lastC=H*.45;
   const sGap=()=>o.arcade?Math.max(175,250-count*3):climb(count,[0,275,18,245,35,230,60,225,100,235]);
   function spawn(){
-    const gap=o.arcade?Math.max(118,196-count*3-o.diff*5):climb(count,[0,215,6,200,18,172,35,142,60,120,100,102],88),lo=40+gap/2,hi=H-GROUND-30-gap/2;
+    const gap=o.arcade?Math.max(118,196-count*3-o.diff*5):climb(count,[0,300,3,270,8,215,18,172,35,142,60,120,100,102],88),lo=40+gap/2,hi=H-GROUND-30-gap/2;
     /* how far a plane can climb or drop before the next gap, with room to spare */
     const T=Math.max(.2,(sGap()-66)/speed()),far=(ac,vm)=>T<vm/ac?ac*T*T/2:vm*vm/ac/2+vm*(T-vm/ac),k=o.arcade?1:climb(count,[0,.5,10,.6,35,.75,60,.85],.9),
       g0=Math.max(lo,Math.min(hi,lastC-gap*.25-far(760,280)*k)),g1=Math.min(hi,Math.max(lo,lastC+gap*.25+far(420,320)*k));
@@ -4863,9 +4873,9 @@ function boat8(o){frame=onField(frame);
 /* ---------- Stack up ---------- */
 function stack(o){
   let blocks=[],cur=null,score=0,count=0,cam=0,falling=[],over=false,msg='',msgT=0;
-  const BH=24,speed=()=>o.arcade?Math.min(430,150+count*9+o.diff*15)*Math.max(1,W/400):climb(count,[0,130,8,165,20,245,35,360,55,500,90,700],1100),
+  const BH=24,speed=()=>o.arcade?Math.min(430,150+count*9+o.diff*15)*Math.max(1,W/400):climb(count,[0,120,10,142,25,180,45,240,75,340,120,500,180,700],1100),
     /* how close counts as PERFECT: roomy at first, tight later */
-    PF=()=>o.arcade?5:climb(count,[0,11,10,10,25,8,45,6,80,4],3),hue=l=>`hsl(${(l*28+10)%360} 80% 60%)`;
+    PF=()=>o.arcade?5:climb(count,[0,12,15,11,35,9,60,7,100,5,150,4],3),hue=l=>`hsl(${(l*28+10)%360} 80% 60%)`;
   blocks.push({x:W*.2,w:W*.6});
   const reach=()=>Math.max(W*.3,(W-blocks[blocks.length-1].w)/2);
   /* the block is right over the tower on the beat, every time it comes by */
@@ -4954,7 +4964,7 @@ function rhythm(o){
     if(!i&&!bar){const a=pick(p.t);ph=[a,pick(p.t),a,pick(p.t)]}
     for(let j=0;j<2;j++)if(ph[bar][i+j]==='x'){const n={t:p.t+j*p.d/2,k:p.k+j,g:9,h:9},q=notes[notes.length-1];if(q){n.g=n.t-q.t;q.h=n.g}notes.push(n)}}});
   /* how close a tap has to be. Close notes share the time between them, and after 200 seconds the line slowly gets pickier */
-  const gap=n=>Math.min(n.g,n.h)*(o.arcade?1:climb(n.t,[0,1,200,1,420,.8],.7)),GOOD=n=>Math.min(.16,.5*gap(n)),PERF=n=>Math.min(.075,.3*gap(n)),st=()=>B.s();
+  const gap=n=>Math.min(n.g,n.h)*(o.arcade?1:climb(n.t,[0,1,200,1,420,.8],.7)),GOOD=n=>Math.min(o.arcade?.16:climb(n.t,[0,.26,15,.24,45,.16],.16),.5*gap(n)),PERF=n=>Math.min(.075,.3*gap(n)),st=()=>B.s();
   function judge(){
     const s=st()-bias;let best=null,bd=9;notes.forEach(n=>{if(!n.done){const d=Math.abs(s-n.t);if(d<bd){bd=d;best=n}}});
     if(!count&&(!best||s<best.t-.3))return;
@@ -5155,7 +5165,8 @@ function lanes8(o){frame=onField(frame);
 function hills(o){return field8(hills8,o)}
 function hills8(o){frame=onField(frame);
   let score=0,count=0,bonus=0,was=false,tip=false,hold=false,crashed=false,started=false,x=0,y=0,vy=0,v=90,ang=0,ground=true,air=0,bits=[],floats=[],nextFlag=700;
-  const HMIN=[0,60,1500,85,5000,140,11000,200,20000,270],G2=900,P=[rnd()*6,rnd()*6,rnd()*6],SX=()=>W*.3;
+  /* 10.2: gentle first hills: a lower top speed, and a crooked landing is forgiven */
+  const VMAX=[0,250,3000,300,8000,390,14000,460],LAND=[0,1.75,3000,1.5,8000,1.1,14000,.8],HMIN=[0,60,1500,85,5000,140,11000,200,20000,270],G2=900,P=[rnd()*6,rnd()*6,rnd()*6],SX=()=>W*.3;
   const gy=X=>{const a=o.arcade?Math.min(1,.45+X/9000+o.diff*.06):climb(X,[0,.3,2000,.4,7000,.62,15000,.92,26000,1.2],1.4);return H*.6+a*(55*Math.sin(X*.0105+P[0])+38*Math.sin(X*.0047+P[1])+16*Math.sin(X*.031+P[2]))+(X<200?(200-X)*0:0)};
   const slope=X=>Math.atan2(gy(X+4)-gy(X-4),8);
   y=gy(0);ang=slope(0);
@@ -5164,12 +5175,12 @@ function hills8(o){frame=onField(frame);
   function update(dt){
     if(ground||hold!==was){was=hold;tip=hold&&!ground}const sl=slope(x);
     if(ground){v+=(hold?240:-200)*dt-Math.sin(sl)*260*dt}else v+=(hold?60:-20)*dt;
-    v=Math.max(o.arcade?60:climb(x,HMIN,330),Math.min(460+o.diff*10,v));
+    v=Math.max(o.arcade?60:climb(x,HMIN,330),Math.min(o.arcade?460+o.diff*10:climb(x,VMAX,460),v));
     x+=v*dt;
     if(ground){const ny=gy(x),nvy=(ny-y)/dt;if((nvy-vy)/dt>G2*1.05&&nvy>vy){ground=false;vy+=G2*dt;y+=vy*dt;air=0}else{y=ny;vy=nvy;ang=slope(x)}}
     else{vy+=G2*dt;y+=vy*dt;air+=dt;ang+=(tip?-2.4:1.5)*dt;
       if(y>=gy(x)){const d=Math.abs(Math.atan2(Math.sin(ang-slope(x)),Math.cos(ang-slope(x))));
-        if(d>.8){y=gy(x);crash();return}
+        if(d>(o.arcade?.8:climb(x,LAND,.8))){y=gy(x);crash();return}
         ground=true;y=gy(x);ang=slope(x);vy=0;if(air>.5){const b=Math.round(air*10)*(d<.25?2:1);bonus+=b;floats.push({txt:(d<.25?'CLEAN ':'')+'AIR +'+b,life:1,y:0});blip(d<.25?1100:800,.08)}}}
     if(x>=nextFlag){nextFlag+=700;count++;bonus+=25;floats.push({txt:'FLAG +25',life:1,y:0});blip(990,.06);buzz(8)}
     const sc=Math.floor(x/20)+bonus;if(sc!==score||count){if(sc!==score){score=sc;o.tick({score,count})}}
@@ -5628,7 +5639,7 @@ const LG_COST=[0,0,100,200,300,450];
 const PCTL={FB:.08,SI:.1,CH:.1,SL:.11,CU:.12,KN:.16};
 function lgSlots(){let t=0;try{t=Math.max(trTier('derby')|0,save.trophy.t.derby|0)}catch(e){}return Math.max(2,Math.min(6,Math.max(ST.lgSlots|0,2+Math.max(0,t-1))))}
 function lgTeam(){return ST.lgTeam==='WARDENS'?'WARDENS':'RAIDERS'}
-const LG_RULES_LEAGUE=['No limit. 3 innings, 3 to 4 minutes','none. Each team gets 3 outs an inning','10 points a run. A win adds 20','After 3 innings. A tie keeps going'];
+const LG_RULES_LEAGUE=['No limit. 3 innings, 3 to 4 minutes','none. Each team gets 3 outs an inning','10 points a run. A win adds 20','After 3 innings. A tie: up to 5 innings'];
 const LG_RULES_DERBY=['No limit','5','Home runs score 10 and hits score 2','You miss 5 pitches'];
 function leagueCard(c){
   const box=document.createElement('div');box.className='lgopt';
@@ -6116,7 +6127,7 @@ function puck(o){
   const PRAD=11,GY=40,/* a wide net at first */GW=()=>o.arcade?Math.min(120,W*.34):Math.min(W*.44,climb(count,[0,165,6,150,16,124,30,112],100)),HX=()=>W/2,HY=()=>H-60;
   /* defenders move on side-to-side, up-and-down and diagonal paths; each one is a single smooth sine so nothing jumps */
   function setDefs(){
-    const lv=o.arcade?count+o.diff:climb(count,[0,0,5,1.2,10,3,16,5.5,24,9.5,36,16]),rows=lv<2?1:lv<5?2:3,extra=lv>=9?1:0;
+    const lv=o.arcade?count+o.diff:climb(count,[0,0,6,1.1,12,2.7,20,4.6,32,8,50,16]),rows=lv<2?1:lv<5?2:3,extra=lv>=9?1:0;
     const sp=o.arcade?Math.min(300,66+lv*18):climb(lv,[0,42,2,85,5,150,10,240,16,340],460),w=o.arcade?Math.min(64,44+lv*1.8):climb(lv,[0,38,3,46,9,58,16,66],72),modes=lv<3?['h']:lv<6?['h','v']:['h','v','d'];
     /* 7.7: every line keeps its own row, all lines step up and back together, and two defenders in one line each keep to their own half.
        So nobody skates through a teammate, and nobody stands in the goalie's crease */
@@ -6148,8 +6159,17 @@ function puck(o){
     if(pen){pen.x+=pen.d*(pen.got?230:Math.min(120,46+count*3.5))*dt;if(pen.x<-40||pen.x>W+40){pen=null;penWait=Math.max(1,4.5-count*.25)}}
     else if(count>=3){penWait-=dt;if(penWait<=0){const d=Math.random()<.5?1:-1;pen={x:d>0?-36:W+36,y:HY()-62,d,got:false}}}
   }
+  /* 10.2: teammates wait on the wings, past the defenders. A puck that reaches one is held until there is a way past the goalie, 2.4 seconds at most, and then shot. One at first, two from six goals on. They change sides after each goal */
+  const mateY=()=>Math.max(H*.3,GY+76)-36,mates=()=>{const s=count%2?-1:1,a=[{s}];if(count>=6)a.push({s:-s});a.forEach(m=>{m.x=W/2+m.s*Math.min(W/2-34,GW()*.3+(mateY()-63)*3);m.y=mateY()+Math.sin(el*1.7+m.s)*7});return a};
+  /* how much room a shot from here to tx has beside the goalie */
+  const room=(x,y,tx)=>{if(!gk||slip)return 99;let c=99;for(let i=0;i<=12;i++){const q=i/12,X=x+(tx-x)*q,Y=y+(GY-y)*q;if(Math.abs(Y-gk.y)<11+PRAD)c=Math.min(c,Math.abs(X-gk.x)-gk.w/2-PRAD)}return c};
+  function mateHas(dt){
+    if(!pk.mate)return false;const m=mates().find(m=>m.s===pk.mate)||mates()[0];pk.held+=dt;pk.x=m.x-m.s*15;pk.y=m.y-12;
+    if(pk.held<.35)return true;const half=GW()/2,e=Math.max(6,half-32);let best=0,c=-1e9;for(let i=-2;i<=2;i++){const tx=W/2+e*i/2,r=room(pk.x,pk.y,tx);if(r>c+.5){c=r;best=tx}}
+    if(c<15&&pk.held<2.4)return true;const dx=best-pk.x,dy=GY-pk.y,l=Math.hypot(dx,dy);pk.vx=dx/l*900;pk.vy=dy/l*900;pk.mate=0;pk.ast=true;blip(520,.05,'square',.05);buzz(6);return true}
   function meet77(){
     if(pk.blocked)return;
+    if(!pk.ast&&pk.vy<0){const m=mates().find(m=>near77(pk.x,pk.y,m.x,m.y,PRAD+21));if(m){pk.mate=m.s;pk.held=0;msg='NICE PASS!';msgT=.7;blip(760,.06);buzz(8);return}}
     if(peel&&!peel.go&&near77(pk.x,pk.y,peel.x,peel.y,PRAD+17)){peel.go=true;blip(700,.05)}
     if(pen&&!pen.got&&pk.vy<0&&near77(pk.x,pk.y,pen.x,pen.y,PRAD+13)){pen.got=true;pk.done=true;pk.took=true;msg='HEY! PENGUIN!';msgT=1;blip(210,.14,'triangle',.07);buzz([15,30,15]);o.miss&&o.miss();end()}
   }
@@ -6157,16 +6177,16 @@ function puck(o){
     const dt=Math.min(.033,(t-(frame.l||t))/1000);frame.l=t;el+=dt;
     if(G.live){
       bobP+=bobW*dt;defs.forEach(d=>{d.ph+=d.om*dt;d.x=d.cx+d.ax*Math.sin(d.ph);d.y=d.cy+bobA*Math.sin(bobP)});
-      if(gk){const half=GW()/2-gk.w/2,pat=W/2+Math.sin(el*1.4)*half*.7,tgt=pk&&!pk.done?pat+(Math.max(W/2-half,Math.min(W/2+half,pk.x))-pat)*gk.k:pat,dx=tgt-gk.x;gk.x+=Math.sign(dx)*Math.min(Math.abs(dx),gk.sp*dt)}}
+      if(gk){const half=GW()/2-gk.w/2,pat=W/2+Math.sin(el*1.4)*half*.7,tgt=pk&&!pk.done&&!pk.mate?pat+(Math.max(W/2-half,Math.min(W/2+half,pk.x))-pat)*gk.k:pat,dx=tgt-gk.x;gk.x+=Math.sign(dx)*Math.min(Math.abs(dx),gk.sp*dt)}}
     if(G.live)guests77(dt);
     if(pk&&pk.blocked&&!pk.done&&(pk.bt=(pk.bt||0)+dt)>=.8){if(slip>0)slip--;pk=null}
-    if(pk&&!pk.done){for(let s=0;s<3;s++){if(G.live)meet77();if(pk.done)break;const h=dt/3;pk.x+=pk.vx*h;pk.y+=pk.vy*h;const f=Math.exp(-.45*h);pk.vx*=f;pk.vy*=f;
+    if(pk&&!pk.done&&!mateHas(dt)){for(let s=0;s<3;s++){if(G.live)meet77();if(pk.done||pk.mate)break;const h=dt/3;pk.x+=pk.vx*h;pk.y+=pk.vy*h;const f=Math.exp(-.45*h);pk.vx*=f;pk.vy*=f;
       if(pk.x<PRAD){pk.x=PRAD;pk.vx=Math.abs(pk.vx)*.8;blip(240,.03)}if(pk.x>W-PRAD){pk.x=W-PRAD;pk.vx=-Math.abs(pk.vx)*.8;blip(240,.03)}
       if(pk.y>H-PRAD){pk.y=H-PRAD;pk.vy=-Math.abs(pk.vy)*.6}
       if(!pk.blocked){for(const d of defs){if(Math.abs(pk.x-d.x)<d.w/2+PRAD&&Math.abs(pk.y-d.y)<12+PRAD&&pk.vy<0){block('BLOCKED');break}}}
       if(!pk.blocked&&gk&&!slip&&pk.vy<0&&Math.abs(pk.x-gk.x)<gk.w/2+PRAD&&Math.abs(pk.y-gk.y)<10+PRAD)block('SAVED');
       if(pk.y<GY+PRAD){const half=GW()/2;
-        if(Math.abs(pk.x-W/2)<half-PRAD*.6&&G.live&&!pk.blocked){pk.done=true;count++;const top=Math.abs(pk.x-W/2)>half-28,pts=top?3:2;score+=pts;msg=top?'CORNER +3':'GOAL +2';msgT=.9;if(defs.length>=3){ST.puckSnipe=(ST.puckSnipe|0)+1;msg='SNIPER! +'+pts}jingle();buzz(12);if(top||defs.length>=3)FXJ.great(top?'CORNER!':'SNIPER!');o.tick({score,count});setDefs();end();break}
+        if(Math.abs(pk.x-W/2)<half-PRAD*.6&&G.live&&!pk.blocked){pk.done=true;count++;const top=Math.abs(pk.x-W/2)>half-28,pts=(top?3:2)+(pk.ast?1:0);score+=pts;msg=top?'CORNER +'+pts:'GOAL +'+pts;msgT=.9;if(defs.length>=3){ST.puckSnipe=(ST.puckSnipe|0)+1;msg='SNIPER! +'+pts}if(pk.ast)msg='TEAM GOAL! +'+pts;jingle();buzz(12);if(top||defs.length>=3)FXJ.great(top?'CORNER!':'SNIPER!');o.tick({score,count});setDefs();end();break}
         pk.y=GY+PRAD;pk.vy=Math.abs(pk.vy)*.7;blip(220,.04);if(!pk.blocked){pk.wide=1;if(G.live&&!puckBack(pk,half,GY,PRAD)){pk.done=true;msg='WIDE';msgT=.6;o.miss&&o.miss();end();break}}}}
       if(pk&&!pk.done&&Math.hypot(pk.vx,pk.vy)<30){pk.done=true;if(!pk.blocked&&G.live){msg=pk.wide?'WIDE':'SHORT';msgT=.5;o.miss&&o.miss()}end()}}
     cx.clearRect(0,0,W,H);
@@ -6180,14 +6200,16 @@ function puck(o){
     if(gk&&slip){box(gk.x-16,gk.y-6,20,14,'#ffc23d');disc(gk.x+12,gk.y+1,7,'#f6d6b0',OUT,2);box(gk.x-22,gk.y+8,16,4,'#8c5426',OUT,2);for(let i=0;i<3;i++){const a=el*5+i*2.1;disc(gk.x+12+Math.cos(a)*13,gk.y-9+Math.sin(a)*4,3,'#ffe066',OUT,1.5)}}
     else if(gk){box(gk.x-gk.w/2,gk.y-4,gk.w,10,'#8c5426');box(gk.x-9,gk.y-12,18,16,'#ffc23d');disc(gk.x,gk.y-16,7,'#f6d6b0',OUT,2)}
     if(peel){pix('banana',peel.x,peel.y,2.5,false);if(!peel.go)tag77(true,peel.x+20,peel.y-8)}
+    /* teammates: blue, a round badge, the stick up toward the goal */
+    mates().forEach(m=>{box(m.x-m.s*4-17,m.y-17,34,8,'#8c5426');box(m.x-11,m.y-8,22,20,'#2a6bd8');disc(m.x,m.y+3,5,'#fff',OUT,1.5);disc(m.x,m.y-13,8,'#f6d6b0',OUT,2);if(!pk)tag77(true,m.x-m.s*24,m.y+6)});
     /* they face the shooter, stick out in front */
     defs.forEach(d=>{box(d.x-11,d.y-8,22,20,'#ff3b3b');cx.fillStyle='#fff';cx.fillRect(d.x-11,d.y,22,4);disc(d.x,d.y-13,8,'#f6d6b0',OUT,2);cx.fillStyle=OUT;cx.fillRect(d.x-4,d.y-14,2,3);cx.fillRect(d.x+2,d.y-14,2,3);box(d.x-d.w/2,d.y+11,d.w,9,'#8c5426')});
-    drawAminal(HX()+20,HY()-22,2.2,msgT>0&&/GOAL|CORNER|SNIPER/.test(msg)?'happy':'');
+    drawAminal(HX()+20,HY()-22,2.2,msgT>0&&/GOAL|CORNER|SNIPER|PASS/.test(msg)?'happy':'');
     if(pen){const w=Math.sin(el*(pen.got?22:9));pix('penguin',pen.x,pen.y-3+w*1.5,3,pen.d<0);if(pen.got)disc(pen.x+pen.d*20,pen.y+12,PRAD,ballC('#120e16'),'#7a8a9a',2.5);tag77(false,pen.x,pen.y-30)}
     const hid=pk&&pk.took;if(!hid){const px=pk?pk.x:HX(),py=pk?pk.y:HY();cx.fillStyle='rgba(18,14,22,.25)';cx.beginPath();cx.ellipse(px+2,py+4,PRAD,PRAD*.6,0,0,7);cx.fill();disc(px,py,PRAD,ballC('#120e16'),'#7a8a9a',2.5);cx.fillStyle='#3a3f48';cx.fillRect(px-PRAD*.6,py-2,PRAD*1.2,3)}
     const d=drag();if(d&&!pk&&d.y-d.y0<-24){const len=Math.hypot(d.x-d.x0,d.y-d.y0),ux=(d.x-d.x0)/len,uy=(d.y-d.y0)/len;cx.fillStyle='#2a6bd8';for(let i=1;i<9;i++){cx.globalAlpha=1-i/10;cx.fillRect(HX()+ux*i*22-3,HY()+uy*i*22-3,6,6)}cx.globalAlpha=1}
     sportText(msg,msgT,H*.62);if(msgT>0)msgT-=dt;
-    if(G.live&&!shots)hint(['SWIPE TO SHOOT','PAST THE','DEFENDERS'],H*.6);
+    if(G.live&&!shots)hint(['SWIPE TO SHOOT','OR PASS TO','THE STAR TEAMMATE'],H*.6);
     raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);
@@ -7370,7 +7392,7 @@ function squeeze(o){
   let score=0,count=0,el=0,started=false,msg='',msgT=0,mood='',moodT=0,rest=.3,wall=null,past=null,slip=0,starNext=6,flat=0,last={L:R0,a:0,x:0,y:0};
   const A={x:0,y:0,L:R0,a:PI/2},Q={x:0,y:0,L:R0,a:PI/2};
   const CX=()=>W/2,CY=()=>H*.5,MX=()=>Math.max(20,Math.min(92,W/2-104)),MY=()=>Math.max(16,Math.min(80,H/2-138));
-  const time=()=>climb(count,[0,4.8,2,4.2,7,3.1,16,2.2,31,1.55,52,1.2,85,1],.85),tol0=()=>climb(count,[0,24,5,19,16,13,38,9,80,6],5);
+  const time=()=>climb(count,[0,6.5,2,5.2,7,3.1,16,2.2,31,1.55,52,1.2,85,1],.85),tol0=()=>climb(count,[0,44,2,34,7,18,16,13,38,9,80,6],5);
   const half=a=>{a%=PI;return a<0?a+PI:a},adif=(a,b)=>{const q=Math.abs(half(a)-half(b));return Math.min(q,PI-q)};
   /* does shape s (an oval) sit inside hole h, grown by m pixels? Checked all the way round the edge */
   function fits(s,h,m){const c=Math.cos(s.a),n=Math.sin(s.a),hc=Math.cos(h.a),hn=Math.sin(h.a),sl=s.L/2,st=thick(s.L)/2,hl=h.L/2+m,ht=thick(h.L)/2+m;
@@ -7460,7 +7482,8 @@ function squeeze(o){
 /* ---------- HUNGY TWINS: one Aminal for each thumb. Both catch snacks, both dodge socks ---------- */
 function twins(o){
   let score=0,count=0,el=0,started=false,it=[],toNext=.5,side=0,msg='',msgT=0,big=0,starNext=14,lastCatch=[-9,-9],bits=[];
-  const M=30,lo=i=>i*W/2+M,hi=i=>(i+1)*W/2-M,TY=()=>H-86;
+  const M=30,lo=i=>i*W/2+M,hi=i=>(i+1)*W/2-M,/* 10.2: two sliders in the outer corners keep the thumbs apart. A low, wide screen has no room for them and needs none */PAD=()=>H>=360?66:0,TY=()=>H-86-PAD(),
+    SL=()=>Math.min(150,W*.25),sx0=i=>i?W-30-SL():30,sOf=(i,x)=>sx0(i)+Math.max(0,Math.min(1,(x-lo(i))/(hi(i)-lo(i))))*SL(),xOf=(i,s)=>lo(i)+Math.max(0,Math.min(1,(s-sx0(i))/SL()))*(hi(i)-lo(i));
   const tw=[0,1].map(i=>({x:W*(.25+.5*i),tx:W*(.25+.5*i),mood:'',mt:0})),own=[{x:W*.25,t:-9},{x:W*.75,t:-9}];
   const vy=()=>climb(count,[0,115,6,140,16,200,38,285,72,380,121,470,200,570,450,700],760),gap=()=>climb(count,[0,1.5,6,1.2,16,.85,38,.58,72,.42,121,.32,200,.26,450,.2],.19);
   const pair=()=>climb(count,[0,0,13,0,22,.16,61,.4],.42),sockP=()=>climb(count,[0,0,5,0,8,.12,28,.22,66,.3],.32);
@@ -7477,8 +7500,8 @@ function twins(o){
     if(count>=9&&p>1-sockP()){drop(side,'sock');side=1-side;return gap()*.8}
     drop(side,'snack');side=rnd()<(count<8?1:.8)?1-side:side;return gap()}
   const P=new Map();
-  function put(e,i){tw[i].tx=Math.max(lo(i)-6,Math.min(hi(i)+6,pt8(e)[0]))}
-  cv.onpointerdown=zoom8(e=>{if(!G.live)return;started=true;if(e.isPrimary)P.clear();const i=pt8(e)[0]<W/2?0:1;P.set(e.pointerId,i);put(e,i);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  function put(e,q){const i=q.i,x=pt8(e)[0];tw[i].tx=q.s?xOf(i,x):Math.max(lo(i)-6,Math.min(hi(i)+6,x))}
+  cv.onpointerdown=zoom8(e=>{if(!G.live)return;started=true;if(e.isPrimary)P.clear();const p=pt8(e),q={i:p[0]<W/2?0:1,s:PAD()>0&&p[1]>TY()+34};P.set(e.pointerId,q);put(e,q);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
   cv.onpointermove=zoom8(e=>{if(P.has(e.pointerId))put(e,P.get(e.pointerId))});
   cv.onpointerup=cv.onpointercancel=zoom8(e=>{P.delete(e.pointerId)});
   const frame=zoom8(t=>{
@@ -7496,7 +7519,7 @@ function twins(o){
           score+=pts;nomNom();for(let k=0;k<5;k++)bits.push({x:q.x,y:ty-10,vx:(Math.random()-.5)*160,vy:-60-Math.random()*90,l:.4});o.tick({score,count});if(!G.live)break;continue}
         if(q.y>ty+44){it.splice(it.indexOf(q),1);if(q.k==='snack'){a.mood='oops';a.mt=.7;msg='STILL HUNGRY!';msgT=.8;o.miss&&o.miss();if(!G.live)break}}}}
     /* two rooms: left is blue with stripes, right is plum with dots, and a fence between */
-    bg8('twins',(c,W,H)=>{const f=(q,x,y,w,h)=>{c.fillStyle=q;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))},ty=H-86;
+    bg8('twins',(c,W,H)=>{const f=(q,x,y,w,h)=>{c.fillStyle=q;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))},ty=H-86-(H>=360?66:0);
       f('#1d3a5c',0,0,W/2,H);f('#4a2350',W/2,0,W/2,H);for(let x=0;x<W/2;x+=32)f('#234468',x,0,14,H);for(let y=10,r=0;y<H;y+=36,r++)for(let x=W/2+14;x<W;x+=36)f('#572c5e',x+(r%2)*18,y,8,8);
       f('#0e1d30',0,ty+32,W/2,H);f('#26102b',W/2,ty+32,W/2,H);f(OUT,W/2-6,0,12,H);f('#f6ede4',W/2-3,0,6,H);for(let y=8;y<H;y+=24)f('#b9a9b8',W/2-3,y,6,4)});
     for(const q of it){if(q.k==='sock')sockAt(q.x,q.y,1,el);else if(q.k==='star')starAt(q.x,q.y,18);else snk(q.s,q.x,q.y,1)}
@@ -7504,10 +7527,15 @@ function twins(o){
       if(big>0){cx.fillStyle='rgba(255,224,102,.3)';cx.fillRect(a.x-60,ty-30,120,60)}
       amAt(a.x,ty+4,3.2,md);
       /* the thumb pad: an L or an R with arrows, so each thumb knows its Aminal */
-      const y=H-22;cx.textAlign='center';cx.font="12px 'Press Start 2P', monospace";cx.fillStyle='#fff3c4';cx.fillText(i?'< R >':'< L >',a.x,y+6)});
+      const y=H-22;cx.textAlign='center';cx.font="12px 'Press Start 2P', monospace";
+      if(!PAD()){cx.fillStyle='#fff3c4';cx.fillText(i?'< R >':'< L >',a.x,y+6);return}
+      /* the slider: a groove with an arrow at each end, and a big knob with L or R */
+      const x0=sx0(i),w=SL(),Y=H-46,k=sOf(i,a.tx),on=[...P.values()].some(q=>q.i===i);cx.fillStyle='#120e16';cx.fillRect(x0-18,Y-12,w+36,24);cx.fillStyle='#fff3c4';cx.fillRect(x0-16,Y-10,w+32,20);cx.fillStyle='#3a2f44';cx.fillRect(x0-14,Y-8,w+28,16);
+      cx.fillStyle='#b9a9b8';for(let j=0;j<=4;j++)cx.fillRect(x0+w*j/4-1,Y-4,2,8);
+      box(k-22,Y-26,44,52,on?'#ffe066':'#ffc23d');cx.fillStyle='#120e16';cx.font="16px 'Press Start 2P', monospace";cx.fillText(i?'R':'L',k+1,Y+3);cx.fillRect(k-12,Y+12,24,3);cx.fillRect(k-12,Y+18,24,3)});
     bits=bits.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt;cx.fillStyle='#ffe066';cx.fillRect(p.x,p.y,4,4);return p.l>0});
     if(msgT>0){sportText2(msg,msgT,H*.4,14);msgT-=dt}
-    if(G.live&&!started){cx.fillStyle='rgba(18,14,22,.86)';cx.fillRect(0,H*.42-22,W,54);hint(['ONE THUMB ON EACH','SIDE. FEED THEM BOTH!'],H*.42)}
+    if(G.live&&!started){cx.fillStyle='rgba(18,14,22,.86)';cx.fillRect(0,H*.42-22,W,54);hint(PAD()?['A THUMB ON L AND ON R.','FEED THEM BOTH!']:['ONE THUMB ON EACH','SIDE. FEED THEM BOTH!'],H*.42)}
     raf=requestAnimationFrame(frame);
   });
   raf=requestAnimationFrame(frame);
@@ -8271,7 +8299,7 @@ function pianoHit(k){
 }
 function piano(){
   const T=tyKit(),rm=reduceMo(),F=new Map(),dn=PIANO.map(()=>0),fly=[];let told=false,joy=0,lean=0,n=0;const kb=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
-  const geo=()=>{const m=6,kw=(W-m*2)/8,top=Math.max(150,H*.44);return {m,kw,top,h:H-top-10,bh:(H-top-10)*.56,bw:Math.max(30,kw*.72)}};
+  const geo=()=>{const m=6,kw=(W-m*2)/8,top=Math.max(Math.min(150,H*.4),H*.44);return {m,kw,top,h:H-top-10,bh:(H-top-10)*.56,bw:Math.max(30,kw*.72)}};
   const amw=q=>Math.max(4,Math.min(q.top*.5,W*.34)/16)*16;
   const rect=i=>{const q=geo(),b=PIANO[i][3];return b==null?[q.m+i*q.kw+1.5,q.top,q.kw-3,q.h]:[q.m+(b+1)*q.kw-q.bw/2,q.top,q.bw,q.bh]};
   const find=(x,y)=>{for(let i=12;i>=0;i--){const r=rect(i);if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3])return i}return -1};
@@ -8307,7 +8335,7 @@ function fidget(){
   let an=0,av=0,dial=0,sl=2,fast=0,cheerT=0,ticks=0,still=0;
   const click=(f,ms=6)=>{blip(f,.03,'square',.05);buzz(ms);T.hit()};
   const geo=()=>{const m=12,w=W-m*2,u=H-m*2,r=Math.min(w*.25,u*.162);return {m,w,sx:m+w*.31,sy:m+u*.2,r,dx:m+w*.8,dy:m+u*.2,dr:Math.min(w*.15,u*.12),ly:m+u*.47,lx:m+w*.1,lw:w*.8,wy:m+u*.655,wh:u*.12,py:m+u*.89,pr:Math.min(w/14,u*.06)}};
-  const parts=(x,y)=>{const q=geo();if(Math.hypot(x-q.sx,y-q.sy)<q.r*1.25)return ['spin'];if(Math.hypot(x-q.dx,y-q.dy)<q.dr*1.5)return ['dial'];if(Math.abs(y-q.ly)<34)return ['slide'];
+  const parts=(x,y)=>{const q=geo();if(Math.hypot(x-q.sx,y-q.sy)<q.r*1.25)return ['spin'];if(Math.hypot(x-q.dx,y-q.dy)<q.dr*1.5)return ['dial'];if(Math.abs(y-q.ly)<Math.min(34,(q.wy-q.wh*.6-q.ly)))return ['slide'];
     if(Math.abs(y-q.wy)<q.wh*.75){const i=Math.floor((x-q.m)/(q.w/3));if(i>=0&&i<3)return ['sw',i]}
     if(Math.abs(y-q.py)<q.pr*1.7){const i=Math.floor((x-q.m)/(q.w/6));if(i>=0&&i<6)return ['pop',i]}return null};
   const slideTo=x=>{const q=geo(),n=Math.max(0,Math.min(6,Math.round((x-q.lx)/q.lw*6)));slideN(n)};
@@ -8934,10 +8962,10 @@ function bossWin(){
   d.innerHTML=`<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('happy')}</svg><svg class="bnr" viewBox="0 0 12 14" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="14" fill="#8c5426"/><rect x="2" y="1" width="9" height="7" fill="#d33b2b" stroke="#120e16" stroke-width=".6"/><rect x="4" y="3" width="5" height="1" fill="#ffe066"/><rect x="4" y="5" width="3" height="1" fill="#ffe066"/></svg><span>BOSS DOWN!</span>`;
   st.appendChild(d);setTimeout(()=>d.remove(),2400);bannerDrop()}
 
-const GAME_V={hungy:'3.1',derby:'2.3',hrderby:'1.1',kick:'1.3',golf:'1.2',puck:'1.4',odd:'1.5',math:'1.0',bee:'1.0',drift:'2.3',driftroad:'2.3',snap:'1.3',aim:'1.1',rope:'1.3',hoops:'1.1',catch:'1.2',maze:'1.1',words:'1.1',pop:'1.2',stack:'1.2',reflex:'1.1',rhythm:'1.3',plane:'1.2',boat:'1.2',paddle:'1.1',lanes:'1.2',hills:'1.2',meteor:'1.2',lander:'1.2'};
+const GAME_V={arcade:'1.1',twins:'1.1',squeeze:'1.1',hungy:'3.1',derby:'2.3',hrderby:'1.1',kick:'1.3',golf:'1.2',puck:'1.5',odd:'1.5',math:'1.0',bee:'1.0',drift:'2.3',driftroad:'2.3',snap:'1.3',aim:'1.1',rope:'1.3',hoops:'1.1',catch:'1.2',maze:'1.1',words:'1.1',pop:'1.2',stack:'1.3',reflex:'1.1',rhythm:'1.4',plane:'1.3',boat:'1.2',paddle:'1.1',lanes:'1.2',hills:'1.3',meteor:'1.2',lander:'1.2'};
 const gvOf=id=>GAME_V[id]||'1.0';
 /* 10.1.1: the third digit counts fixes. It is only shown: scores and world boards go by gvOf. A new number in GAME_V takes the game out of this list */
-const GAME_FIX={hungy:2,hoops:2,flip:2,clock:2,math:2,bee:2,aim:1,twins:1,odd:1,pairs:1,catch:1,words:1,echo:1,stack:1,reflex:1,maze:1,paddle:1,slide:1,derby:1,golf:1,bowl:1,wrap:1,beat:1,sweep:1,talk:1};
+const GAME_FIX={hungy:2,hoops:2,flip:2,clock:2,math:2,bee:2,aim:1,odd:1,pairs:1,catch:1,words:1,echo:1,reflex:1,maze:1,paddle:1,slide:1,derby:2,golf:1,bowl:1,wrap:1,beat:1,sweep:2,talk:2,piano:1,fidget:1,daily:1};
 const gvShow=id=>gvOf(id)+(GAME_FIX[id]?'.'+GAME_FIX[id]:'');
 function verMigrate(){if(!save.ver||typeof save.ver!=='object')save.ver={};if(!save.verMsg||typeof save.verMsg!=='object')save.verMsg={};let ch=false;Object.keys(GAME_V).forEach(id=>{const v=GAME_V[id];if(v==='1.0')return;const pv=save.ver[id]||'1.0';if(pv===v)return;if(id==='hungy'&&pv==='3.0'){save.ver[id]=v;ch=true;return}let had=false;if(save.best[id]!=null){{const q=id+'@'+pv,b0=save.best[q];save.best[q]=b0==null?save.best[id]:Math.max(b0,save.best[id])}delete save.best[id];had=true}if(Array.isArray(save.hi[id])){if(save.hi[id].length){had=true;const q=id+'@'+pv,k0={};save.hi[q]=!(save.hi[q]||[]).length?save.hi[id]:[...(Array.isArray(save.hi[q])?save.hi[q]:[]),...save.hi[id]].filter(e=>{const k=JSON.stringify(e);return k0[k]?0:k0[k]=1}).sort((a,b)=>b.s-a.s).slice(0,5)}delete save.hi[id]}if(id==='hungy'){if(ST.hBest){ST['hBest@'+pv]=ST.hBest;ST.hBest=0;had=true}if(ST.hungyBest){ST['hungyBest@'+pv]=ST.hungyBest;ST.hungyBest=0;had=true}}if(id==='driftroad'&&ST.driftBest&&Object.keys(ST.driftBest).length){ST['driftBest@'+pv]=ST.driftBest;ST.driftBest={};ST.driftGhost={};had=true}save.ver[id]=v;if(had)save.verMsg[id]=1;ch=true});if(ch)store()}
 verMigrate();
@@ -9263,7 +9291,7 @@ function drawLevel(){
 }
 /* ===== Arcade 10.0: fair stages, small helpers for the tile games and the voice ===== */
 /* Every stage of ARCADE RUN and DAILY CHALLENGE can be cleared. most = the highest goal, hard = the hardest level step. lead and each = the seconds a player who never slips needs to begin and for each one. The clock gives at least a quarter more. The numbers are the same on every screen, so the DAILY stays the same for everybody */
-const FAIR={maze:{most:1,hard:5},flip:{most:1},slide:{most:1},pop:{most:40},snap:{most:18},rhythm:{most:50},aim:{most:15},bowl:{most:30},meteor:{most:35},
+const FAIR={words:{most:6,lead:.5,each:4.4},maze:{most:1,hard:5},flip:{most:1},slide:{most:1},pop:{most:40},snap:{most:18},rhythm:{most:50},aim:{most:15},bowl:{most:30},meteor:{most:35},
   stack:{most:17,lead:1.5,each:.5},drift:{most:10,lead:.3,each:1.3},paddle:{most:8,lead:3,each:1.7},catch:{most:20,lead:4.4,each:.42},reflex:{most:20,lead:4.3,each:.44},lanes:{most:45,lead:1.2,each:.36},plane:{most:24,lead:5.2,each:.76},boat:{most:24,lead:4.6,each:.76},hills:{most:7,lead:.3,each:1.85},
   lander:{most:2,hard:8},rope:{most:5,lead:.5,each:2.6},hoops:{most:6,lead:.5,each:1.75},kick:{most:3,hard:2,lead:1,each:3.6},puck:{most:3,hard:2},derby:{most:5,lead:.5,each:2.6},golf:{most:3,hard:2,lead:2,each:4.5}};
 function fairStage(id,s,diff){
