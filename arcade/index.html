@@ -1291,6 +1291,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'10.2.2',date:'DEC 23, 2026',lead:'SLEIGH RIDES SIDEWAYS',items:[
+   'SANTAMINAL: the sleigh ride works when you hold your device sideways']},
  {v:'10.2.1',date:'DEC 22, 2026',lead:'HELLO, EARTH!',items:[
    'MOON LANDER: you are on the moon, so now you see the Earth in the sky']},
  {v:'10.2',date:'DEC 22, 2026',lead:'EASIER STARTS',items:[
@@ -2807,7 +2809,7 @@ const xmEdge=m=>new Path2D(m.map((r,y)=>{let a=0,b=15;while(a<16&&!r[a])a++;whil
 function xmRide(a,h){
   const G4=4.2,UP=1.9,LOAD=.6,GIFT=[['#ff3b3b','#ffffff'],['#ffffff','#ff3b3b'],['#ffc23d','#2a1712']],C=c=>holC(c,h),ez=p=>{p=p<0?0:p>1?1:p;return p*p*(3-2*p)},mix=(p,q,u)=>p+(q-p)*u,cl=(v,p,q)=>v<p?p:v>q?q:v;
   let S=null,due=-1,rides=0,all=0,last={got:0,bump:''};const kin={};
-  const geo=()=>{const gy=a.gy(),B=cl(Math.round((gy-124)*.33),64,150),top=Math.max(124,Math.round(gy*.6)-34-B),bot=top+B,hi=bot+34;return {gy,B,bot,hi,k:(gy-hi)/164,hx:Math.round(W*.3)}};
+  const geo=()=>{const gy=a.gy();if(gy<240){const q=Math.max(.2,gy/250);return {gy:250,B:64,bot:136,hi:170,k:80/164,hx:Math.round(W/q*.3),q}}const B=cl(Math.round((gy-124)*.33),64,150),top=Math.max(124,Math.round(gy*.6)-34-B),bot=top+B,hi=bot+34;return {gy,B,bot,hi,k:(gy-hi)/164,hx:Math.round(W*.3),q:1}};
   const roof=(i,g)=>{const H0=g.gy-g.hi,yc=Math.round(g.hi+(S.st.tall[i]?0:H0*.2));return {yc,yr:yc+Math.round(22*Math.max(1,g.k*.8))}};
   const wide=(i,g)=>{const L=S.st.houses,x=g.hx+(L[i]-S.t)*S.st.spd,p=i?L[i]-L[i-1]:1.1,q=i<L.length-1?L[i+1]-L[i]:1.1;return {x,l:Math.round(x-p*S.st.spd/2+18),r:Math.round(x+q*S.st.spd/2-18)}};
   const pop=(t,c,o)=>{S.pops=S.pops.filter(p=>p.slot!==(o.slot||0)||p.at+.12<S.t&&o.keep);S.pops.push({t,c,at:S.t,sz:o.sz||16,x:o.x,y:o.y,life:o.life||1,slot:o.slot||0})};
@@ -2864,7 +2866,7 @@ function xmRide(a,h){
     full:()=>!!S&&S.out===null&&S.t>=-.2,
     hide:()=>!!S&&!(S.out!==null&&S.t-S.out>=1),
     end:()=>rides?xmN(rides)+' sleigh ride'+(rides===1?'':'s')+'. '+xmN(all)+' chimney'+(all===1?'':'s')+' filled.':'',
-    draw(){if(S)xmDraw(S,geo(),a,{C,ez,mix,cl,GIFT,kin,roof,wide})}}}
+    draw(){if(!S)return;const g=geo(),q=g.q,z={C,ez,mix,cl,GIFT,kin,roof,wide};if(q===1){xmDraw(S,g,a,z);return}const w=W,h0=H,m=cx.getTransform();cx.save();cx.scale(q,q);W=w/q;H=h0/q;try{xmDraw(S,g,Object.assign({},a,{ax:()=>a.ax()/q,y:()=>a.y()/q}),z)}finally{cx.restore();cx.setTransform(m);W=w;H=h0}}}}
 const xmDot=i=>{const q=Math.sin(i*12.9898+4.1)*43758.5453;return q-Math.floor(q)};
 /* the picture of the street: g = the sizes of this screen, everything placed by street seconds */
 function xmDraw(S,g,a,z){
@@ -2918,7 +2920,7 @@ function xmDraw(S,g,a,z){
   else if(t<.3){const q=ez((t+.5)/.8);sx=mix(gx,rx,q);sy=mix(yg,yp,q)}
   else if(u>=0&&S.bump){const p=u/1.3,q=ez(u/.9);sx=rx+p*p*(W+170);sy=yp-p*20;me='fall';mxx=mix(g.hx,ax,q)+Math.sin(u*9)*8*(1-q);myy=mix(yp-8,gy+a.y(),q);if(u>=.9)me='own'}
   else if(u>=0){if(u<.8){const q=ez(u/.8);sx=mix(rx,gx,q);sy=mix(yp,yg,q)}else{const p=(u-.8)/.75;sx=gx+p*p*(W+260);sy=yg-p*p*p*p*gy*.8;me='own'}}
-  const own=()=>{const m=MASC.slice(),y=a.y();if(y<0){m[14]='..KGGK.....KGGK.';m[15]='..KKKK.....KKKK.'}mascPaint(cx,mascCols(m),Math.round(ax-24),Math.round(gy+y-48),3)};
+  const own=()=>{const m=MASC.slice(),y=a.y();if(y<0){m[14]='..KGGK.....KGGK.';m[15]='..KKKK.....KKKK.'}mascPaint(cx,mascCols(m),Math.round(ax-24/g.q),Math.round(gy+y-48/g.q),3/g.q)};
   const bob=still?0:Math.sin(t*4)*1.5,fl=still?0:cl(1-(t-S.flap)/.18,0,1);sy=Math.round(sy+bob);sx=Math.round(sx);
   if(me==='own'&&!(u>=1))own();
   if(sa>0&&sx<W+40&&sx>-320&&sy>-60){
@@ -2939,19 +2941,22 @@ function xmDraw(S,g,a,z){
   if(me==='fall')mascPaint(cx,S.me||(S.me=xmMe()),Math.round(mxx-24),Math.round(myy-48),3);
   if(!still&&t>-.5&&t<-.1)S.team.forEach((k,i)=>a.star(sx+42+Math.cos(i*2.1+t*6)*34*(t+.6),sy-36+Math.sin(i*2.1+t*6)*30*(t+.6),6,'#ffe066'));
   /* words: what he says, the name of the street, help the first times, what just happened, the end */
+  const zw=g.q<1?Math.max(g.q,.72):g.q,zm=g.q/zw;if(zm!==1){cx.scale(1/zm,1/zm);W*=zm}
+  ((sx,sy,yp,yg,gy,hx,ax,ay)=>{
   const bub=(s,x,y)=>{cx.font=F(11);cx.textAlign='left';const w=s.length*11+16,bx=cl(x-10,6,W-w-6);box(bx,y,w,24,'#fff');cx.fillStyle='#fff';cx.beginPath();cx.moveTo(x,y+24);cx.lineTo(x+10,y+24);cx.lineTo(x+2,y+32);cx.closePath();cx.fill();cx.fillStyle=OUT;cx.fillText(s,bx+8,y+17)};
   const say=(s,x,y,n,c)=>{const w=s.length*n/2+6;a.text(s,cl(x,w,Math.max(w,W-w)),y,n,c)},ty=62;
   if(al>.5&&u<1){cx.textAlign='left';cx.font=F(12);cx.fillStyle='#ffe066';cx.fillText('SLEIGH',8,44);for(let i=0;i<S.got;i++)R('#ffd86b',88+i*9,37,6,7)}
   if(t>=-.45&&t<.7)bub('HO HO HUNGY!',sx+42,Math.max(34,sy-98));
-  if(S.first&&t>=.75&&t<S.st.houses[0]-.75){const w=Math.min(W-12,272),x=(W-w)/2;cx.fillStyle='rgba(18,14,22,.92)';cx.fillRect(x,50,w,52);cx.strokeStyle=C('#ffc23d');cx.lineWidth=3;cx.strokeRect(x,50,w,52);cx.textAlign='center';cx.font=F(12);cx.fillStyle='#ffe066';cx.fillText('TAP TO FLY.',W/2,73);cx.fillStyle='#ffffff';cx.fillText('TAP OVER A CHIMNEY!',W/2,92)}
+  if(S.first&&t>=.75&&t<S.st.houses[0]-.75){const w=Math.min(W-12,272),x=g.q<1?W-w-8:(W-w)/2;cx.fillStyle='rgba(18,14,22,.92)';cx.fillRect(x,50,w,52);cx.strokeStyle=C('#ffc23d');cx.lineWidth=3;cx.strokeRect(x,50,w,52);cx.textAlign='center';cx.font=F(12);cx.fillStyle='#ffe066';cx.fillText('TAP TO FLY.',x+w/2,73);cx.fillStyle='#ffffff';cx.fillText('TAP OVER A CHIMNEY!',x+w/2,92)}
   else if(S.first&&!S.demo&&t>=S.st.houses[0]-.75)say('WATCH!',W/2,ty,16,'#ffe066');
   else if(S.first&&S.shown&&u<0&&t<S.st.houses[0]+1.5)say('YOUR TURN!',W/2,ty,16,'#ffe066');
   else if(!S.first&&t>=.7&&t<(S.tip?3.4:2.6)&&u<0)say(S.tip&&t>1.6?S.tip:st.name,W/2,ty,S.tip&&t>1.6?12:14,S.tip&&t>1.6?'#8af4ff':'#fff3c4');
-  S.pops.forEach(p=>{const q=t-p.at,y=p.y||(p.slot===2?sy+23:ty+26);cx.globalAlpha=cl((p.life-q)*4,0,1);say(p.t,p.x||(p.slot===2?g.hx+47:W/2),y-(still||p.slot===2?0:q*14),p.sz,p.c)});cx.globalAlpha=1;
+  S.pops.forEach(p=>{const q=t-p.at,y=p.y?p.y*zm:(p.slot===2?sy+23:ty+26);cx.globalAlpha=cl((p.life-q)*4,0,1);say(p.t,p.x?p.x*zm:(p.slot===2?hx+47:W/2),y-(still||p.slot===2?0:q*14),p.sz,p.c)});cx.globalAlpha=1;
   if(S.bump&&u>=.05&&u<1.5){if(W<316){say('KNOCKED OFF!',W/2,ty+8,12,'#ffffff');say('KEEP RUNNING',W/2,ty+26,12,'#ffffff')}else say('KNOCKED OFF! KEEP RUNNING',W/2,ty+8,12,'#ffffff')}
   /* what he did: in the middle, or lower when the sleigh or he himself is in the way there */
   if(u>=(S.bump?.9:.4)&&u<1.58){const n=S.got,c=still?yp:(yp+yg)/2,lo=S.bump?yg-48:Math.min(still?yp:yg-gy*.13,c)-62,hi=S.bump?yg:Math.max(still?yp:yg,c);let m=Math.round(gy*.42);if(m+28>lo&&m-18<hi+4)m=Math.min(gy-32,Math.round(hi+26));say(S.full?'ALL 8 FILLED!':n?n+' CHIMNEY'+(n===1?'':'S')+' FILLED!':'THE SNOW GOT THEM ALL!',W/2,m,S.full?16:12,S.full?'#ffe066':'#fff3c4');if(S.pay)say('+'+S.pay+' TICKETS',W/2,m+24,12,'#ffc23d')}
-  if(u>=1.12)bub('RUN!',ax,gy+a.y()-86);
+  if(u>=1.12)bub('RUN!',ax,Math.max(34,gy+ay-86));
+  })(sx*zm,sy*zm,yp*zm,yg*zm,gy*zm,g.hx*zm,ax*zm,a.y()*zm);
   cx.restore()}
 /* ===== the table. One entry for each holiday ===== */
 const HOLIDAYS=[
@@ -8972,7 +8977,7 @@ function bossWin(){
 const GAME_V={arcade:'1.1',twins:'1.1',squeeze:'1.1',hungy:'3.1',derby:'2.3',hrderby:'1.1',kick:'1.3',golf:'1.2',puck:'1.5',odd:'1.5',math:'1.0',bee:'1.0',drift:'2.3',driftroad:'2.3',snap:'1.3',aim:'1.1',rope:'1.3',hoops:'1.1',catch:'1.2',maze:'1.1',words:'1.1',pop:'1.2',stack:'1.3',reflex:'1.1',rhythm:'1.4',plane:'1.3',boat:'1.2',paddle:'1.1',lanes:'1.2',hills:'1.3',meteor:'1.2',lander:'1.2'};
 const gvOf=id=>GAME_V[id]||'1.0';
 /* 10.1.1: the third digit counts fixes. It is only shown: scores and world boards go by gvOf. A new number in GAME_V takes the game out of this list */
-const GAME_FIX={hungy:2,hoops:2,flip:2,clock:2,math:2,bee:2,aim:1,odd:1,pairs:1,catch:1,words:1,echo:1,reflex:1,maze:1,paddle:1,slide:1,derby:2,golf:1,bowl:1,wrap:1,beat:1,sweep:2,talk:2,lander:1,piano:1,fidget:1,daily:1};
+const GAME_FIX={hungy:3,hoops:2,flip:2,clock:2,math:2,bee:2,aim:1,odd:1,pairs:1,catch:1,words:1,echo:1,reflex:1,maze:1,paddle:1,slide:1,derby:2,golf:1,bowl:1,wrap:1,beat:1,sweep:2,talk:2,lander:1,piano:1,fidget:1,daily:1};
 const gvShow=id=>gvOf(id)+(GAME_FIX[id]?'.'+GAME_FIX[id]:'');
 function verMigrate(){if(!save.ver||typeof save.ver!=='object')save.ver={};if(!save.verMsg||typeof save.verMsg!=='object')save.verMsg={};let ch=false;Object.keys(GAME_V).forEach(id=>{const v=GAME_V[id];if(v==='1.0')return;const pv=save.ver[id]||'1.0';if(pv===v)return;if(id==='hungy'&&pv==='3.0'){save.ver[id]=v;ch=true;return}let had=false;if(save.best[id]!=null){{const q=id+'@'+pv,b0=save.best[q];save.best[q]=b0==null?save.best[id]:Math.max(b0,save.best[id])}delete save.best[id];had=true}if(Array.isArray(save.hi[id])){if(save.hi[id].length){had=true;const q=id+'@'+pv,k0={};save.hi[q]=!(save.hi[q]||[]).length?save.hi[id]:[...(Array.isArray(save.hi[q])?save.hi[q]:[]),...save.hi[id]].filter(e=>{const k=JSON.stringify(e);return k0[k]?0:k0[k]=1}).sort((a,b)=>b.s-a.s).slice(0,5)}delete save.hi[id]}if(id==='hungy'){if(ST.hBest){ST['hBest@'+pv]=ST.hBest;ST.hBest=0;had=true}if(ST.hungyBest){ST['hungyBest@'+pv]=ST.hungyBest;ST.hungyBest=0;had=true}}if(id==='driftroad'&&ST.driftBest&&Object.keys(ST.driftBest).length){ST['driftBest@'+pv]=ST.driftBest;ST.driftBest={};ST.driftGhost={};had=true}save.ver[id]=v;if(had)save.verMsg[id]=1;ch=true});if(ch)store()}
 verMigrate();
