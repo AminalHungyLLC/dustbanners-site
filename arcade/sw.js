@@ -1,9 +1,9 @@
-/* Aminal's Arcade offline helper. It only ever touches pages and files under /arcade/ and the two Google Fonts hosts.
+/* Aminal's Arcade offline helper. It only ever touches pages and files under /arcade/. The letters are inside the page.
    Online: always asks the site for the newest arcade first, and keeps a copy.
    Offline, or if the site does not answer within 4 seconds: uses the copy.
    To switch offline mode off for everyone: publish this file with OFF = true. Each device then deletes the copy and removes this helper. */
 const OFF = false;
-const CACHE = "arcade-offline-v1";
+const CACHE = "arcade-offline-v2"; // v1 also held fonts from another site; a new name drops them
 const HOME = new URL("./", self.location).href;
 const EXTRAS = ["manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"].map((f) => new URL(f, HOME).href);
 const MARK = "AMINAL'S ARCADE"; // a real copy of the arcade has this; a Wi-Fi sign-in page does not
@@ -17,27 +17,14 @@ async function newest() {
   return { res, good };
 }
 
-// The page's own fonts, plain Latin letters only, so the first offline open already looks right. If this fails, system fonts show.
-async function fonts(c, html) {
-  const m = html.match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/);
-  if (!m) return;
-  const url = m[0].replace(/&amp;/g, "&"), res = await fetch(url, { credentials: "omit" });
-  if (!res.ok) return;
-  const css = await res.clone().text();
-  await c.put(url, res);
-  const files = new Set([...css.matchAll(/\/\* latin \*\/[^}]*?url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map((x) => x[1]));
-  await Promise.all([...files].map((u) => c.add(new Request(u, { credentials: "omit" })).catch(() => {})));
-}
-
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   if (OFF) return;
   e.waitUntil((async () => {
-    const { res, good } = await newest();
+    const { good } = await newest();
     if (!good) throw new Error("no good copy of the arcade yet");
     const c = await caches.open(CACHE);
     await Promise.all(EXTRAS.map((u) => c.add(u).catch(() => {})));
-    await fonts(c, await res.text()).catch(() => {});
   })());
 });
 
@@ -82,5 +69,5 @@ self.addEventListener("fetch", (e) => {
     if (bare === HOME || bare === HOME + "index.html") e.respondWith(page(e));
     return;
   }
-  if (EXTRAS.includes(bare) || u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") e.respondWith(keep(e, r));
+  if (EXTRAS.includes(bare)) e.respondWith(keep(e, r));
 });
