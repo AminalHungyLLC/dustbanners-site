@@ -640,8 +640,9 @@ button svg:has(>.sideart){transform:translateX(14%)}
 .rmstage{position:relative;height:230px;margin:6px 0;border:3px solid var(--line);border-radius:10px;background:radial-gradient(ellipse at 50% 80%,#3a2d4a,#1c1526);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .rmstage svg{width:180px;height:180px;animation:rmidle 2.4s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes rmidle{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.rmstage svg.p1{animation:none;transform:rotate(-14deg) scale(1.1)}.rmstage svg.p2{animation:none;transform:scaleX(-1) rotate(12deg)}
-.rmstage svg.p3{animation:none;transform:translateY(-12px) scale(1.15)}.rmstage svg.p4{animation:none;transform:rotate(180deg) scale(.9)}
+.rmstage svg.p1{animation:none;transform-origin:50% 50%;transform:rotate(-14deg) scale(.88)}.rmstage svg.p2{animation:none;transform-origin:50% 50%;transform:scaleX(-1) rotate(-12deg) scale(.9)}
+.rmstage svg.p3{animation:none;transform-origin:50% 100%;transform:scale(1.05,.78)}.rmstage svg.p4{animation:none;transform-origin:50% 50%;transform:rotate(180deg) scale(.9)}
+.rmstage #rmsvg:has(>.sideart){width:min(156px,50%);height:auto;aspect-ratio:1}
 .rmstage.glowit{box-shadow:inset 0 0 40px rgba(255,224,102,.5)}
 .rmsay{position:absolute;top:8px;left:0;right:0;text-align:center;font:12px var(--px);color:#ffe066;text-shadow:0 2px #120e16}
 .cf{position:absolute;top:-8px;width:8px;height:8px;animation:cfall 1.3s linear forwards}
@@ -676,6 +677,8 @@ button svg:has(>.sideart){transform:translateX(14%)}
 #lktrim{flex:0 0 auto;height:6px}#lktrim svg{display:block;width:100%;height:6px}
 #app.rbtheme.lktrimmed::before{display:none}
 #aminalroom>*{flex:0 0 auto}
+/* YOUR AMINAL on a phone held sideways: the picture stays on the left, the buttons go by on the right */
+@media (orientation:landscape) and (max-height:500px){#aminalroom.on{display:grid;grid-template-columns:200px minmax(0,1fr);grid-auto-rows:max-content;column-gap:12px;align-content:start;padding-bottom:8px}#aminalroom>*{grid-column:2;min-width:0}#aminalroom>.rmstage{grid-column:1;grid-row:1/span 60;align-self:start;top:0;margin:0;height:min(200px,100svh - 76px)}.rmstage #rmsvg{width:132px;height:132px;margin-top:0}}
 .lkcols{display:grid;grid-template-columns:repeat(6,1fr) 1.35fr;gap:4px;margin:0 2px 8px}
 .lkcol{min-height:48px;padding:5px 0;background:var(--panel2);border:2px solid var(--line);border-radius:8px;color:var(--ink);font:7px var(--px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;overflow:hidden}
 .lkcol i{width:22px;height:16px;border-radius:3px;border:2px solid #120e16}.lkcol.on{border-color:var(--teal)}
@@ -1037,6 +1040,28 @@ details.vbox summary{font:11px var(--px);cursor:pointer;padding:6px 0;color:var(
 .coderow input:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
 .coderow .key{min-width:84px;min-height:46px;font-size:12px;color:var(--ink)}
 #codemsg,.somsg{min-height:1.5em;margin:10px 0 0;font:700 16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink)}
+/* 11.3: STATS. The player on top, four big numbers, best moments, then folds. Backup and START OVER below */
+#stats{padding-bottom:24px}#stats .sohost{margin-top:0}#stats .sobtn{margin-top:4px;margin-bottom:0}#stats .stgo .trophy-btn{background:var(--panel2);color:var(--ink);border:2px solid var(--line)}
+#stats h2.sth{margin:22px 2px 0;font:13px/1.5 var(--px);color:var(--gold)}#stats .board{margin-top:10px}
+.stme{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:14px;align-items:center}.stme .pv svg{display:block;width:100%;border-radius:6px;border:2px solid var(--line)}
+.stme .nm{display:block;font:20px/1.4 var(--px);color:var(--gold)}.stme .lv{display:block;margin-top:6px;font:12px/1.5 var(--px);color:var(--teal)}.stme .rk{display:block;font:11px/1.6 var(--px);color:var(--ink);overflow-wrap:anywhere}
+.stme .tk{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:800;font-size:15px}.stme .tk svg{width:24px;height:16px;flex:none}#stats .key{font:12px/1.4 var(--px);min-height:46px;padding:8px 10px}.stme .key{grid-column:1/-1}
+.stbig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.stbig div{background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:14px 12px 12px}.stbig b{display:block;font:26px/1.2 var(--px);color:var(--teal);overflow-wrap:anywhere}.stbig span{display:block;margin-top:6px;font-weight:800;font-size:16px;line-height:1.25;color:var(--ink)}
+.strow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.strow:first-child{border-top:0;padding-top:0}.strow:last-child{padding-bottom:0}.strow .ic svg{width:44px;height:44px;display:block}
+#stats .strow h3,#stats .strow h4{margin:0;font:12px/1.5 var(--px);color:var(--ink);overflow-wrap:anywhere}.strow .k{display:block;font-weight:800;font-size:14px;color:var(--gold)}.strow p{margin:2px 0 0;font-weight:700;font-size:15px;line-height:1.35;color:var(--soft)}.strow p b{color:var(--teal);font-weight:800}
+#stats .stplay{min-width:68px;min-height:46px;padding:0 10px;background:var(--teal);color:#0d2422;border-radius:8px;font:12px var(--px);box-shadow:0 3px 0 #000}
+.stf .vname{font-size:12px;line-height:1.5;color:var(--ink)}.stf>.vhl .vone{flex:0 0 100%;order:2;font-size:15px;line-height:1.35;padding-left:19px}#stats .stf{padding:10px 14px}.stf>.vbody{padding:8px 0 6px;border-top:1px solid var(--line);margin-top:8px}
+.stgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.stgo .big-btn{font-size:12px;min-height:56px;line-height:1.6}.stgo .big-btn span{display:block;font-size:11px}
+.stnum{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0}.stnum dt,.stnum dd{margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700}.stnum dt{color:var(--soft);padding-right:12px}.stnum dd{color:var(--ink);font-weight:800;text-align:right}#stats .st3{margin:14px 0 6px;font:11px/1.5 var(--px);color:var(--gold)}
+.stb{display:grid;gap:8px;margin:0 0 6px}.stb>div{border:2px dashed #7d6b88;border-radius:8px;padding:9px 11px}.stb>div.won{border:2px solid var(--gold);background:#33270e}.stb b{display:block;font:11px/1.5 var(--px);color:var(--ink);overflow-wrap:anywhere}.stb .won b{color:var(--gold)}.stb span{display:block;font-size:14px;line-height:1.35;font-weight:700;color:var(--soft)}.stb .won span{color:#dccbb0}
+.stgames{display:grid;column-gap:20px}.stgames .strow:first-child{border-top:0;padding-top:4px}.stgames .strow{grid-template-columns:36px minmax(0,1fr) auto}.stgames .strow .ic svg{width:36px;height:36px}
+@media(min-width:560px){.stb,.stgames{grid-template-columns:repeat(2,minmax(0,1fr))}}@container (min-width:500px){.stbig{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#stats .stmain{width:100%;background:var(--teal);color:#0d2422}#stats .bk p{font-size:15px}#stats .bk .vhead{border-top:1px solid var(--line);margin-top:6px}#stats .bk .vname{font-size:11px;line-height:1.5;color:var(--ink)}
+.stnote{margin:12px 2px 0;font-size:14px;font-weight:700;color:var(--soft)}.stnote.a{margin:0 0 8px}
+/* a big number never breaks in two: its size follows the tile and its count of signs, --n */
+.stbig div{container-type:inline-size}.stbig b{font-size:min(26px,calc(34vw / var(--n)))}@supports (width:1cqw){.stbig b{font-size:min(26px,calc(98cqw / var(--n)));line-height:31px}}.stme>div{min-width:0}.stme .tk{overflow-wrap:anywhere}
+/* very large letters: everything one under the other */
+#stats{container-type:inline-size}@container (max-width:264px){.stme,.stbig,.stgo{grid-template-columns:minmax(0,1fr)}.strow,.stgames .strow{grid-template-columns:minmax(0,1fr)}.strow .stplay,#stats .btns2 .key{width:100%}#stats .btns2{grid-template-columns:minmax(0,1fr)}}
 .sohost{margin-top:56px;text-align:center}.sobox{margin-bottom:14px}.sobox p{margin:0 0 10px;font-weight:700;font-size:16px;color:var(--soft)}.sobox .key{width:100%;font-size:11px;color:var(--ink)}
 .sobtn{min-height:44px;padding:0 16px;margin:10px 0 24px;background:none;border:2px solid var(--line);border-radius:6px;color:var(--soft);font:10px/1.5 var(--px);cursor:pointer}
 #sover{position:fixed;inset:0;z-index:75;background:rgba(8,5,12,.9);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -1564,6 +1589,20 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'11.3',date:'DEC 24, 2026',lead:'A NEW STATS PAGE AND A BETTER POSE',
+   add:[
+    ['STATS TELLS YOUR STORY','Your Aminal, your big numbers and your best moments come first, because the old page was one very long list.'],
+    ['PLAY RIGHT FROM STATS','All games go from A to Z with your best score and a PLAY button, because you had to go back and look for the game.']],
+   better:[
+    ['ONE BUTTON FOR YOUR BACKUP CODE','COPY MY BACKUP CODE always takes your game as it is right now, because a second tap on the old button could copy an older code.'],
+    ['YOUR AMINAL SIDEWAYS','With your device sideways he stays on the left while you pick clothes, because he used to leave the screen.'],
+    ['THE BIG SLEIGH GOAL IS EASIER','Fill all 8 chimneys in one flight on any sleigh ride, because only ride 4 or later counted and that was too hard.']],
+   fixed:[
+    ['POSE STAYS IN THE PICTURE','Every pose fits the frame, because your Aminal fell out of it when he stood on his head.'],
+    ['A NEW POSE WITH EVERY TAP','You never get the same pose twice in a row, because that looked like a button that did nothing.'],
+    ['AMINAL HUNGY IS IN YOUR STATS','Your longest snack run stands with the other games, because it was missing from the list.','hungy'],
+    ['MOVING LOOKS KEEP MOVING','Your moving looks no longer stand still on some screens, because one special prize got in their way.'],
+    ['MATCH ALL KEEPS PLAIN THINGS PLAIN','With no moving look on, everything stays plain now, because MATCH ALL used to turn it all SHINY.']]},
  {v:'11.2',date:'DEC 24, 2026',lead:'SMALL FIXES AND A TIDY NEWS PAGE',
    add:[
     ['COMING SOON HAS NAMES','See which games we are working on, so you have something to look forward to.'],
@@ -2823,7 +2862,7 @@ function lkDots(g){const k=g.join('');if(lkLine[k])return lkLine[k];if(++lkLineN
 function lkTick(){
   if(document.hidden||reduceMo())return;const L=document.querySelectorAll('.lkg');if(!L.length)return;const t=lkNow(),w=innerWidth,h=innerHeight,go=[];
   L.forEach(g=>{const r=g.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<h&&r.right>0&&r.left<w)go.push(g)});
-  go.forEach(g=>{const C=g.__c||(g.__c=[...g.children].map(e=>{const q=e.getAttribute('data-q').split(';');return {e,l:q[0],s:q[1],x:+q[2],y:+q[3],b:q[4],v:''}}));
+  go.forEach(g=>{const C=g.__c||(g.__c=[...g.querySelectorAll('[data-q]')].map(e=>{const q=e.getAttribute('data-q').split(';');return {e,l:q[0],s:q[1],x:+q[2],y:+q[3],b:q[4],v:''}}));
     C.forEach(q=>{const v=lkPix(q.l,q.s,q.b==='rb'?rbHsl(rbHue()):q.b,q.x,q.y,t);if(v!==q.v){q.v=v;q.e.setAttribute('fill',v)}})})}
 setInterval(lkTick,125);
 const lkRect=(l,s,b,x,y,t,w)=>`<rect x="${x}" y="${y}" width="${l[0]==='t'||l[0]==='i'?1:1.02}" height="${l[0]==='t'||l[0]==='i'?1:1.02}" fill="${lkPix(l,s,b==='rb'?rbHsl(rbHue()):b,x,y,t)}" data-q="${l};${s};${x};${y};${b}"/>`;
@@ -4644,9 +4683,9 @@ const HOLIDAYS=[
   pays:{c:3,n:2,s:5},flown:[[4.1,5.15,6.25,7.3,8.45,9.5,10.6,11.7],[1.07,2.12,3.27,4.32,5.42,6.57,7.62,8.72],[1.05,2.1,3.2,3.95,5.07,5.37,6.4,7.5,8.55],[1.03,2.1,2.45,3.48,4.23,5.33,6.35,6.7,7.73,8.83],[1.02,1.77,2.83,3.18,4.17,4.92,6.02,6.72,7.32,8.07,8.32,8.67]]},
  jingle:[[0,659,.07,'triangle',.045],[0,2637,.04,'triangle',.02],[170,659,.07,'triangle',.045],[170,2637,.04,'triangle',.02],[340,659,.16,'triangle',.045],[340,2637,.04,'triangle',.02]],
  gift:{items:['hat:santa','fit:scoat'],title:'A SANTA SUIT FOR YOU!',line:'Hat and coat are yours for good. Put them on in YOUR AMINAL.',back:'SANTAMINAL IS BACK!'},
- trophy:{levels:[{t:'PLAY A GAME ON DECEMBER 24 TO 26',k:'r',n:1,pay:20},{t:'FLY THE SLEIGH',k:'f',n:1,pay:20},{t:'FILL 8 CHIMNEYS IN ALL',k:'c',n:8,pay:40},{t:'FILL 25 CHIMNEYS IN ALL',k:'c',n:25,pay:60},{t:'FILL ALL 8 ON ONE STREET',k:'b1',n:8,pay:100},{t:'FILL 60 CHIMNEYS IN ALL',k:'c',n:60,pay:120},
-  {t:'FILL ALL 8 ON PINE ROW',k:'b2',n:8,pay:150},{t:'FILL A WHOLE STREET 6 TIMES IN ALL',k:'s',n:6,pay:200},{t:'FILL ALL 8 ON TWINKLE STREET',k:'b3',n:8,pay:300},{t:'FILL ALL 8 ON BELL HILL',k:'b4',n:8,pay:500}]},
- goals:[{t:'FLY THE SLEIGH',k:'f',n:1,pay:25},{t:'FILL 12 CHIMNEYS IN ALL',k:'c',n:12,pay:50},{t:'FILL ALL 8 ON BELL HILL',k:'b4',n:8,pay:100,note:'BELL HILL is street 4 of a run.'}],
+ trophy:{levels:[{t:'PLAY A GAME ON DECEMBER 24 TO 26',k:'r',n:1,pay:20},{t:'FLY THE SLEIGH',k:'f',n:1,pay:20},{t:'FILL 8 CHIMNEYS IN ALL',k:'c',n:8,pay:40},{t:'FILL 25 CHIMNEYS IN ALL',k:'c',n:25,pay:60},{t:'FILL ALL 8 CHIMNEYS IN ONE FLIGHT',k:'b1',n:8,pay:100},{t:'FILL 60 CHIMNEYS IN ALL',k:'c',n:60,pay:120},
+  {t:'ALL 8 IN ONE FLIGHT, ON SLEIGH RIDE 2 OR LATER OF A RUN',k:'b2',n:8,pay:150},{t:'FILL ALL 8 IN ONE FLIGHT, AND DO IT 6 TIMES',k:'s',n:6,pay:200},{t:'ALL 8 IN ONE FLIGHT, ON SLEIGH RIDE 3 OR LATER OF A RUN',k:'b3',n:8,pay:300},{t:'ALL 8 IN ONE FLIGHT, ON SLEIGH RIDE 4 OR LATER OF A RUN',k:'b4',n:8,pay:500}]},
+ goals:[{t:'FLY THE SLEIGH',k:'f',n:1,pay:25},{t:'FILL 12 CHIMNEYS IN ALL',k:'c',n:12,pay:50},{t:'FILL ALL 8 CHIMNEYS IN ONE FLIGHT',k:'b1',n:8,pay:100,note:'Any sleigh ride counts. The bar shows your best flight.'}],
  prize:{title:'ALL 3 GOALS DONE!',line:'Ho ho hungy! What a day!',list:['hat:antl','fit:bellc',300,350,400]},
  shelf:'COMES BACK DECEMBER 24',
  uses:{kinds:Object.keys(XM_FUR),page:[['.hatch','7s'],['@keyframes hatch','330px,171px'],['@keyframes hatch','-50px,171px'],['.coinrun','21.0s'],['@keyframes coinrun','-36px,32.5px'],['.boatx','14s'],['#masc','92 94'],['#lxbld',''],['#lxsite',''],['#lxs','']]}},
@@ -5473,7 +5512,7 @@ function drawNews(){
   if(save.seen!==VERSION){save.seen=VERSION;store()}
 }
 /* the numbers of the games in the version before, written by the build script. A game that is not in it is NEW, one with another number is UPDATED */
-const GV_WAS={"v":"11.1","n":{"arcade":"1.1.1","hungy":"3.1.4","daily":"1.0.2","clock":"1.0.2","math":"1.0.2","qsum":"1.0","qspell":"1.0","bee":"1.0.3","pop":"1.2","odd":"1.5.1","dash":"1.0","snap":"1.3","pairs":"1.0.1","catch":"1.2.1","sweep":"1.0.3","mash":"1.0","flip":"1.0.2","words":"1.1.1","echo":"1.0.1","aim":"1.1.1","plane":"1.3","boat":"1.2","stack":"1.3","reflex":"1.1.1","rhythm":"1.4","maze":"1.1.1","paddle":"1.1.1","lanes":"1.2","hills":"1.3","drift":"2.3","meteor":"1.2","rope":"1.3","slide":"1.0.1","lander":"1.2.1","hoops":"1.1.2","kick":"1.3","derby":"2.3.2","golf":"1.2.1","bowl":"1.0.1","fieldgoal":"1.0","puck":"1.5","sling":"1.0","squeeze":"1.1","twins":"1.1.1","trail":"1.0","beat":"1.0.1","dialup":"1.0","wrap":"1.0.1","talk":"1.0.3","fortune":"1.0","squish":"1.0","piano":"1.0.1","fidget":"1.0.1","ripple":"1.0"}};
+const GV_WAS={"v":"11.2","n":{"arcade":"1.1.2","hungy":"3.1.5","daily":"1.0.3","clock":"1.0.3","math":"1.0.3","qsum":"1.0.1","qspell":"1.0.1","bee":"1.0.3","pop":"1.2","odd":"1.5.1","dash":"1.0.1","snap":"1.3.1","pairs":"1.0.1","catch":"1.2.1","sweep":"1.0.3","mash":"1.0","flip":"1.0.2","words":"1.1.1","echo":"1.0.1","aim":"1.1.1","plane":"1.3","boat":"1.2","stack":"1.3.1","reflex":"1.1.1","rhythm":"1.4","maze":"1.1.1","paddle":"1.1.2","lanes":"1.2","hills":"1.3.1","drift":"2.3.1","meteor":"1.2","rope":"1.3","slide":"1.0.2","lander":"1.2.1","hoops":"1.1.3","kick":"1.3.1","derby":"2.3.2","golf":"1.2.2","bowl":"1.0.2","fieldgoal":"1.0.1","puck":"1.5.1","sling":"1.0","squeeze":"1.1","twins":"1.1.1","trail":"1.0.1","beat":"1.0.1","dialup":"1.0","wrap":"1.0.1","talk":"1.0.3","fortune":"1.0","squish":"1.0","piano":"1.0.1","fidget":"1.0.1","ripple":"1.0"}};
 const gvSign=id=>!(id in GV_WAS.n)?'NEW':GV_WAS.n[id]!==gvShow(id)?'UPDATED':'';
 /* the three parts of a version. Each point is [headline, one sentence, game id or nothing] */
 const NWK=[['add','NEW','M8 1h2v5h5v2h-5v5H8V8H3V6h5z'],['better','BETTER','M9 1l7 8h-4v6H6V9H2z'],['fixed','FIXED','M15 2l2 2-9 11-6-6 2-2 4 4z']];
@@ -5944,16 +5983,17 @@ function bkAsk(o,use,no){
   soCard(`<h2>USE THIS CODE?</h2><div id="saveinfo"><div class="bkq"><div><h3>ON THIS DEVICE NOW</h3><p>${bkBrief(save)}</p></div><div><h3>IN THIS CODE</h3><p>${bkBrief(o)}</p></div></div><p class="bkw">THIS REPLACES THE GAME ON THIS DEVICE</p><p class="bks">${hasPlay()?'Tickets, prizes, badges, scores: all of it. Your game will wait at the very bottom of STATS for 7 days'+(save.mashGo?', with your SNACK MASH round':'')+'. You can bring it back.':'Nobody has played here yet, so nothing gets lost.'}</p></div>${SOKEEP}<button class="sobtn" id="bkuse">USE THE CODE</button>`);
   $('sokeep').addEventListener('click',no);soYes('bkuse',()=>{soClose();use(o)})}
 function wireBackup(){
-  const msg=(t,bad)=>{const m=$('bkmsg');m.textContent=t;m.className='msg'+(bad?' bad':'')};
-  $('bkmake').addEventListener('click',()=>{$('bkout').value=enc(wNo(save));msg('Code ready. Tap Copy code.')});
-  $('bkcopy').addEventListener('click',()=>{if(!$('bkout').value)$('bkout').value=enc(wNo(save));const v=$('bkout').value;
+  /* 11.3: each answer stands next to its own button: msg under COPY, say under BRING IT BACK */
+  const at=id=>(t,bad)=>{const m=$(id);m.textContent=t;m.className='msg'+(bad?' bad':'')},msg=at('bksay'),say=at('bkmsg');
+  $('bkmake').addEventListener('click',()=>{$('bkout').value=enc(wNo(save))});
+  $('bkcopy').addEventListener('click',()=>{const v=$('bkout').value=enc(wNo(save));
     const done=()=>msg('Copied. Paste it into Notes to keep it safe.');
-    const fall=()=>{const t=$('bkout');t.focus();t.select();t.setSelectionRange(0,v.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ok?done():msg('Press and hold the code to copy it.')};
+    const fall=()=>{const t=$('bkout');stOpen('st-see',true);t.focus();t.select();t.setSelectionRange(0,v.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ok?done():msg('Press and hold the code below to copy it.')};
     try{navigator.clipboard.writeText(v).then(done,fall)}catch(e){fall()}});
-  $('bkcancel').addEventListener('click',()=>{$('bkin').value='';msg('')});
+  $('bkcancel').addEventListener('click',()=>{$('bkin').value='';say('')});
   $('bkrest').addEventListener('click',()=>{
-    let o;try{o=gameText(JSON.stringify(dec($('bkin').value)))}catch(e){msg("That code doesn't look right. Check that you pasted all of it.",true);return}
-    if(FROZEN)return;blip(440,.06,'triangle');msg('');bkAsk(o,use,()=>msg('Nothing changed. Your game is still here.'))});
+    let o;try{o=gameText(JSON.stringify(dec($('bkin').value)))}catch(e){say("That code doesn't look right. Check that you pasted all of it.",true);return}
+    if(FROZEN)return;blip(440,.06,'triangle');say('');bkAsk(o,use,()=>say('Nothing changed. Your game is still here.'))});
   function use(o){
     if(FROZEN||genMoved()||pageBehind())return;
     const kept=keepCurrent();
@@ -5975,38 +6015,68 @@ function wireBackup(){
     drawSnd();drawMus();drawTheme();if(save.music&&!wasMusic)musicStart();if(!save.music)musicStop();
     const was=kept.length&&oldRead()[0];drawStats();drawLevel();
     /* the line says that it is done, and the way back is right there. The stats page hears a tap on data-back */
-    const m=$('bkmsg');m.className='msg';m.innerHTML='THE GAME FROM YOUR CODE IS ON THIS DEVICE NOW.'+(was?` Your other game waits at the very bottom of this page for 7 days.<button class="key" id="bkundo" data-back="${+was.t}">BRING THE OTHER GAME BACK</button>`:'');m.tabIndex=-1;m.focus();
+    stOpen('st-in',true);const m=$('bkmsg');m.className='msg';m.innerHTML='THE GAME FROM YOUR CODE IS ON THIS DEVICE NOW.'+(was?` Your other game waits at the very bottom of this page for 7 days.<button class="key" id="bkundo" data-back="${+was.t}">BRING THE OTHER GAME BACK</button>`:'');m.tabIndex=-1;m.focus();
   }
 }
 const oldBest=m=>{let b=null;const pre=m.id+'@';Object.keys(save.best).forEach(k=>{if(k.indexOf(pre)===0&&save.best[k]!=null&&(b==null||better(m,+save.best[k],b)))b=+save.best[k]});return b};
 const oldBestHTML=m=>{const b=oldBest(m);return b==null?'':`<small class="oldb">OLD BEST ${esc(fmt(m,b))}</small>`};
+/* ---------- 11.3: STATS. Drawing only reads: it makes no list, sets no number and stores nothing. Every number is one that the save really has.
+   The four readers: a later version that shows other scores, badges or trophies changes only these */
+const stList=m=>{const k=save.hi[hk(m)];return Array.isArray(k)?k:m.daily||m.run||save.best[m.id]==null?[]:[{s:save.best[m.id]}]};
+const stHungy=()=>ST.hungyBest|0;
+const stBadges=()=>save.badges||{};
+const stCups=()=>trCount();
+const stN=x=>Number(x).toLocaleString('en-US'),stPl=(k,w)=>stN(k)+' '+w+(k===1?'':'s'),stTime=s=>{s=Math.max(0,Math.round(+s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' h '+m+' min':m?m+' min':s+' sec'};
+const stRounds=id=>{const n=((ST.games||{})[id]||{}).plays|0;return id==='hungy'?Math.max(n,ST.hungyRuns|0):n};
+const stAll=()=>[...RUNS,...MODES.filter(m=>!m.noscore&&!m.arcOnly),...ALT].sort((a,b)=>a.name.localeCompare(b.name,'en'));
+const stIcon=m=>m.icon||(m.id==='hrderby'?MID('derby'):m.id==='driftroad'?MID('drift'):m).icon||'';
+const stBest=m=>{if(m.hungy)return stHungy()?'Best <b>'+stN(stHungy())+' meters</b>':'';const t=stList(m)[0];if(!t||t.s==null)return m.daily&&stRounds('daily')?'No score today yet':'';return (m.daily?'Today ':'Best ')+'<b>'+esc(m.low?fmt(m,t.s).replace(/s$/,' seconds'):stN(t.s))+'</b>'};
+/* the day of a badge. A very old save has badges without one */
+const stDay=d=>{const p=/^(\d{4})-(\d\d?)-(\d\d?)$/.exec(d);return p&&+p[2]>0&&+p[2]<13?{n:p[1]*372+p[2]*31+ +p[3],t:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[p[2]-1]+' '+ +p[3]+(+p[1]===new Date().getFullYear()?'':', '+p[1])}:{n:0,t:''}};
+const stHead=(id,name,one,l,k)=>`<div class="vhl" role="heading" aria-level="${l}"><button type="button" class="vhead"${k?` id="${k}"`:''} aria-expanded="false" aria-controls="${id}"><span class="varr" aria-hidden="true"></span><span class="vname">${name}</span>${one?`<span class="vone">${one}</span>`:''}</button></div>`;
+const stFold=(id,name,one,inner)=>`<section class="board vfold stf">${stHead(id,name,one,3)}<div class="vbody" id="${id}" hidden>${inner}</div></section>`;
+const stMini=(id,name,inner,l,k)=>stHead(id,name,'',l,k)+`<div class="vbody" id="${id}" hidden>${inner}</div>`;
+/* BOWLING, DRIFT TRACK and BASEBALL open the kind that was played last. PLAY on a line opens the kind that stands there */
+const ST_KIND={bowl:['bowlMode','frames'],trickbowl:['bowlMode','trick','bowl'],drift:['driftMode','oval'],driftroad:['driftMode','road','drift'],derby:['lgMode','league'],hrderby:['lgMode','derby','derby']};
+function stPlay(id){const k=ST_KIND[id];if(k&&ST[k[0]]!==k[1]){ST[k[0]]=k[1];store()}open(k&&k[2]||id)}
+function stOpen(id,on){const b=$('stats').querySelector('[aria-controls="'+id+'"]'),p=$(id);if(b)b.setAttribute('aria-expanded',String(on));if(p)p.hidden=!on}
+$('stats').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b=q('.vhead');
+  if(b){const id=b.getAttribute('aria-controls'),on=b.getAttribute('aria-expanded')!=='true';stOpen(id,on);if(on&&id==='st-in')$('bkin').focus();return}
+  if(b=q('[data-m]')){blip(880,.06);stPlay(b.dataset.m)}else if(b=q('[data-go]')){blip(660,.05);show(b.dataset.go)}else if(q('[data-first]'))$('startbtn').click()});
 function drawStats(){
-  const s=shownStreak(),got=save.badges||{};
-  const fav=Object.entries(ST.games).sort((a,b)=>b[1].plays-a[1].plays)[0],favM=fav&&MID(fav[0]);
-  $('stats').innerHTML=`<div class="tiles">
-    <div class="stat"><b>${save.plays|0}</b><span>Rounds played</span></div>
-    <div class="stat"><b>${hm(ST.time)}</b><span>Time played</span></div>
-    <div class="stat"><b>${s}</b><span>Day streak now</span></div>
-    <div class="stat"><b>${ST.bestStreak|0}</b><span>Best streak</span></div>
-    <div class="stat"><b>${ST.bestLevel?'LV '+ST.bestLevel:'-'}</b><span>Best arcade run</span></div>
-    <div class="stat"><b>${ST.daily|0}</b><span>Dailies finished</span></div></div>
-   ${favM?`<p class="newsintro">Most played: ${esc(favM.name)}</p>`:''}
-   <div class="sec">BADGES ${Object.keys(got).length}/${BADGES.length}</div>
-   <div class="board">${BADGE_KIND.map(([k],i)=>{const L=BADGES.filter(b=>bdKind(b[0])===i);return `<h3 class="bdk"><b>${k}</b><span>${L.filter(b=>got[b[0]]).length} OF ${L.length}. ${BADGE_PAY[i]} TICKETS EACH</span></h3><div class="badges">${L.map(([id,name,desc,,hint])=>`<div class="badge ${got[id]?'got':''}"><b>${got[id]?'':'? '}${hint&&!got[id]?'SECRET BADGE':name}</b><span>${hint&&!got[id]?hint:desc}</span></div>`).join('')}</div>`}).join('')}</div>
-   <div class="sec">GUEST BOOK ${guestCount()}/${HGUESTS.length}</div>
-   <div class="board"><p>Guests you met in Aminal Hungy. They come from games all over the arcade.</p><div class="badges">${HGUESTS.map(id=>{const g=!!(ST.hGuest&&ST.hGuest[id]);return `<div class="badge ${g?'got':''}"><b>${g?'':'? '}${guestName(id)}</b></div>`}).join('')}</div>${ST.hHorse?`<p style="margin-top:12px">BLUE THUNDER RIDES: ${ST.hHorse|0}</p>`:''}</div>
-   <div class="sec">BACKUP</div>
-   <div class="board bk">
-     <p>Your scores, badges and settings are saved only in this browser on this device. If website data gets cleared, they're gone. On iPhone and iPad, Safari can clear a saved game after about a week without a visit. ${(b=>b&&!b.hidden)($('a2hsbtn'))?'Add the arcade to the home screen or keep':'Keep'} a backup code somewhere safe, like Notes.</p>
-     <div class="btns2"><button class="key" id="bkmake">MAKE CODE</button><button class="key" id="bkcopy">COPY CODE</button></div>
-     <textarea id="bkout" readonly placeholder="Tap Make code" aria-label="Backup code"></textarea>${save.mashGo?'<p>Your saved SNACK MASH round does not go in the code.</p>':''}
-     <p style="margin-top:14px">To play the game from a code, paste it here and tap RESTORE. You see both games first, and nothing changes until you tap USE THE CODE. You can bring the game you have now back for 7 days.</p>
-     <textarea id="bkin" placeholder="Paste a backup code" aria-label="Paste a backup code"></textarea>
-     <div class="btns2"><button class="key" id="bkrest">RESTORE</button><button class="key" id="bkcancel">CLEAR BOX</button></div>
-     <div class="msg" id="bkmsg" role="status"></div>
-   </div>
-   <div class="sec">BY GAME</div>
-   <div class="board"><table class="gtable">${MODES.filter(m=>!m.noscore).concat(ALT,RUNS.filter(m=>!m.hungy)).map(m=>{const g=ST.games[m.id]||{plays:0};return `<tr><td>${m.name}${oldBestHTML(m)}</td><td>${g.plays} PLAYED</td><td>${table(m).length?esc(topScore(m)):'-'}</td></tr>`}).join('')}</table></div>
+  const got=stBadges(),L=stAll(),won=BADGES.filter(b=>got[b[0]]),toy=MODES.filter(m=>m.noscore&&!m.arcOnly&&stRounds(m.id)).length,tried=L.filter(m=>stRounds(m.id)||stBest(m)).length+toy,isNew=!(save.plays>0)&&!tried&&!won.length,lv=lvOf(xpSee());
+  const fav=L.filter(m=>stRounds(m.id)).sort((a,b)=>stRounds(b.id)-stRounds(a.id))[0],ord=Object.keys(got),day=b=>stDay(got[b[0]]).n,newest=won.slice().sort((a,b)=>day(b)-day(a)||ord.indexOf(b[0])-ord.indexOf(a[0])),who=String(save.name||'').trim().slice(0,3);
+  const line=(ic,k,h,p,id)=>`<div class="strow"><span class="ic" aria-hidden="true">${ic}</span><div><span class="k">${k}</span><h3>${h}</h3><p>${p}</p></div>${id?`<button type="button" class="stplay" data-m="${id}" aria-label="PLAY ${esc(h)}">PLAY</button>`:''}</div>`;
+  const row=m=>{const r=stRounds(m.id),b=stBest(m),o=oldBest(m);return `<div class="strow"><span class="ic" aria-hidden="true">${stIcon(m)}</span><div><h4>${m.name}</h4><p>${r||b?[b,r?stPl(r,'round'):''].filter(Boolean).join('. ')+'.':'New for you!'}${o!=null?'<br>Best in the old version '+esc(fmt(m,o))+'.':''}</p></div><button type="button" class="stplay" data-m="${m.id}" aria-label="PLAY ${esc(m.name)}">PLAY</button></div>`};
+  const medal='<svg viewBox="0 0 44 44"><path d="M13 3h7l4 14h-6zM31 3h-7l-4 14h6z" fill="#ff5a3c"/><circle cx="22" cy="28" r="13" fill="#ffc23d" stroke="#7a3a10" stroke-width="2.5"/><path d="M22 20l2.4 5 5.6.7-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.7z" fill="#fff3c4"/></svg>';
+  const me=`<section class="board stme" aria-label="You"><span class="pv" aria-hidden="true">${mascPV()}</span><div>${who?`<span class="nm">${esc(who)}</span>`:''}<span class="lv">PLAYER LEVEL ${lv.L}</span><span class="rk">${RANKS[rankIdx(lv.L)][1]}</span><span class="tk">${TIX}${stPl(save.tix|0,'ticket')}</span></div><button type="button" class="key" data-go="aminalroom">DRESS MY AMINAL</button></section>`;
+  const moments=[fav&&line(stIcon(fav),'You play this most',fav.name,[stBest(fav),stPl(stRounds(fav.id),'round')].filter(Boolean).join('. ')+'.',fav.id),
+    newest[0]&&line(medal,day(newest[0])?'Newest badge':'A badge you won',newest[0][1],newest[0][2]+'.'),
+    stHungy()&&!(fav&&fav.hungy)&&line(MID('hungy').icon,'Longest snack run',MID('hungy').name,`<b>${stN(stHungy())} meters</b>.`,'hungy'),
+    ST.bestLevel>0&&!(fav&&fav.id==='arcade')&&line(MID('arcade').icon,'Best arcade run',MID('arcade').name,`You got to <b>level ${ST.bestLevel|0}</b>.`,'arcade')].filter(Boolean).join('');
+  const big=(k,a,b)=>`<div><b style="--n:${stN(k).length}">${stN(k)}</b> <span>${k===1?a:b}</span></div>`;
+  const top=isNew?`<h2 class="sth">YOUR STORY STARTS HERE</h2><section class="board"><p style="margin:0 0 12px;font-weight:700;font-size:16px">Play one round of any game. Then your numbers and best scores show up here.</p><button type="button" class="key stmain" data-first="1">PLAY MY FIRST ROUND</button></section>
+   <h2 class="sth">EASY BADGES TO FIND FIRST</h2><section class="board"><div class="stb">${['first','dj','daily'].map(id=>BADGES.find(b=>b[0]===id)).map(b=>`<div><b>${b[1]}</b><span>${b[2]}. ${BADGE_PAY[bdKind(b[0])]} tickets.</span></div>`).join('')}</div></section>`
+   :`<div class="stbig">${big(save.plays|0,'round played','rounds played')}${big(tried,'game tried','games tried')}${big(won.length,'badge won','badges won')}${big(ST.days|0,'day played','days played')}</div>${moments?`
+   <h2 class="sth">YOUR BEST MOMENTS</h2><section class="board">${moments}</section>`:''}`;
+  const badge=(b,w)=>{const s=b[4]&&!w,d=w?stDay(got[b[0]]).t:'';return `<div class="${w?'won':''}"><b>${w?'✔ ':''}${s?'SECRET BADGE':b[1]}</b><span>${s?b[4]:b[2]}.${d?' Won '+d+'.':''}</span></div>`};
+  const badges=BADGE_KIND.map(([k],i)=>{const W=newest.filter(b=>bdKind(b[0])===i),R=BADGES.filter(b=>bdKind(b[0])===i&&!got[b[0]]);return stMini('st-b'+i,`${k}: ${W.length} WON, ${R.length} TO FIND`,`<p class="stnote a">${BADGE_PAY[i]} tickets for each one.</p><div class="stb">${W.map(b=>badge(b,1)).join('')}${R.map(b=>badge(b)).join('')}</div>`,4)}).join('');
+  const gc=guestCount(),guests=`<p class="stnote a">You meet them in AMINAL HUNGY. They come from games all over the arcade.</p><div class="stb">${HGUESTS.map(id=>{const g=!!(ST.hGuest&&ST.hGuest[id]);return `<div class="${g?'won':''}"><b>${g?'✔ ':''}${guestName(id)}</b><span>${g?'You met.':'Still to meet.'}</span></div>`}).join('')}</div>`;
+  const dl=a=>'<dl class="stnum">'+a.filter(Boolean).map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')+'</dl>',c=(v,t)=>v>0&&[t,stN(v)];
+  const fun=[c(ST.snacks,'Snacks eaten in AMINAL HUNGY'),c(ST.hHorse,'BLUE THUNDER rides'),c(ST.hr,'Home runs'),c(ST.strikes,'Bowling strikes'),c(ST.fgMade,'Field goals'),c(ST.hio,'Holes in one'),c(ST.beeWords,'Words spelled in SPELLING BEES'),c(ST.mathSummit,'Times on top of MATH MOUNTAIN'),c(ST.banners,'Banners won from bosses'),c(ST.goalsDone,'Goals finished')].filter(Boolean);
+  const nums=`<h4 class="st3">TIME AND DAYS</h4>${dl([['Time with a game open',stTime(ST.time)],['Days in a row now',stN(shownStreak()|0)],['Most days in a row',stN(ST.bestStreak|0)]])}<h4 class="st3">BIG RUNS</h4>${dl([['Best ARCADE RUN',ST.bestLevel>0?'Level '+(ST.bestLevel|0):'None yet'],['DAILY CHALLENGE rounds finished',stN(ST.daily|0)]])}<h4 class="st3">TICKETS</h4>${dl([['Tickets now',stN(save.tix|0)],['Tickets spent',stN(ST.spent|0)]])}${fun.length?`<h4 class="st3">FUN COUNTS</h4>${dl(fun)}`:''}`;
+  const backup=`<h2 class="sth">KEEP MY GAME SAFE</h2><section class="board bk"><p>Your game is saved only in this browser on this device. A backup code is a copy of your whole game. Keep it in Notes.</p><button type="button" class="key stmain" id="bkcopy">COPY MY BACKUP CODE</button><div class="msg" id="bksay" role="status"></div>${save.mashGo?'<p>Your saved SNACK MASH round does not go in the code.</p>':''}
+   ${stMini('st-in','BRING BACK A GAME FROM A CODE',`<p>Paste your code here. You see both games first, and nothing changes until you tap USE THE CODE. The game you have now waits for 7 days, at the bottom of this page.</p><textarea id="bkin" placeholder="Paste a backup code" aria-label="Paste a backup code"></textarea><div class="btns2"><button type="button" class="key" id="bkrest">BRING IT BACK</button><button type="button" class="key" id="bkcancel">CLEAR BOX</button></div><div class="msg" id="bkmsg" role="status"></div>`,3)}
+   ${stMini('st-see','LOOK AT MY CODE','<textarea id="bkout" readonly aria-label="Backup code"></textarea>',3,'bkmake')}
+   ${stMini('st-why','WHY DO I NEED THIS?',`<p>If website data gets cleared, the game is gone. On iPhone and iPad, Safari can clear a saved game after about a week without a visit. ${(b=>b&&!b.hidden)($('a2hsbtn'))?'Add the arcade to the home screen or keep':'Keep'} a backup code somewhere safe. The code holds tickets, prizes, trophies, badges, scores and settings.</p>`,3)}</section>
+   <p class="stnote">Looking for SOUND, MUSIC, THEME or SONG? They are on the front page.</p>`;
+  $('stats').innerHTML=me+top+`<h2 class="sth">SEE IT ALL</h2>`
+   +stFold('st-g','GAMES, A TO Z',isNew?L.length+' games to try. Pick one and tap PLAY.':'Your best scores, with a PLAY button for each game.',`<div class="stgames">${L.map(row).join('')}</div><p class="stnote">Toys keep no score, so they are not in this list. A toy you play with counts as a round.</p>`)
+   +stFold('st-bd','BADGES',isNew?BADGES.length+' badges to find.':`${won.length} won. ${BADGES.length-won.length} still to find.`,badges)
+   +stFold('st-gb','GUEST BOOK',gc?`You met ${gc} of ${HGUESTS.length} guests in AMINAL HUNGY.`:HGUESTS.length+' guests to meet in AMINAL HUNGY.',guests)
+   +stFold('st-n','MORE NUMBERS',isNew?'They fill up while you play.':'Time, days in a row, tickets and fun counts.',nums)
+   +`<div class="stgo"><button type="button" class="big-btn trophy-btn" data-go="trophies">TROPHIES<span>${stCups()?stN(stCups())+' EARNED':'SEE THEM'}</span></button><button type="button" class="big-btn hs-btn" data-go="scores">HI-SCORES<span>TOP 5</span></button></div>`
+   +backup+`<h2 class="sth">A BRAND NEW GAME</h2><p class="stnote" style="margin-top:6px">Start again from the beginning. The game you have now waits here for 7 days.</p>
    <div class="sohost">${soHTML()}</div>`;
   wireBackup();
 }
@@ -11858,7 +11928,7 @@ function lkShopTap(b,id){
 $('aminalroom').addEventListener('click',e=>{
   const tb=e.target.closest('[data-tab]');if(tb){lkTry=null;rmTab=tb.dataset.tab;blip(660,.04);drawRoom();return}
   const lb=e.target.closest('[data-lk]');if(lb){const q=lb.dataset.lk.split(':');lkTap(q[0],q[1]);return}
-  if(e.target.closest('#lkall')){lkTry=null;const id=(lkMain1&&lookOwn(lkMain1)&&lkMain1)||Object.values(lookAll()).find(v=>lookOwn(v))||'shiny';lkMatch(id);store();jingle();lkTrim();drawRoom();mascDraw();rmSay('ALL '+lkName(id)+'!');return}
+  if(e.target.closest('#lkall')){lkTry=null;const on=LKSLOTS.filter(s=>!lkNeeds(s)).map(s=>lookOf(s)).filter(v=>v);if(!on.length){blip(440,.06);drawRoom();rmSay('ALL PLAIN! PICK A LOOK, THEN MATCH ALL COPIES IT');return}const id=(on.includes(lkMain1)&&lookOwn(lkMain1)&&lkMain1)||on.find(v=>lookOwn(v))||'shiny';lkMatch(id);store();jingle();lkTrim();drawRoom();mascDraw();rmSay('ALL '+lkName(id)+'!');return}
   if(e.target.closest('#rmnorm')){rmNormal();return}
   if(e.target.closest('#lknone')){lkTry=null;save.look={};delete save.rbOn;store();blip(500,.06);lkTrim();drawRoom();mascDraw();rmSay('NO MOVING LOOKS NOW');return}
   const eq=e.target.closest('[data-eq]');
@@ -11873,7 +11943,7 @@ $('aminalroom').addEventListener('click',e=>{
     lkTry=null;SHOPS.slice(0,2).forEach(S=>{save[S.f]=pick(S).id});wearSettle();['fit','face','back'].forEach(t=>{const l=RMLIST[t]().filter(x=>freeX(x)||save.own['fit:'+x.id]);save[t]=l[Math.floor(Math.random()*l.length)].id});
     LKAMI.forEach(t=>{const l=LOOKS.filter(x=>x.id&&lookOwn(x.id,t));setLook(t,t!=='eyes'&&Math.random()<.6?l[Math.floor(Math.random()*l.length)].id:'')});store();blip(800,.06);drawRoom();mascDraw();rmSay('SURPRISE!')}
   if(e.target.closest('#rmsnap')){
-    const poses=['p1','p2','p3','p4'],s=$('rmsvg');poses.forEach(p=>s.classList.remove(p));void s.getBoundingClientRect();s.classList.add(poses[Math.floor(Math.random()*4)]);
+    const poses=['p1','p2','p3','p4'],s=$('rmsvg'),was=poses.findIndex(p=>s.classList.contains(p));poses.forEach(p=>s.classList.remove(p));void s.getBoundingClientRect();s.classList.add(poses[was<0?Math.floor(Math.random()*4):(was+1+Math.floor(Math.random()*3))%4]);
     rmSay(['TA-DA!','CHEESE!','SO FANCY!','WOW!'][Math.floor(Math.random()*4)]);jingle();buzz(12);
     const st=document.querySelector('.rmstage');if(st&&!reduceMo()){for(let i=0;i<22;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${10+Math.random()*80}%;background:${FXC[i%5]};animation-delay:${Math.random()*.3}s`;st.appendChild(c);setTimeout(()=>c.remove(),1600)}}else if(st){st.classList.add('glowit');setTimeout(()=>st.classList.remove('glowit'),900)}}
 });
@@ -12147,9 +12217,11 @@ function mountain(o){
 const LV_NEED=L=>60+20*L;
 function lvOf(x){let L=1;while(x>=LV_NEED(L)){x-=LV_NEED(L);L++}return {L,into:x,need:LV_NEED(L)}}
 const XP={goal:10,tro:20,badge:25};
-function xpNow(){
+/* 11.3: xpSee only looks, xpNow also keeps it */
+function xpNow(){return save.xp=xpSee()}
+function xpSee(){
   const x=Math.max(save.life|0,(save.tix|0)+(ST.spent|0))+(ST.spent|0)+XP.goal*(ST.goalsDone|0)+XP.tro*trCount()+XP.badge*bdN();
-  return save.xp=Math.max(save.xp|0,x)}
+  return Math.max(save.xp|0,x)}
 /* [level, rank name, prize key, prize name] */
 const RANKS=[[1,'ARCADE SPROUT','',''],[5,'BUTTON BOOPER','hat:boop','BOOP BUTTON HAT'],[10,'SNACK SCOUT','fit:bib','SNACK BIB'],[15,'JOYSTICK JUGGLER','hat:joy','JOYSTICK HAT'],[20,'TICKET TORNADO','fur:copper','SHINY PENNY FUR'],[25,'WAFFLE WIZARD','hat:waffle','WAFFLE HAT'],[30,'HIGH SCORE HERO','fit:belt','CHAMP BELT'],[35,'BOSS BONKER','hat:horns','BOSS HORNS'],[40,'SKY SKIPPER','fit:wings','FLUFFY WINGS'],[50,'COSMIC CHAMP','fur:cosmic','COSMIC FUR'],[60,'ARCADE LEGEND','hat:legend','LEGEND CROWN']];
 const RANK_TOP=60,RSTAR_PAY=150;
@@ -12555,7 +12627,7 @@ function a2Guide(){
     steps=['Open your browser menu (the three dots or the share icon).','Tap "Add to Home screen" or "Install app".','Tap "Add" or "Install".'];
     pic=`<svg viewBox="0 0 220 90"><rect x="4" y="4" width="212" height="82" rx="10" fill="#120e16" stroke="#6a5a7a" stroke-width="3"/><circle cx="196" cy="20" r="2.4" fill="#3fd0c0"/><circle cx="196" cy="27" r="2.4" fill="#3fd0c0"/><circle cx="196" cy="34" r="2.4" fill="#3fd0c0"/><text x="104" y="56" fill="#a898b8" font-size="10" text-anchor="middle" font-family="monospace">MENU IS TOP RIGHT</text></svg>`}
   const d=document.createElement('div');d.id='a2hs';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Add to Home Screen');
-  d.innerHTML=`<div class="box"><h2>ADD TO HOME SCREEN</h2>${pic}<ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${ios?'<p>The new icon starts a fresh game. Want to keep this one? First go to STATS and tap MAKE CODE, then COPY CODE. Later, open the new icon, go to STATS, paste the code and tap RESTORE.</p><p>A browser can clear a saved game after about a week without a visit. The new icon or a backup code keeps it safer.</p>':''}<div class="btns"><button class="go" id="a2ok">GOT IT</button></div></div>`;
+  d.innerHTML=`<div class="box"><h2>ADD TO HOME SCREEN</h2>${pic}<ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${ios?'<p>The new icon starts a fresh game. Want to keep this one? First go to STATS and tap COPY MY BACKUP CODE. Later, open the new icon, go to STATS, tap BRING BACK A GAME FROM A CODE, paste the code and tap BRING IT BACK.</p><p>A browser can clear a saved game after about a week without a visit. The new icon or a backup code keeps it safer.</p>':''}<div class="btns"><button class="go" id="a2ok">GOT IT</button></div></div>`;
   document.body.appendChild(d);$('a2ok').addEventListener('click',a2Close);$('a2ok').focus({preventScroll:true});d.addEventListener('click',e=>{if(e.target===d)a2Close()});
 }
 function a2Open(){
