@@ -388,11 +388,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .card .note{font:13px var(--px);color:var(--teal);animation:blink 1s steps(1) infinite}
 .card table{max-width:300px}
 /* the warning before AMINAL HUNGY: outside the themed part of the page, so it looks the same in every theme, and nothing behind it shows */
-#hgwarn{position:fixed;inset:0;z-index:2147483000;background:#0b0810;display:flex;overflow:auto;padding:16px}
+#hgwarn{position:fixed;inset:0;z-index:2147483000;background:#0b0810;display:flex;overflow:auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#hgwarn:focus{outline:none}
 #hgwarn>div{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px;text-align:center}
-#hgwarn p{margin:0;color:#fff;font-size:19px;line-height:1.5;font-weight:700}
+#hgwarn p{margin:0;color:#fff;font-size:20px;line-height:1.5;font-weight:700}
 #hgwarn button{min-height:56px;padding:8px 14px;border-radius:8px;border:2px solid #fff;font:13px var(--px);line-height:1.5;cursor:pointer;background:#241b33;color:#fff}
-#hgwarn #hgwno{background:#3fd0c0;color:#0d2422}
+#hgwarn #hgwyes{min-height:60px;font-size:16px;background:#3fd0c0;border-color:#3fd0c0;color:#0d2422}
+#hgwarn #hgwno{background:none}
+#hgwarn #hgwq{min-height:48px;background:none;border-color:transparent;font-size:10px;display:flex;align-items:center;justify-content:center;gap:12px}
+#hgwq i{flex:none;width:24px;height:24px;border:3px solid #fff;border-radius:4px;font:900 20px/18px system-ui,sans-serif;text-align:center}#hgwq[aria-checked=true] i::before{content:'\2713'}
+@media (orientation:landscape) and (max-height:500px){#hgwarn>div{max-width:740px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}#hgwarn p{grid-column:1;grid-row:1/4;align-self:center}#hgwarn button{grid-column:2}}
+#hgwback{min-height:48px;padding:8px 14px;border-radius:6px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:10px/1.5 var(--px);cursor:pointer}
 #hgwarn button:focus-visible,#hgwarn button:focus{outline:3px solid #ffc23d;outline-offset:3px}
 .rwarn{font-weight:700}
 .go{min-width:220px;min-height:60px;padding:0 22px;border-radius:8px;background:var(--main);color:#2a1712;font:15px var(--px);box-shadow:0 4px 0 #8c2412}
@@ -468,7 +474,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .card .earn svg{width:24px;height:16px}
 .card .mini{width:64px;height:64px}
 #boot{position:fixed;inset:0;z-index:50;background:#120e16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f6ede4;font-family:var(--px);text-align:center;transition:opacity .35s;touch-action:manipulation}
-#boot.out{opacity:0;pointer-events:none}
+#boot.out{opacity:0}
 #boot svg{width:112px;height:112px;animation:bootin .7s steps(7)}
 @keyframes bootin{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
 #boot h1{margin:0;font:19px/1.4 var(--px);color:var(--gold);text-shadow:3px 3px 0 #7a3a10;min-height:27px}
@@ -1623,6 +1629,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'11.4.3',date:'DEC 25, 2026',lead:'A CLEARER FIELD GOAL AND A CALMER AMINAL HUNGY',
+   better:[
+    ['FEWER STAR CATCH LIVES','A heart still gives a life, but now it takes 3 gold stars for one, because lives came too fast. Scores start fresh, and your old best stays.','catch'],
+    ['A CALMER AMINAL HUNGY','Coins, stars, tickets, notes, number tiles and the places behind them flicker less, because so much going by fast can be hard on your eyes. It still flashes, so the warning stays. The run plays just as before.','hungy'],
+    ["EASIER TO SEE","In AMINAL HUNGY, squares and letters under water now have a light frame, because they were hard to see there.","hungy"],
+    ['HR CHALLENGE','BIG FLY is now called HR CHALLENGE. HR is short for home run, and we like this name better. It plays just the same, and your scores and trophies stay.','hrderby'],
+    ['EVERY AMINAL IS THEY','Every Aminal is now called they, because every Aminal is for everybody. Two trophies are now called CHAMP, and if you won them you keep them.',''],
+    ["FIELD GOAL: A WIND YOU CAN SEE","Leaves, flags and a wind sock beside the posts all show the one way the wind blows, because it was hard to see before. In your first windy kicks a dotted line shows where the wind takes the ball.","fieldgoal"],
+    ["FIELD GOAL: BLUE THUNDER HELPS","When you just miss, BLUE THUNDER gallops by and carries the ball in. Before, a gust did that and it turned the flags, so the wind looked wrong. Fly through a horseshoe to call them again.","fieldgoal"],
+    ["FIELD GOAL: IT GOES WHERE YOU SWIPE","The ball flies the way your swipe points, because a bent swipe looked like wind. KICK shows how far, and a miss tells you why. Scores start fresh because kicks fly a little differently, and your old best stays.","fieldgoal"],
+    ["FIELD GOAL: FLAG ON THE PLAY","After two misses in a row, a yellow flag lands on the grass and your next kick is closer, so you can see why it got easier. A kick from 20 yards can't get any closer.","fieldgoal"],
+    ["YOU CAN TURN THE WARNING OFF","Seeing the same card every time can get old, so tap DON'T SHOW THIS AGAIN on it. The warning words stay on the start card of AMINAL HUNGY, and SHOW THE WARNING AGAIN brings the card back.","hungy"]],
+   fixed:[
+    ['THE LOADING SCREEN KEEPS YOUR TAP','A tap to skip it could also press the button hiding behind it, so now the whole tap belongs to that screen.',''],
+    ['ONE TAP TOO MANY','A second tap on the way home could open a game by mistake, so home now waits a short moment.','']]},
  {v:'11.4.2',date:'DEC 25, 2026',lead:'A WARNING BEFORE AMINAL HUNGY',
    better:[
     ['FLASHING PICTURES: A WARNING','AMINAL HUNGY has fast moving, flashing pictures, and on phones and tablets they flash more than we want. So now it tells you first, and you can pick another game. We are working on a calmer one.','hungy']]},
@@ -1645,10 +1666,10 @@ const VERSIONS=[
     ['PLAY RIGHT FROM STATS','All games go from A to Z with your best score and a PLAY button, because you had to go back and look for the game.']],
    better:[
     ['ONE BUTTON FOR YOUR BACKUP CODE','COPY MY BACKUP CODE always takes your game as it is right now, because a second tap on the old button could copy an older code.'],
-    ['YOUR AMINAL SIDEWAYS','With your device sideways he stays on the left while you pick clothes, because he used to leave the screen.'],
+    ['YOUR AMINAL SIDEWAYS','With your device sideways your Aminal stays on the left while you pick clothes, because Aminal used to leave the screen.'],
     ['THE BIG SLEIGH GOAL IS EASIER','Fill all 8 chimneys in one flight on any sleigh ride, because only ride 4 or later counted and that was too hard.']],
    fixed:[
-    ['POSE STAYS IN THE PICTURE','Every pose fits the frame, because your Aminal fell out of it when he stood on his head.'],
+    ['POSE STAYS IN THE PICTURE','Every pose fits the frame, because your Aminal fell out of it when they stood on their head.'],
     ['A NEW POSE WITH EVERY TAP','You never get the same pose twice in a row, because that looked like a button that did nothing.'],
     ['AMINAL HUNGY IS IN YOUR STATS','Your longest snack run stands with the other games, because it was missing from the list.','hungy'],
     ['MOVING LOOKS KEEP MOVING','Your moving looks no longer stand still on some screens, because one special prize got in their way.'],
@@ -1662,7 +1683,7 @@ const VERSIONS=[
     ['BACKUP CODES SHOW BOTH GAMES','You see both games side by side before anything changes, because a code replaces your whole game.'],
     ['NO MORE GUESSING AT THE FREE BOX','A full box has a 1 in 10 chance of a prize, while there are prizes left, and an early box has none.'],
     ['THE LETTERS COME WITH THE ARCADE','Your device does not have to ask Google for them any more.'],
-    ['TWO BUTTONS SAY WHAT THEY DO','SNAP SHOT is POSE, because no picture is saved, and ALL PLAIN is STOP MOVING LOOKS, because his clothes stay on.']],
+    ['TWO BUTTONS SAY WHAT THEY DO','SNAP SHOT is POSE, because no picture is saved, and ALL PLAIN is STOP MOVING LOOKS, because your Aminal\'s clothes stay on.']],
    fixed:[
     ['MINI GOLF: THE TORNADO HELPS','It only stands where the way to the hole is free, because it used to throw your ball into walls.','golf'],
     ['STACK UP: SEE YOUR BLOCK','With your device sideways the block stays on the screen, because it slid off the top after 8 blocks.','stack'],
@@ -1725,8 +1746,8 @@ const VERSIONS=[
    'Game numbers now count fixes too, like ODD ONE v1.5.1. A fix never touches your scores']},
  {v:'10.1',date:'DEC 22, 2026',big:true,lead:'TOY BOX IS OVERFLOWING!',items:[
    'Four new toys and a much bigger WORD BOARD',
-   'ASK AMINAL: he moved into a snow globe and now he knows everything. Ask, shake, and get 100 percent silly wisdom',
-   'SQUISHY AMINAL: poke him, pull him, let go. BOING! He is made of jelly and giggles',
+   'ASK AMINAL: Aminal moved into a snow globe and now knows everything. Ask, shake, and get 100 percent silly wisdom',
+   'SQUISHY AMINAL: poke, pull and let go. BOING! They are made of jelly and giggles',
    'SILLY PIANO: finally, a song that goes QUACK MOO BOING',
    'FIDGET BOARD: spin it, flip it, click it, pop it. Your thumbs asked for this',
    'WORD BOARD: 108 words, tongue twisters, 5 voices and a SILLY STORY button. Captain Waffle is involved']},
@@ -1749,7 +1770,7 @@ const VERSIONS=[
    'HATS: 14 of them have a new shape. The WIZARD HAT flops, and the HUNGYS and SNACKS caps got new shapes',
    'CLOTHES: new cuts for almost everything. The PIZZA PJS have a real slice on the tummy. Please do not lick your screen',
    'The tux has tails now. The bee suit has a stinger. Do not mix them up',
-   'KINDS: CAT, DOG, BUNNY, FOX, BEAR, PANDA, OWL and UNICORN got new faces and ears. The FOX brought his own tail',
+   'KINDS: CAT, DOG, BUNNY, FOX, BEAR, PANDA, OWL and UNICORN got new faces and ears. The FOX brought their own tail',
    'FURS: BERRY has seeds, CHROME shines, SNOW has snowflakes and COSMIC has stars. RAINBOW fur is now RAINBOW STRIPES',
    'MOVING LOOKS: the pictures in PRIZES show what each one does, even when they sit still. RAINBOW is now called MOVING RAINBOW',
    'Had RAINBOW fur already? MOVING RAINBOW is yours for free, so your colors can keep sliding',
@@ -1761,9 +1782,9 @@ const VERSIONS=[
  {v:'8.1.0',date:'DEC 22, 2026',big:true,lead:'ONE BIG HUNGY FAMILY',items:[
    'AMINAL HUNGY has a family now! Four brand new games, and Aminal is hungry in every single one',
    'HUNGY SLING: a bow with sticky arrows. Pull down, aim, let go, POP! The snacks fly by and the wind has opinions',
-   'HUNGY SQUEEZE: hold Aminal with two fingers, stretch him, turn him and fit him through the hole in the wall. He says it tickles',
+   'HUNGY SQUEEZE: hold Aminal with two fingers, stretch, turn and fit Aminal through the hole in the wall. Aminal says it tickles',
    'HUNGY TWINS: one Aminal for each thumb. Both are starving. Do not feed them socks',
-   'HUNGY TRAIL: draw a line and Aminal eats his way along it. Long lines, more points, fuller tummy',
+   'HUNGY TRAIL: draw a line and Aminal eats their way along it. Long lines, more points, fuller tummy',
    'THE BAND IS HERE! Drums, bass, keys and bells play along in BEAT TAP, SWEET SPOT, STACK UP and ROPE DROP. Keep a streak going and they wake up one by one',
    'BEAT TAP: with MUSIC on, your taps play the tune of your own SONG. Miss one and somebody drops a stick. Headphones playing late? Tap SOUND LATE? under START',
    'MOVING LOOKS: 14 of them, from SHINY to LAVA LAMP. Get one once and stick it on anything: fur, hats, clothes, your ball, even your car',
@@ -1794,8 +1815,8 @@ const VERSIONS=[
    'Your best scores, tickets, badges, trophies and prizes all stay']},
  {v:'7.5.0',date:'DEC 21, 2026',lead:'BLUE THUNDER',items:[
    'A rare surprise in AMINAL HUNGY: when the sky goes dark and two red eyes light up, get ready to jump on!',
-   'BLUE THUNDER is a giant blue horse, and he is on your side. He never bumps you and never costs a heart',
-   'Ride him to unlock the BLUE THUNDER kind of Aminal, or get it in PRIZES for 17500 tickets',
+   'BLUE THUNDER is a giant blue horse, and they are on your side. They never bump you and never cost a heart',
+   'Ride them to unlock the BLUE THUNDER kind of Aminal, or get it in PRIZES for 17500 tickets',
    'A new secret badge',
    'AMINAL HUNGY is now 3.1. You keep your best runs, tickets, badges, trophies and prizes']},
  {v:'7.4.0',date:'DEC 21, 2026',lead:'AMINAL HUNGY 3.0',items:[
@@ -1908,8 +1929,8 @@ const VERSIONS=[
    'New clothes: Hungys and Snacks caps and jerseys, a goalie mask, pilot goggles, a scuba mask, a jetpack and a rainbow scarf. Some only come from full boxes and welcome packs',
    'YOUR AMINAL: a new room to dress up your Aminal, spin a random outfit and strike a pose',
    'Twelve kinds of Aminal to find, from cat and dog to a secret one. They stand on a shelf in YOUR AMINAL. Tap one to wear that look everywhere',
-   'A little Aminal visits you in the games once you have a high score there. Tap him to collect him and earn a few tickets. Badges: AMINAL SPOTTER, HUNTER and LEGEND',
-   'Your Aminal is the star: he is the batter, kicker, golfer and shooter, and he faces every boss',
+   'A little Aminal visits you in the games once you have a high score there. Tap to collect them and earn a few tickets. Badges: AMINAL SPOTTER, HUNTER and LEGEND',
+   'Your Aminal is the star: the batter, kicker, golfer and shooter who faces every boss',
    'ADD TO HOME SCREEN: a button in STUFF puts the arcade on your phone like an app',
    'A calmer menu: ARCADE RUN, YOUR AMINAL, PRIZES and STUFF. Scores, trophies, songs and settings now live in STUFF',
    'NEW: MATH MOUNTAIN v1.0. Climb a mountain with math puzzles. Bandits only take coins from this climb, and you can win them back. A peak puzzle drops a Dustbanner. No timer, and every right answer scores',
@@ -1934,9 +1955,9 @@ const VERSIONS=[
    'NEW GAME: Aminal Hungy! Aminal runs through the City, Forest, Beach, Mountains, Desert, Candy Land, a Volcano and The Moon. Tap JUMP (tap again to double jump) to hop over bowling balls, cars, pucks, bricks, boats, paper planes, meteors and more',
    'Grab snacks, tickets, shields and magnets. Slow-mo clocks and spring shoes help too. Eat 10 snacks to win back a heart',
    'Eat 5 snacks to go SUPER HUNGY: bigger, faster and smashing everything in the way',
-   'No high score in Aminal Hungy. The longer he runs, the more tickets you earn',
+   'No high score in Aminal Hungy. The longer Aminal runs, the more tickets you earn',
    '42 new badges, including Strike, Turkey, Hole in One, Home Run, a top score in each Sports game, long Aminal Hungy runs and To the Moon',
-   'New prizes: Aminal fur colors, hats and outfits he wears everywhere, 9 more themes, ball skins, score trails, sound packs and bonus music',
+   'New prizes: Aminal fur colors, hats and outfits to wear everywhere, 9 more themes, ball skins, score trails, sound packs and bonus music',
    'A Mystery Box in Prizes gives you a random prize you don\'t have yet',
    'Objects in Aminal Hungy have outlines and glow so they stand out on every background',
    'Sound and Music start off for new players. If you already played, your choice stays',
@@ -4723,7 +4744,7 @@ const HOLIDAYS=[
   cap:()=>'<path d="M3.4 184v-2.4q0 -4 6 -4H120q6 0 6 4v2.4q-4 2.6 -8 0q-5 3 -10 0q-7 3.4 -14 0q-8 2.8 -16 0q-9 3.2 -18 0q-8 3 -16 0q-9 3.2 -17 0q-5 2.6 -10 0q-7 3 -14 0z" fill="#fff" stroke="#9fb4da" stroke-width=".7"/>',
   road:()=>'<g transform="translate(80 0)"><path d="M0 143V140q3 -7 12 -7H54q8 0 11 7V143Z" fill="#f6f9ff" stroke="#2a1712" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"/><path d="M6 136H60" stroke="#cfddf6" stroke-width="2"/></g><g class="xm-sh" transform="translate(38 170) scale(1.35)" fill="#1d1420"><ellipse cx="15" cy="0" rx="15" ry="1.5"/><ellipse cx="40.3" cy="0" rx="5.4" ry="1.2"/><ellipse cx="56.3" cy="0" rx="5.4" ry="1.2"/><ellipse cx="72.3" cy="0" rx="5.4" ry="1.2"/></g>',
   front:xmFront,fresh:()=>{const s=$('xmseat');if(s)s.innerHTML=xmPic(xmMe())},spot:xmSnow,tap:xmTap,
-  lines:['BRRR! HI THERE!','I AM SNOW HAPPY!','DO NOT EAT MY NOSE!','HE TOOK THE SLEIGH!','I KEEP HIS SPOT COLD!','I AM ALL SNOW, NO FUR','SNOW PROBLEM!','TAP THE SLEIGH!']},
+  lines:['BRRR! HI THERE!','I AM SNOW HAPPY!','DO NOT EAT MY NOSE!','AMINAL TOOK THE SLEIGH!','I KEEP THE SPOT COLD!','I AM ALL SNOW, NO FUR','SNOW PROBLEM!','TAP THE SLEIGH!']},
  css:`@keyframes xmlp{0%,38%{transform:translateY(0);animation-timing-function:ease-in-out}48%{transform:translateY(-9.8px)}87.1%{transform:translateY(-9.8px);animation-timing-function:ease-in-out}97.1%,100%{transform:translateY(0)}}
 @keyframes xmsh{0%,38%{opacity:.5}48%,87.1%{opacity:.22}97.1%,100%{opacity:.5}}
 /* the coin of the front page, with its own name and its own times: here it only rolls as far as the first of the team */
@@ -4772,7 +4793,7 @@ const HOLIDAYS=[
  fall:'inset:-200px 0 0;opacity:.6;animation:pnfall 26s linear infinite;background-image:radial-gradient(2.8px 2.8px at 18px 24px,#ff7ad9 60%,transparent 65%),radial-gradient(2.8px 2.8px at 84px 70px,#ffe066 60%,transparent 65%),radial-gradient(2.8px 2.8px at 150px 130px,#9fe8ff 60%,transparent 65%),radial-gradient(2.8px 2.8px at 52px 160px,#8ad13f 60%,transparent 65%),radial-gradient(2.8px 2.8px at 120px 20px,#ff3b3b 60%,transparent 65%),radial-gradient(2.8px 2.8px at 10px 110px,#ffc23d 60%,transparent 65%);background-size:180px 200px',
  game:{kind:'snack',tip:'FIREWORKS: Every snack lights one. Get more in a row for bigger ones. A lost heart starts a new row.',make:pnRun},
  jingle:[[0,587,.09,'triangle',.045],[150,587,.07,'triangle',.035],[300,740,.09,'triangle',.045],[450,659,.09,'triangle',.045],[600,880,.12,'triangle',.045],[820,740,.09,'triangle',.04],[980,988,.2,'triangle',.045]],
- gift:{items:['hat:popper','fit:confet'],title:'A PARTY SUIT FOR YOU!',line:'He ate the whole year. Put the suit on in YOUR AMINAL.',back:'HAPPY NEW YEAR AGAIN!'},
+ gift:{items:['hat:popper','fit:confet'],title:'A PARTY SUIT FOR YOU!',line:'Aminal ate the whole year. Put the suit on in YOUR AMINAL.',back:'HAPPY NEW YEAR AGAIN!'},
  trophy:{levels:[{t:'PLAY A GAME ON DECEMBER 31 OR JANUARY 1',k:'r',n:1,pay:20},{t:'EAT A SNACK AND LIGHT A FIREWORK',k:'f',n:1,pay:20},{t:'LIGHT 10 FIREWORKS IN ALL',k:'f',n:10,pay:40},{t:'GET 3 SNACKS IN A ROW',k:'b',n:3,pay:60},{t:'GET 5 SNACKS IN A ROW',k:'b',n:5,pay:100},{t:'LIGHT 60 FIREWORKS IN ALL',k:'f',n:60,pay:120},
   {t:'GET 8 SNACKS IN A ROW',k:'b',n:8,pay:150},{t:'LIGHT 5 DONUTS IN ALL',k:'n',n:5,pay:200},{t:'GET 12 IN A ROW: THE GIANT FACE',k:'b',n:12,pay:300},{t:'2 GIANT FACES BEFORE YOU LOSE A HEART',k:'t',n:2,pay:500}]},
  goals:[{t:'LIGHT 3 FIREWORKS',k:'f',n:3,pay:25,note:'Every snack in AMINAL HUNGY is one.'},{t:'GET 3 SNACKS IN A ROW',k:'b',n:3,pay:50,note:'In one run. A lost heart starts a new row.'},{t:'LIGHT 20 FIREWORKS IN ALL',k:'f',n:20,pay:100,note:'Every snack counts, in every run.'}],
@@ -4853,8 +4874,8 @@ const HOLIDAYS=[
   {t:'ALL 10 SIGNS RIGHT, THEN BIG GRUMP',k:'perfect',n:1,pay:500}]},
  goals:[{t:'GIVE 3 HUGS',k:'hugs',n:3,pay:25},
   {t:'GIVE 10 HUGS',k:'hugs',n:10,pay:50},
-  {t:'HUG BIG GRUMP',k:'grump',n:1,pay:100,note:'He waits at the end of the third walk.'}],
- prize:{title:'ALL 3 GOALS DONE!',line:'He is asleep. He likes it here.',list:['hat:grumph',300,350,400]},
+  {t:'HUG BIG GRUMP',k:'grump',n:1,pay:100,note:'They wait at the end of the third walk.'}],
+ prize:{title:'ALL 3 GOALS DONE!',line:'They are asleep. They like it here.',list:['hat:grumph',300,350,400]},
  shelf:'COMES BACK FEBRUARY 14',
  uses:{page:[['.scar-anim','21.0s'],['#masc','92 94']]}},
 /* END ENTRY valentine */
@@ -4882,7 +4903,7 @@ const HOLIDAYS=[
  gift:{items:['hat:cloverh','fit:goldb'],title:'A LUCKY SUIT FOR YOU!',line:'Lucky hat. It smells like lunch. Yours for good.',back:'LUCKAMINAL IS BACK!'},
  trophy:{levels:[{t:'PLAY A GAME ON CLOVER DAY',k:'r',n:1,pay:20},{t:'LAND IN THE POT',k:'pots',n:1,pay:20},{t:'5 LUCKY CLOVERS IN ALL',k:'clovers',n:5,pay:40},{t:'LAND IN THE POT 3 TIMES IN ALL',k:'pots',n:3,pay:60},{t:'30 LUCKY CLOVERS IN ALL',k:'clovers',n:30,pay:100},{t:'10 LUCKY CLOVERS IN ONE SLIDE',k:'most',n:10,pay:120},{t:'60 LUCKY CLOVERS IN ALL',k:'clovers',n:60,pay:150},{t:'15 IN ONE SLIDE AND NO PLAIN LEAF',k:'clean',n:15,pay:200},{t:'18 IN ONE SLIDE AND NO PLAIN LEAF',k:'clean',n:18,pay:300},{t:'ALL 20, NO PLAIN LEAF AND NO CLOUD',k:'full',n:1,pay:500}]},
  goals:[{t:'LAND IN THE POT',k:'pots',n:1,pay:25},{t:'10 LUCKY CLOVERS IN ONE SLIDE',k:'most',n:10,pay:50},{t:'15 LUCKY CLOVERS IN ONE SLIDE',k:'most',n:15,pay:100,note:'The third slide has 20. Leaves cost nothing.'}],
- prize:{title:'ALL 3 GOALS DONE!',line:'The pot is empty. He licked it.',list:['hat:kettleh',300,350,400]},
+ prize:{title:'ALL 3 GOALS DONE!',line:'The pot is empty. Aminal licked it.',list:['hat:kettleh',300,350,400]},
  shelf:'COMES BACK MARCH 17'},
 /* END ENTRY patrick */
 /* BEGIN ENTRY easter */
@@ -5093,7 +5114,7 @@ const HOLIDAYS=[
  gift:{items:['hat:pailh','fit:sheetc'],title:'A BOO SUIT FOR YOU!',line:'Boo! It is me. The flowers gave it away. Yours for good.',back:'SPOOKYMINAL IS BACK!'},
  trophy:{levels:[{t:'PLAY A GAME ON HALLOWEEN',k:'r',n:1,pay:20},{t:'VISIT ONE DOOR',k:'doors',n:1,pay:20},{t:'3 GOOD BOOS IN ALL',k:'boos',n:3,pay:40},{t:'4 GOOD BOOS IN A ROW',k:'row',n:4,pay:60},{t:'20 GOOD BOOS IN ALL',k:'boos',n:20,pay:100},{t:'6 GOOD BOOS IN A ROW',k:'row',n:6,pay:120},{t:'40 GOOD BOOS IN ALL',k:'boos',n:40,pay:150},{t:'8 GOOD BOOS IN A ROW',k:'row',n:8,pay:200},{t:'60 GOOD BOOS IN ALL',k:'boos',n:60,pay:300},{t:'10 DOORS, 10 GOOD BOOS',k:'row',n:10,pay:500}]},
  goals:[{t:'3 GOOD BOOS',k:'boos',n:3,pay:25},{t:'3 GOOD BOOS IN A ROW',k:'row',n:3,pay:50},{t:'25 GOOD BOOS IN ALL',k:'boos',n:25,pay:100,note:'Every street counts.'}],
- prize:{title:'ALL 3 GOALS DONE!',line:'He hugs your head. He is a bat.',list:['hat:bath',300,350,400]},
+ prize:{title:'ALL 3 GOALS DONE!',line:'They hug your head. They are a bat.',list:['hat:bath',300,350,400]},
  shelf:'COMES BACK OCTOBER 31'},
 /* END ENTRY halloween */
 /* BEGIN ENTRY thanks */
@@ -5118,7 +5139,7 @@ const HOLIDAYS=[
  game:{kind:'ride',tip:'TABLE HOP: Hop from dish to dish and keep the cloth clean. Pays tickets, never meters.',make:gobRide,
   pays:{dishes:2},flown:[[1.175,2.225,3.675,4.825,6.175,7.225],[.875,1.825,2.775,4.425,5.375,6.275,7.775,9.375,10.275,11.225,12.125],[.45,1.55,2.6,4.3,5.413,5.713,6.8,7.7,8.6,10.2,11.363,11.663,12.7,13.75,14.7,15.75,16.613,16.913]]},
  jingle:[[0,349,0.16,'triangle',0.04],[180,440,0.16,'triangle',0.04],[360,523,0.16,'triangle',0.04],[540,440,0.16,'triangle',0.04],[720,466,0.16,'triangle',0.04],[900,392,0.16,'triangle',0.04],[1260,440,0.16,'triangle',0.04],[1440,523,0.16,'triangle',0.04],[1620,698,0.16,'triangle',0.04],[1800,587,0.16,'triangle',0.04],[1980,523,0.16,'triangle',0.04],[2340,349,0.16,'triangle',0.04]],
- gift:{items:['hat:wreathh','fit:napkinp'],title:'A DINNER SUIT FOR YOU!',line:'He shared. It was hard. He did it. Yours for good.',back:'GOBBLAMINAL IS BACK!'},
+ gift:{items:['hat:wreathh','fit:napkinp'],title:'A DINNER SUIT FOR YOU!',line:'Aminal shared. It was hard. They did it. Yours for good.',back:'GOBBLAMINAL IS BACK!'},
  trophy:{levels:[{t:'PLAY A GAME ON THANKSGIVING',k:'r',n:1,pay:20},{t:'LAND ON ONE DISH',k:'dishes',n:1,pay:20},{t:'LAND ON 10 DISHES IN ALL',k:'dishes',n:10,pay:40},{t:'5 DISHES, CLEAN CLOTH',k:'row',n:5,pay:60},{t:'LAND ON 30 DISHES IN ALL',k:'dishes',n:30,pay:100},{t:'8 DISHES, CLEAN CLOTH',k:'row',n:8,pay:120},{t:'LAND ON 60 DISHES IN ALL',k:'dishes',n:60,pay:150},{t:'12 DISHES, CLEAN CLOTH',k:'row',n:12,pay:200},{t:'14 DISHES, CLEAN CLOTH',k:'row',n:14,pay:300},{t:'16 DISHES, CLEAN CLOTH',k:'row',n:16,pay:500}]},
  goals:[{t:'LAND ON 10 DISHES',k:'dishes',n:10,pay:25},{t:'6 DISHES, CLEAN CLOTH',k:'row',n:6,pay:50,note:'In a row. One hop per dish.'},{t:'LAND ON 60 DISHES IN ALL',k:'dishes',n:60,pay:100,note:'Every table counts, with clean paws.'}],
  prize:{title:'ALL 3 GOALS DONE!',line:'A gravy boat for your head. Do not lean over.',list:['hat:gravyh',300,350,400]},
@@ -5181,7 +5202,7 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="21" width="48" height="10" fill="#3a2f44"/><rect x="20" y="21" width="14" height="10" fill="#ffc23d"/><rect x="25" y="12" width="5" height="28" fill="#ff5a3c"/></svg>'},
  {id:'pairs',name:'PAIR UP',tip:'Flip two cards at a time and match all eight pairs.',low:true,hud:'TIME',end:'SECONDS TO MATCH ALL',
   icon:'<svg viewBox="0 0 52 52"><rect x="3" y="6" width="21" height="30" rx="3" fill="#f6ede4"/><circle cx="13.5" cy="21" r="6" fill="#ff5a3c"/><rect x="28" y="16" width="21" height="30" rx="3" fill="#2a2132" stroke="#3fd0c0" stroke-width="2"/></svg>'},
- {id:'catch',lives:5,name:'STAR CATCH',tip:'Hearts and gold stars give a life back. Drag the tray to catch falling stars.',hud:'SCORE',end:'STAR POINTS (GOLD = 5)',
+ {id:'catch',lives:5,name:'STAR CATCH',tip:'A heart or 3 gold stars give a life. Drag the tray to catch falling stars.',hud:'SCORE',end:'STAR POINTS (GOLD = 5)',
   icon:'<svg viewBox="0 0 52 52"><polygon points="26,4 30,15 42,15 32,22 36,33 26,26 16,33 20,22 10,15 22,15" fill="#ffc23d"/><rect x="8" y="40" width="36" height="8" rx="2" fill="#3fd0c0"/></svg>'},
  {id:'sweep',lives:3,cap:3,name:'SNACK SWEEPER',tip:'Open every snack. A number tells you how many stinky socks touch that square. Mark the socks and work out where they hide. No clock.',hud:'SCORE',end:'SNACK POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><g stroke="#120e16" stroke-width="2"><rect x="3" y="3" width="22" height="22" fill="#17121d"/><rect x="27" y="3" width="22" height="22" fill="#6b5480"/><rect x="3" y="27" width="22" height="22" fill="#6b5480"/><rect x="27" y="27" width="22" height="22" fill="#17121d"/></g><path d="M9 9h10v2h2v8h-2v2H9v-2H7v-8h2z" fill="#d9a066"/><path d="M11 11h3v3h-3zM15 16h3v3h-3z" fill="#5a2f14"/><path d="M33 31h6v9h2v2h4v4H35v-2h-2z" fill="#8ad13f"/><path d="M33 33h6v2h-6z" fill="#f6ede4"/></svg>'},
@@ -5227,19 +5248,19 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><rect x="12" y="4" width="28" height="18" fill="#f6ede4" stroke="#120e16" stroke-width="2.5"/><rect x="21" y="10" width="10" height="8" fill="none" stroke="#ff5a3c" stroke-width="2"/><rect x="14" y="22" width="24" height="4" fill="#ff5a3c" stroke="#120e16" stroke-width="2"/><path d="M17 26 l4 10 M35 26 l-4 10 M26 26 v10" stroke="#f6ede4" stroke-width="2"/><circle cx="24" cy="44" r="7" fill="#ff8a00" stroke="#120e16" stroke-width="2.5"/></svg>'},
  {id:'kick',lives:5,grace:800,earn:6,name:'PENALTY KICK',tip:'5 lives. Earn bonus lives: 6 goals win one. Swipe toward the goal to shoot past the diving goalie. Curve your swipe to bend the ball. Corners score 3.',hud:'SCORE',end:'GOAL POINTS',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" fill="#257d44"/><path d="M8 24 V8 H44 V24" fill="none" stroke="#fff" stroke-width="4"/><rect x="21" y="10" width="10" height="12" fill="#ff5a3c" stroke="#120e16" stroke-width="2"/><circle cx="26" cy="40" r="6" fill="#fff" stroke="#120e16" stroke-width="2.5"/><rect x="24" y="38" width="4" height="4" fill="#120e16"/></svg>'},
- {id:'derby',lives:5,cardExtra:leagueCard,name:'AMINAL LEAGUE BASEBALL',tip:'Bat and pitch for 3 innings. Pick a pitch, then tap in the box to throw. The Hungys against the Snacks. Big Fly is a quick mode inside.',hud:'SCORE',end:'POINTS',
+ {id:'derby',lives:5,cardExtra:leagueCard,name:'AMINAL LEAGUE BASEBALL',tip:'Bat and pitch for 3 innings. Pick a pitch, then tap in the box to throw. The Hungys against the Snacks. HR Challenge is a quick mode inside.',hud:'SCORE',end:'POINTS',
   icon:'<svg viewBox="0 0 52 52"><path d="M26 6 L46 28 L26 48 L6 28 Z" fill="#c98a4b" stroke="#f6ede4" stroke-width="2"/><rect x="34" y="6" width="6" height="34" fill="#d9a066" stroke="#120e16" stroke-width="2" transform="rotate(35 37 23)"/><circle cx="18" cy="20" r="6" fill="#fff" stroke="#120e16" stroke-width="2.5"/></svg>'},
  {id:'golf',name:'MINI GOLF',untimed:true,tip:'A 9-hole round. Pull back and let go to putt. Bounce off walls and bumpers. Fewer strokes score more. The tiny tornado blows your ball to the hole. The gopher kicks it away.',hud:'SCORE',end:'GOLF POINTS',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" fill="#2f9e55" stroke="#6b3a1f" stroke-width="4"/><circle cx="34" cy="16" r="5" fill="#0b0810"/><rect x="33" y="2" width="2" height="14" fill="#f6ede4"/><path d="M35 3 l10 3 -10 3z" fill="#ff3b3b"/><rect x="10" y="26" width="22" height="6" fill="#a26a33" stroke="#120e16" stroke-width="2"/><circle cx="18" cy="42" r="5" fill="#fff" stroke="#120e16" stroke-width="2.5"/></svg>'},
  {id:'bowl',name:'BOWLING',untimed:true,cardExtra:bowlCard,tip:'A full 10-frame game. Swipe up to roll, at an angle to curve. TRICK ALLEY is a second game inside.',hud:'SCORE',end:'FINAL BOWLING SCORE',
   icon:'<svg viewBox="0 0 52 52"><rect x="10" y="2" width="32" height="48" fill="#d9a066"/><g stroke="#120e16" stroke-width="2"><ellipse cx="20" cy="10" rx="4" ry="5" fill="#fff"/><ellipse cx="32" cy="10" rx="4" ry="5" fill="#fff"/><ellipse cx="26" cy="18" rx="4" ry="5" fill="#fff"/></g><circle cx="26" cy="40" r="8" fill="#7a5cff" stroke="#120e16" stroke-width="2.5"/></svg>'},
- {id:'fieldgoal',lives:5,grace:800,cap:6,name:'FIELD GOAL',tip:'Swipe up to kick. A longer swipe flies farther, a bent swipe bends the ball. Watch the flag! Your GUST blows a near miss in.',hud:'SCORE',end:'FIELD GOAL POINTS',endTop:()=>fgEnd(),
+ {id:'fieldgoal',lives:5,grace:800,cap:6,name:'FIELD GOAL',tip:'Swipe up to kick. A longer swipe flies farther. The wind pushes the ball, so aim the other way. BLUE THUNDER helps when you just miss.',hud:'SCORE',end:'FIELD GOAL POINTS',endTop:()=>fgEnd(),
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" fill="#251c56"/><rect x="2" y="36" width="48" height="14" fill="#2a8248"/><rect x="2" y="42" width="48" height="2" fill="#e6f6e9"/><path d="M10 5V27H42V5M26 27V41" fill="none" stroke="#120e16" stroke-width="7"/><path d="M10 5V27H42V5M26 27V41" fill="none" stroke="#ffe14d" stroke-width="3.5"/><ellipse cx="26" cy="14" rx="9.5" ry="6" fill="#8c4a1f" stroke="#fff3c4" stroke-width="1.6"/><path d="M21.5 14H30.5M24 11.7V16.3M28 11.7V16.3" stroke="#fff" stroke-width="1.5"/></svg>'},
  {id:'puck',lives:5,grace:800,earn:5,name:'PUCK SHOT',tip:'5 lives. Earn bonus lives: 5 goals win one. Swipe to slide the puck past the defenders and the goalie into the net. Or pass to a teammate with a star, who shoots for you. The banana peel trips the goalie. The penguin steals your puck.',hud:'SCORE',end:'GOAL POINTS',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" fill="#e9f5fb"/><path d="M14 14 V4 H38 V14" fill="none" stroke="#d33" stroke-width="3"/><rect x="0" y="25" width="52" height="3" fill="#d33"/><rect x="28" y="18" width="16" height="12" fill="#ff3b3b" stroke="#120e16" stroke-width="2"/><ellipse cx="18" cy="42" rx="8" ry="5" fill="#120e16" stroke="#7a8a9a" stroke-width="2"/></svg>'},
  {id:'sling',lives:5,grace:700,earn:10,more:1,name:'HUNGY SLING',tip:'Pull down, aim and let go. Your sticky arrows catch flying snacks. Watch the wind! The lucky star puts the wind to bed. The pigeon is not a snack.',hud:'SCORE',end:'SNACK POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="48" height="48" rx="5" fill="#294277"/><path d="M12 30 Q26 14 40 30" fill="none" stroke="#c98a4b" stroke-width="4"/><path d="M12 30 L26 40 L40 30" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="24.5" y="14" width="3" height="25" fill="#d9a066"/><rect x="20" y="9" width="12" height="6" fill="#ff5a3c" stroke="#120e16" stroke-width="1.5"/><rect x="17" y="35.2" width="17.6" height="15.4" fill="#120e16"/><rect x="17.88" y="33" width="4.4" height="4.4" fill="#ff8a00"/><rect x="29.32" y="33" width="4.4" height="4.4" fill="#ff8a00"/><rect x="18.32" y="36.52" width="14.96" height="12.76" fill="#3fd0c0"/><rect x="20.52" y="39.6" width="2.64" height="3.08" fill="#120e16"/><rect x="28.44" y="39.6" width="2.64" height="3.08" fill="#120e16"/><rect x="23.6" y="44" width="4.4" height="3.08" fill="#ff5a7a"/><circle cx="43" cy="10" r="6" fill="#ff6fc0" stroke="#120e16" stroke-width="2"/><circle cx="43" cy="10" r="2" fill="#294277"/></svg>'},
- {id:'squeeze',lives:5,grace:700,earn:12,more:1,name:'HUNGY SQUEEZE',tip:'Stretch and turn Aminal with two fingers to fit the hole. The gopher moves the hole. One finger works too: drag his belly to move him, drag anywhere else to stretch him.',hud:'SCORE',end:'SQUISH POINTS',
+ {id:'squeeze',lives:5,grace:700,earn:12,more:1,name:'HUNGY SQUEEZE',tip:'Stretch and turn Aminal with two fingers to fit the hole. The gopher moves the hole. One finger works too: drag the belly to move Aminal, drag anywhere else to stretch.',hud:'SCORE',end:'SQUISH POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="48" height="48" fill="#b0503a"/><path d="M2 14h48M2 27h48M2 40h48" stroke="#7c3324" stroke-width="2"/><ellipse cx="26" cy="26" rx="12" ry="22" fill="#1b2348" stroke="#ffe066" stroke-width="3"/><g transform="translate(16 7) scale(.62 1.2)"><rect x="0" y="4" width="32" height="28" fill="#120e16"/><rect x="1.6" y="0" width="8" height="8" fill="#ff8a00"/><rect x="22.4" y="0" width="8" height="8" fill="#ff8a00"/><rect x="2.4" y="6.4" width="27.2" height="23.2" fill="#3fd0c0"/><rect x="6.4" y="12" width="4.8" height="5.6" fill="#120e16"/><rect x="20.8" y="12" width="4.8" height="5.6" fill="#120e16"/><rect x="12" y="20" width="8" height="5.6" fill="#ff5a7a"/></g></svg>'},
  {id:'twins',lives:5,grace:700,earn:25,more:1,name:'HUNGY TWINS',tip:'One Aminal for each thumb. Slide the L and the R at the bottom. Catch the snacks on both sides and dodge the stinky socks. The lucky star gives them big bites. One finger can hop from side to side.',hud:'SCORE',end:'TWIN POINTS',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="2" width="24" height="48" fill="#1d3a5c"/><rect x="26" y="2" width="24" height="48" fill="#6a3272"/><rect x="24.5" y="2" width="3" height="48" fill="#f6ede4"/><rect x="4" y="30.2" width="17.6" height="15.4" fill="#120e16"/><rect x="4.88" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="16.32" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="5.32" y="31.52" width="14.96" height="12.76" fill="#3fd0c0"/><rect x="7.52" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="15.44" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="10.6" y="39" width="4.4" height="3.08" fill="#ff5a7a"/><rect x="30.5" y="30.2" width="17.6" height="15.4" fill="#120e16"/><rect x="31.38" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="42.82" y="28" width="4.4" height="4.4" fill="#ff8a00"/><rect x="31.82" y="31.52" width="14.96" height="12.76" fill="#3fd0c0"/><rect x="34.02" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="41.94" y="34.6" width="2.64" height="3.08" fill="#120e16"/><rect x="37.1" y="39" width="4.4" height="3.08" fill="#ff5a7a"/><circle cx="13" cy="13" r="6" fill="#ff3b3b" stroke="#120e16" stroke-width="2"/><path d="M33 8h13l-6.500 12z" fill="#ff9d2e" stroke="#120e16" stroke-width="2"/></svg>'},
@@ -5255,7 +5276,7 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52"><rect x="3" y="8" width="30" height="24" rx="4" fill="#ffc23d"/><polygon points="10,32 18,32 10,40" fill="#ffc23d"/><rect x="9" y="15" width="18" height="4" fill="#2a1712"/><rect x="9" y="22" width="12" height="4" fill="#2a1712"/><path d="M38 14a10 10 0 010 14M43 9a17 17 0 010 24" stroke="#3fd0c0" stroke-width="3.5" fill="none"/></svg>'},
  {id:'fortune',name:'ASK AMINAL',noscore:true,noworld:true,hud:'ASKS',tip:'No score. Ask a question, then tap or shake the snow globe. Aminal knows everything. Almost.',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><circle cx="26" cy="22" r="19" fill="#17466b" stroke="#120e16" stroke-width="2.5" shape-rendering="auto"/><rect x="17" y="17" width="18" height="17" fill="#120e16"/><rect x="18" y="14" width="5" height="5" fill="#ff8a00"/><rect x="29" y="14" width="5" height="5" fill="#ff8a00"/><rect x="18.500" y="18.500" width="15" height="14" fill="#3fd0c0"/><rect x="21" y="22" width="3" height="3.500" fill="#120e16"/><rect x="28" y="22" width="3" height="3.500" fill="#120e16"/><rect x="24" y="27" width="4" height="3" fill="#ff5a7a"/><g fill="#fff"><rect x="13" y="12" width="3" height="3"/><rect x="24" y="7" width="3" height="3"/><rect x="37" y="15" width="3" height="3"/><rect x="11" y="24" width="3" height="3"/><rect x="38" y="26" width="3" height="3"/></g><rect x="10" y="38" width="32" height="10" fill="#c98a4b" stroke="#120e16" stroke-width="2"/></svg>'},
- {id:'squish',name:'SQUISHY AMINAL',noscore:true,noworld:true,hud:'BOINGS',tip:'No score. Poke him, pull him with a finger or five, and let go. He giggles.',
+ {id:'squish',name:'SQUISHY AMINAL',noscore:true,noworld:true,hud:'BOINGS',tip:'No score. Poke Aminal, pull with a finger or five, and let go. They giggle.',
   icon:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="5" fill="#2a6475"/><g transform="translate(5 18) scale(1.3 .85)" shape-rendering="crispEdges"><rect x="0" y="4" width="32" height="28" fill="#120e16"/><rect x="1.600" y="0" width="8" height="8" fill="#ff8a00"/><rect x="22.400" y="0" width="8" height="8" fill="#ff8a00"/><rect x="2.400" y="6.400" width="27.200" height="23.200" fill="#3fd0c0"/><rect x="6.400" y="12" width="4.800" height="5.600" fill="#120e16"/><rect x="20.800" y="12" width="4.800" height="5.600" fill="#120e16"/><rect x="11" y="20" width="10" height="5.600" fill="#ff5a7a"/></g><path d="M26 5v8M18 7l3 6M34 7l-3 6" stroke="#ffe066" stroke-width="3" stroke-linecap="round"/></svg>'},
  {id:'piano',name:'SILLY PIANO',noscore:true,noworld:true,hud:'NOTES',tip:'No score. Every key is a funny sound. Play a song that goes QUACK MOO BOING.',
   icon:'<svg viewBox="0 0 52 52" shape-rendering="crispEdges"><rect x="2" y="8" width="48" height="38" fill="#120e16"/><rect x="4" y="10" width="10" height="34" fill="#ff5a5a"/><rect x="15.500" y="10" width="10" height="34" fill="#ffe066"/><rect x="27" y="10" width="10" height="34" fill="#3fd0c0"/><rect x="38.500" y="10" width="10" height="34" fill="#b9a3ff"/><rect x="11" y="10" width="7" height="19" fill="#120e16"/><rect x="34" y="10" width="7" height="19" fill="#120e16"/><g fill="#120e16"><rect x="6" y="34" width="2" height="3"/><rect x="10" y="34" width="2" height="3"/><rect x="6" y="39" width="6" height="2"/><rect x="29" y="34" width="2" height="3"/><rect x="33" y="34" width="2" height="3"/><rect x="30.500" y="39" width="3" height="3"/></g></svg>'},
@@ -5267,7 +5288,7 @@ const MODES=[
   icon:'<svg viewBox="0 0 52 52" fill="none" stroke-width="3.5"><circle cx="26" cy="26" r="6" fill="#ff5a3c" stroke="none"/><circle cx="26" cy="26" r="13" stroke="#ff5a3c" opacity=".6"/><circle cx="26" cy="26" r="21" stroke="#3fd0c0" opacity=".5"/></svg>'}
 ];
 const ALT=[{id:'trickbowl',untimed:true,cardExtra:bowlCard,name:'TRICK ALLEY',tip:'Swipe up to roll, at an angle to curve. Jump the walls and wait for the blockers.',hud:'SCORE',get end(){return tkEnd()},
-  icon:'<svg viewBox="0 0 52 52"><rect x="4" y="2" width="44" height="48" fill="#d9a066"/><g stroke="#120e16" stroke-width="2.5"><path d="M21 4h8v7l-2 4 5 6v8H18v-8l5-6-2-4z" fill="#fff"/><circle cx="39" cy="35" r="8" fill="#ff5a3c"/><circle cx="16" cy="40" r="8" fill="#7a5cff"/></g><rect x="22" y="13" width="6" height="3" fill="#ff3b3b"/><circle cx="39" cy="35" r="3.5" fill="#fff3c4"/></svg>'},{id:'hrderby',lives:5,cardExtra:leagueCard,name:'BIG FLY',tip:'Just you and the pitcher. Swing when the ring closes. Send it over the fence!',hud:'SCORE',end:'BIG FLY POINTS',icon:''},{id:'driftroad',lives:5,name:'DRIFT TRACK: ROAD COURSE',cardExtra:driftCard,tip:'Winding road courses. No time limit. You have 5 lives and win one back every 3 laps. Hold the left half to steer left and the right half to steer right. Drift through the cone gates. A cone costs a life.',hud:'SCORE',end:'DRIFT POINTS',icon:''}];
+  icon:'<svg viewBox="0 0 52 52"><rect x="4" y="2" width="44" height="48" fill="#d9a066"/><g stroke="#120e16" stroke-width="2.5"><path d="M21 4h8v7l-2 4 5 6v8H18v-8l5-6-2-4z" fill="#fff"/><circle cx="39" cy="35" r="8" fill="#ff5a3c"/><circle cx="16" cy="40" r="8" fill="#7a5cff"/></g><rect x="22" y="13" width="6" height="3" fill="#ff3b3b"/><circle cx="39" cy="35" r="3.5" fill="#fff3c4"/></svg>'},{id:'hrderby',lives:5,cardExtra:leagueCard,name:'HR CHALLENGE',tip:'Just you and the pitcher. Swing when the ring closes and hit a home run!',hud:'SCORE',end:'HR CHALLENGE POINTS',icon:''},{id:'driftroad',lives:5,name:'DRIFT TRACK: ROAD COURSE',cardExtra:driftCard,tip:'Winding road courses. No time limit. You have 5 lives and win one back every 3 laps. Hold the left half to steer left and the right half to steer right. Drift through the cone gates. A cone costs a life.',hud:'SCORE',end:'DRIFT POINTS',icon:''}];
 const ALL=[...RUNS,...MODES,...ALT];
 /* menu categories: every free-play game sits in one */
 const CATS=[
@@ -5527,12 +5548,12 @@ function tableHTML(m,hl=-1){
   return '<table>'+t.map((e,i)=>`<tr class="${i===hl?'me':''}"><td>${i+1}.</td><td>${esc(wRude(e.n)?'???':e.n)}</td><td>${esc(fmt(m,e.s))}</td></tr>`).join('')+'</table>';
 }
 const topScore=m=>{const t=table(m);return t.length?fmt(m,t[0].s):'-'};
-const bestLine=m=>m.id==='bowl'&&table(MID('trickbowl')).length?(table(m).length?'<span class="hs">10 FRAMES '+esc(topScore(m))+'<i>, </i></span>':'')+'<span class="hs">TRICK ALLEY '+esc(topScore(MID('trickbowl')))+'</span>':m.id==='derby'&&table(MID('hrderby')).length?(table(m).length?'<span class="hs">LEAGUE '+esc(topScore(m))+'<i>, </i></span>':'')+'<span class="hs">BIG FLY '+esc(topScore(MID('hrderby')))+'</span>':m.hungy?(ST.hungyBest?'BEST RUN '+ST.hungyBest+' M. '+(ST.hungyTix|0)+' TICKETS EARNED':'Not played yet'):table(m).length?'HI '+esc(topScore(m))+' '+esc(table(m)[0].n):(m.daily?'No score today yet':'Not played yet');
+const bestLine=m=>m.id==='bowl'&&table(MID('trickbowl')).length?(table(m).length?'<span class="hs">10 FRAMES '+esc(topScore(m))+'<i>, </i></span>':'')+'<span class="hs">TRICK ALLEY '+esc(topScore(MID('trickbowl')))+'</span>':m.id==='derby'&&table(MID('hrderby')).length?(table(m).length?'<span class="hs">LEAGUE '+esc(topScore(m))+'<i>, </i></span>':'')+'<span class="hs">HR CHALLENGE '+esc(topScore(MID('hrderby')))+'</span>':m.hungy?(ST.hungyBest?'BEST RUN '+ST.hungyBest+' M. '+(ST.hungyTix|0)+' TICKETS EARNED':'Not played yet'):table(m).length?'HI '+esc(topScore(m))+' '+esc(table(m)[0].n):(m.daily?'No score today yet':'Not played yet');
 
 /* 11.2: COMING SOON, by name. One list. Only things that are really being built, and no dates. Nothing here is a game: START, goals, badges, trophies, counts and the world board read other lists.
    new: a card in the group "at". It goes by itself when a game with that name is there. update: a tag on the game "at" and the new way on its start card. It goes by itself when the game in "ver" has that number. off:1 is ready, but not shown. A word of 12 letters or more gets a slightly smaller name (snl), so it stays on one line */
 const SOON=[
- {kind:'update',at:'derby',ver:['hrderby',2],name:'BIG FLY 2.0',line:'See pitch speed and how far you hit.'},
+ {kind:'update',at:'derby',ver:['hrderby',2],name:'HR CHALLENGE 2.0',line:'See pitch speed and how far you hit.'},
  {kind:'update',at:'maze',ver:['maze',2],name:'MAZE DASH 2.0',line:'8 mazes with keys, tunnels and snacks.'},
  {kind:'new',at:'PUZZLE AND MEMORY',name:'ONE LINE',line:'Draw the way through a maze in one line.',pic:'<svg viewBox="0 0 52 52"><rect x="2" y="2" width="48" height="48" rx="4" fill="#1b2a4a"/><path d="M12 42V12H24V32H36V20" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linejoin="round"/><circle cx="12" cy="42" r="5" fill="#3fd0c0"/><path d="M34 6h3v16h-3z" fill="#f6ede4"/><path d="M37 6l10 5-10 5z" fill="#ff5a3c"/></svg>'},
  {kind:'new',at:'SPORTS',name:'TABLE TENNIS',line:'Play a match on a little table.',pic:'<svg viewBox="0 0 52 52"><rect x="2" y="34" width="48" height="6" fill="#3fd0c0"/><rect x="6" y="40" width="4" height="10" fill="#b9a9b8"/><rect x="42" y="40" width="4" height="10" fill="#b9a9b8"/><rect x="24" y="26" width="4" height="8" fill="#f6ede4"/><g transform="rotate(-35 14 18)"><circle cx="14" cy="14" r="10" fill="#ff5a3c" stroke="#120e16" stroke-width="2.5"/><rect x="11" y="23" width="6" height="10" fill="#d9a066" stroke="#120e16" stroke-width="2"/></g><circle cx="39" cy="14" r="4.5" fill="#fff"/></svg>'},
@@ -5575,7 +5596,7 @@ function drawNews(){
   if(save.seen!==VERSION){save.seen=VERSION;store()}
 }
 /* the numbers of the games in the version before, written by the build script. A game that is not in it is NEW, one with another number is UPDATED */
-const GV_WAS={"v":"11.3","n":{"arcade":"1.1.2","hungy":"3.1.5","daily":"1.0.3","clock":"1.0.3","math":"1.0.3","qsum":"1.0.1","qspell":"1.0.1","bee":"1.0.3","pop":"1.2","odd":"1.5.1","dash":"1.0.1","snap":"1.3.1","pairs":"1.0.1","catch":"1.2.1","sweep":"1.0.3","mash":"1.0","flip":"1.0.2","words":"1.1.1","echo":"1.0.1","aim":"1.1.1","plane":"1.3","boat":"1.2","stack":"1.3.1","reflex":"1.1.1","rhythm":"1.4","maze":"1.1.1","paddle":"1.1.2","lanes":"1.2","hills":"1.3.1","drift":"2.3.1","meteor":"1.2","rope":"1.3","slide":"1.0.2","lander":"1.2.1","hoops":"1.1.3","kick":"1.3.1","derby":"2.3.2","golf":"1.2.2","bowl":"1.0.2","fieldgoal":"1.0.1","puck":"1.5.1","sling":"1.0","squeeze":"1.1","twins":"1.1.1","trail":"1.0.1","beat":"1.0.1","dialup":"1.0","wrap":"1.0.1","talk":"1.0.3","fortune":"1.0","squish":"1.0","piano":"1.0.1","fidget":"1.0.1","ripple":"1.0"}};
+const GV_WAS={"v":"11.4.2","n":{"arcade":"1.1.2","hungy":"3.1.5","daily":"1.0.3","clock":"1.0.3","math":"1.0.3","qsum":"1.0.1","qspell":"1.0.1","bee":"1.0.3","pop":"1.2","odd":"1.5.1","dash":"1.0.1","snap":"1.3.1","pairs":"1.0.1","catch":"1.2.2","sweep":"1.0.3","mash":"1.0","flip":"1.0.2","words":"1.1.1","echo":"1.0.1","aim":"1.1.1","plane":"1.3","boat":"1.2.1","stack":"1.3.1","reflex":"1.1.1","rhythm":"1.4","maze":"1.1.1","paddle":"1.1.3","lanes":"1.2","hills":"1.3.1","drift":"2.3.1","meteor":"1.2.1","rope":"1.3","slide":"1.0.2","lander":"1.2.1","hoops":"1.1.3","kick":"1.3.1","derby":"2.3.3","golf":"1.2.2","bowl":"1.0.2","fieldgoal":"1.0.1","puck":"1.5.2","sling":"1.0","squeeze":"1.1","twins":"1.1.1","trail":"1.0.1","beat":"1.0.1","dialup":"1.0","wrap":"1.0.2","talk":"1.0.3","fortune":"1.0","squish":"1.0","piano":"1.0.1","fidget":"1.0.1","wheels":"1.0","ripple":"1.0","trickbowl":"1.0.1","hrderby":"1.1.1","driftroad":"2.3.1"}};
 const gvSign=id=>!(id in GV_WAS.n)?'NEW':GV_WAS.n[id]!==gvShow(id)?'UPDATED':'';
 /* the three parts of a version. Each point is [headline, one sentence, game id or nothing] */
 const NWK=[['add','NEW','M8 1h2v5h5v2h-5v5H8V8H3V6h5z'],['better','BETTER','M9 1l7 8h-4v6H6V9H2z'],['fixed','FIXED','M15 2l2 2-9 11-6-6 2-2 4 4z']];
@@ -5685,7 +5706,7 @@ function codeTry(){
   if(!n){i.value='';m.textContent='It worked, but you already have it all! Aminal counted twice.';blip(700,.06);$('codego').focus();return}
   drawShop();mascDraw();codeFoc=true;
   $('codemsg').textContent='It worked! Every prize is open.';
-  trWelcomeCard({ev:[],pay:0},`<svg class="tsv" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy',{kind:'uni',hat:HATS.find(x=>x.id==='legend'),fit:FITS.find(x=>x.id==='tux')})}</svg><h3>THE WHOLE PRIZE SHELF IS YOURS!</h3><p class="big">${n} NEW PRIZE${n===1?'':'S'}</p><p>Aminal tried to wear them all at once. He is stuck in a sleeve. Send snacks.</p>`)}
+  trWelcomeCard({ev:[],pay:0},`<svg class="tsv" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy',{kind:'uni',hat:HATS.find(x=>x.id==='legend'),fit:FITS.find(x=>x.id==='tux')})}</svg><h3>THE WHOLE PRIZE SHELF IS YOURS!</h3><p class="big">${n} NEW PRIZE${n===1?'':'S'}</p><p>Aminal tried to wear them all at once. Now Aminal is stuck in a sleeve. Send snacks.</p>`)}
 /* 7.2.1: every kind of Aminal has a price, from the easy CAT up to the UNICORN. All of them can still be found for free in the games */
 const KPRICE={cat:100,dog:250,bun:500,fox:1000,bear:2000,pan:3500,frog:5000,peng:7500,owl:10000,dino:15000,blue:17500,uni:20000};
 /* a big price (500 or more) asks for a second tap within 4 seconds, so nobody spends a pile of tickets by accident */
@@ -5800,7 +5821,10 @@ function fillScreen(){try{
   d.style.height=h;document.body.style.height=h;$('app').style.height=h}catch(e){}}
 fillScreen();addEventListener('resize',fillScreen);addEventListener('orientationchange',()=>setTimeout(fillScreen,300));
 function hdTix(){const e=$('hdtix');if(e&&!e.hidden){e.innerHTML=TIX+'<span>'+save.tix+'</span>';e.setAttribute('aria-label',save.tix+' tickets');e.setAttribute('role','img')}}
-function show(which){if(which!=='play')hgWarnOff();if(which!=='aminalroom')rmWas=null;goldLook();if(which==='menu'){HOLP='';holSync()}else holHush();$('hdtix').hidden=which!=='shop';
+/* 11.4.3: a second tap on the way home (PICK ANOTHER GAME, OTHER GAMES, the arrow) must not open what stands under the finger at home: 0.6 seconds, as everywhere. The keyboard has no click count and isn't held up */
+var homeAt=-1e9;
+$('menu').addEventListener('click',e=>{if(e.detail&&!yesOK(homeAt)){e.stopImmediatePropagation();e.preventDefault()}},true);
+function show(which){if(which!=='play')hgWarnOff();if(which==='menu'&&!$('menu').classList.contains('on'))homeAt=performance.now();if(which!=='aminalroom')rmWas=null;goldLook();if(which==='menu'){HOLP='';holSync()}else holHush();$('hdtix').hidden=which!=='shop';
   ['menu','scores','news','stats','shop','songs','trophies','stuff','aminalroom','play'].forEach(s=>$(s).classList.toggle('on',s===which));
   $('back').hidden=which==='menu';$('snd').hidden=which==='menu';$('pause').hidden=true;musicSong(which==='play'?1:0);if(which!=='menu')plStep();
   document.querySelector('header').hidden=which==='menu';zoomLock(which==='play');
@@ -5878,7 +5902,7 @@ const BADGES=[
  ['derby','BIG LEAGUES','Score 60 in Aminal League Baseball',()=>ballBest()>=60],
  ['pl_derby','PEANUT GALLERY','Play Aminal League Baseball 25 times',()=>rnds('derby')>=25],
  ['fg1','UP AND AWAY WE GO','Make a field goal in FIELD GOAL',()=>(ST.fgMade|0)>=1],
- ['fggust','BLOWN AWAY','Get saved by a gust in FIELD GOAL',()=>(ST.fgGust|0)>=1],
+ ['fggust','BLOWN AWAY','Get saved by BLUE THUNDER in FIELD GOAL',()=>(ST.fgGust|0)>=1],
  ['fgdoink','DOINK','Make a field goal off a post in FIELD GOAL',()=>(ST.fgDoink|0)>=1],
  ['fgrow','GOLDEN TOE','Make 15 field goals in a row',()=>(ST.fgRow|0)>=15],
  ['fglong','FROM WAY BACK','Make a field goal from 58 yards',()=>(ST.fgLong|0)>=58],
@@ -5930,10 +5954,10 @@ const BADGES=[
  ['d120','PART OF THE FURNITURE','Play on 120 days, any days',()=>(ST.days|0)>=120],
  ['t_hoops','HOOP STAR','Take the top spot in Free Throw',()=>!!(ST.topG&&ST.topG.hoops)],
  ['t_kick','GOAL HERO','Take the top spot in Penalty Kick',()=>!!(ST.topG&&ST.topG.kick)],
- ['t_derby','BIG FLY KING','Take the top spot in Aminal League Baseball',()=>!!(ST.topG&&(ST.topG.derby||ST.topG.hrderby))],
+ ['t_derby','HR CHALLENGE CHAMP','Take the top spot in Aminal League Baseball',()=>!!(ST.topG&&(ST.topG.derby||ST.topG.hrderby))],
  ['t_golf','PUTT PRO','Take the top spot in Mini Golf',()=>!!(ST.topG&&ST.topG.golf)],
  ['t_bowl','PIN PRO','Take the top spot in Bowling',()=>!!(ST.topG&&ST.topG.bowl)],
- ['t_puck','PUCK KING','Take the top spot in Puck Shot',()=>!!(ST.topG&&ST.topG.puck)],
+ ['t_puck','PUCK CHAMP','Take the top spot in Puck Shot',()=>!!(ST.topG&&ST.topG.puck)],
  ['skins','SKIN COLLECTOR','Own every ship color and car skin',()=>SHIPS.concat(CARS).every(x=>!x.cost||won((SHIPS.includes(x)?'sh:':'car:')+x.id))],
  ['closet','WARDROBE','Own every Aminal hat and outfit',()=>HATS.every(x=>!x.cost||won('hat:'+x.id))&&FITS.every(x=>!x.cost||won('fit:'+x.id))],
  ['h60','ONE MINUTE MUNCH','Last 60 seconds in Aminal Hungy',()=>(ST.hBest|0)>=60],
@@ -6422,7 +6446,7 @@ function open(id){
       onTick:st=>{if(!m.low)$('hv1').textContent=st.score},
       onEnd:(st,c,left,el)=>{if(m.cu){const done=st.count>=m.cu.n;let v=st.score;if(done){const sr=cuStars(m,el),bn=cuBonus(sr);v+=bn;$('hv1').textContent=v;FXJ.great(cuStr(sr)+' +'+bn);toast(cuFmt(el)+'  '+cuStr(sr),1600);ST.cu=ST.cu||{};const b=ST.cu[m.id];if(!b||sr>b.s||(sr===b.s&&el<b.t))ST.cu[m.id]={t:Math.round(el*10)/10,s:sr};store()}else toast('GOOD TRY!',900);timers.push(setTimeout(()=>finish(m,v,(done?'TIME '+cuFmt(el)+'  '+cuStr(cuStars(m,el))+'  ':'')+m.end),done?1700:300));return}const v=m.low?+el.toFixed(2):st.score;if(m.low)$('hv1').textContent=v.toFixed(2);const my=m.mt?myTime(m,el):'';timers.push(setTimeout(()=>finish(m,v,my+m.end),300))}};
       if(m.lives&&id!=='derby'){let lv=m.lives;const bar=document.createElement('div');bar.className='stagebar livebar';const drawL=()=>{bar.innerHTML=heartsN(lv,m.lives)};drawL();
-        const GR=m.grace||0;let gU=0,earnN=0,lastC=0,moreN=1;o.miss=()=>{if(!G.live||lv<=0)return;const t=performance.now();if(t<gU)return;if(GR){gU=t+GR;bar.classList.add('gr');setTimeout(()=>bar.classList.remove('gr'),GR)}lv--;drawL();FXJ.bad();buzz([20,40,20]);if(lv<=0){sadTone();toast('OUT OF LIVES',1100);timers.push(setTimeout(()=>o.done&&o.done(),900))}};o.life=()=>{if(!G.live||lv<=0||lv>=(m.cap||LIFE_CAP))return false;lv++;drawL();lifePop(lv>m.lives);return true};if(m.earn){const oT=o.onTick;o.onTick=st=>{oT&&oT(st);const c=st.count|0;if(c>lastC){earnN+=c-lastC;if(earnN>=m.earn*moreN){earnN=0;if(m.more)moreN++;o.life()}}lastC=c}}
+        const GR=m.grace||0;let gU=0,earnN=0,lastC=0,moreN=1;o.miss=()=>{if(!G.live||lv<=0)return;const t=performance.now();if(t<gU)return;if(GR){gU=t+GR;bar.classList.add('gr');setTimeout(()=>bar.classList.remove('gr'),GR)}lv--;drawL();FXJ.bad();buzz([20,40,20]);if(lv<=0){o.out=1;sadTone();toast('OUT OF LIVES',1100);timers.push(setTimeout(()=>o.done&&o.done(),900))}};o.life=()=>{if(!G.live||lv<=0||lv>=(m.cap||LIFE_CAP))return false;lv++;drawL();lifePop(lv>m.lives);return true};if(m.earn){const oT=o.onTick;o.onTick=st=>{oT&&oT(st);const c=st.count|0;if(c>lastC){earnN+=c-lastC;if(earnN>=m.earn*moreN){earnN=0;if(m.more)moreN++;o.life()}}lastC=c}}
         play(id,o);if(id==='puck'){bar.style.top='auto';bar.style.bottom='8px'}$('stage').appendChild(bar);}
       else if(m.cu){play(id,o);const t0=now(),bar=document.createElement('div');bar.className='stagebar cubar';$('stage').appendChild(bar);let cnt=0;const prev=o.onTick;o.onTick=st=>{prev&&prev(st);cnt=st.count|0};const dr=()=>{bar.innerHTML='<span>'+m.cu.unit+' '+Math.min(m.cu.n,cnt+1)+' OF '+m.cu.n+'</span>'};dr();timers.push(setInterval(dr,250))}
       else play(id,o);
@@ -6442,7 +6466,7 @@ const RULES={
  dash:['No limit. Your time shows at the end','none','Your time. The lowest time wins','You tap all 16 numbers'],
  snap:['No limit','5. A miss gives a short safe moment. Earn bonus lives: every 8 hits wins one, up to 9','Points for each tap in the gold zone. The middle earns more','You miss the gold zone 5 times'],
  pairs:['No limit. Your time shows at the end','none','Your time. The lowest time wins','You match all 8 pairs'],
- catch:['No limit','5. Hearts give a life back, and so do gold stars. Bonus lives go up to 9','1 point for each star. Gold stars are worth 5','5 stars fall past your tray'],
+ catch:['No limit','5. A heart or 3 gold stars give a life. Bonus lives go up to 9','1 point for each star. Gold stars are worth 5','5 stars fall past your tray'],
  sweep:['No clock','3. Opening a sock costs one. Clearing a board wins one back, up to 3','1 point for each snack square. Clearing a board adds a bonus, and 10 more if you opened no socks','You run out of lives. Later boards sometimes need a guess'],
  mash:['No clock','none. You get 3 UNDOs and one free clean-up in every round','Points for every mash. A bigger snack is worth more','The board has no room left. An AMINAL FEAST wins: take the win, or keep mashing up to 3 feasts'],
  flip:['No clock. Your own time shows at the end, just for you','none','Points for each board you solve. Fewer taps earn more','You solve 5 boards'],
@@ -6474,15 +6498,15 @@ const RULES={
  squeeze:['No clock, but the walls come faster','5. 12 holes win one, then 24 more, then 36, up to 9','2 points for each hole, 3 for a perfect squish','You bonk into 5 walls'],
  twins:['No limit','5. 25 snacks win one, then 50 more, then 75, up to 9','1 point for each snack, and 1 more when both eat at the same time','5 times a snack hits the floor or somebody eats a sock'],
  trail:['No clock. The ring around a snack shows how long it waits','5. 20 snacks win one, then 40 more, then 60, up to 9','1 to 5 points for each snack. More snacks on your line means more points','5 times a bird takes a snack or you bump a sock'],
- fieldgoal:['No clock','5. In your first 30 field goals every 5 in a row win one, up to 6','3 for a field goal. From 30 yards 1 more, from 40 yards 2, from 50 yards 3. The middle 1 more, off a post 2, a gust 1. The wind sock 1 when your pocket is full. A long row up to 3 more','You run out of lives, or you make 60','Arrows aim and set the power. A and D bend. Space kicks'],
+ fieldgoal:['No clock','5. In your first 30 field goals every 5 in a row win one, up to 6','3 for a field goal. From 30 yards 1 more, from 40 yards 2, from 50 yards 3. The middle 1 more, off a post 2, help from BLUE THUNDER 1. A horseshoe 1 when your pocket is full. A long row up to 3 more','You run out of lives, or you make 60','Arrows aim and set the power. Space kicks'],
  puck:['No limit','5. Earn bonus lives: every 5 goals wins one, up to 9','2 points a goal, 3 in a corner. A teammate goal adds 1','5 shots are blocked, saved, wide, too short or taken by the penguin']};
 const HGWARN='This game has fast moving, flashing pictures. If flashing lights bother you, pick another game.';
 const rulesHTML=id=>{const r=RULES[id];if(!r)return '';return `<div class="rules" aria-label="Rules"><p><b>TIME:</b> ${esc(r[0])}</p><p><b>LIVES:</b> ${esc(r[1])}</p><p><b>SCORE:</b> ${esc(r[2])}</p><p><b>ENDS:</b> ${esc(r[3])}</p>${r[4]?`<p class="rkeys"><b>KEYS:</b> ${esc(r[4])}</p>`:''}${id==='hungy'?`<p class="rwarn">${esc(HGWARN)}</p>`:''}</div>`};
 function verNote(m){const f=save.verMsg&&save.verMsg[m.id];if(f){delete save.verMsg[m.id];store()}return f?'<p class="newrec">NEW VERSION, NEW RECORDS!</p>':''}
 ['rhythm','snap','stack','rope'].forEach(id=>{MID(id).cardExtra=bandCard});
-function startCard(m,go){
+function startCard(m,go,wait){
   const c=$('card');c.hidden=false;c.classList.remove('init');
-  c.innerHTML=`<h2>${m.name}</h2><small class="gv">${esc(gvLine(m))}</small>${verNote(m)}${/^(plane|boat|lanes|hills|drift|meteor|lander|kick|paddle)$/.test(m.id)?'<p class="upr">BIGGER WHEN YOU HOLD YOUR DEVICE UPRIGHT</p>':''}${rulesHTML(m.id)}${/^drift/.test(m.id)?'':`<p>${m.tip}</p>`}${holTip(m.id)}<div class="btns gobar"><button class="go" id="gobtn">START</button></div>`;
+  c.innerHTML=`<h2>${m.name}</h2><small class="gv">${esc(gvLine(m))}</small>${verNote(m)}${/^(plane|boat|lanes|hills|drift|meteor|lander|kick|paddle)$/.test(m.id)?'<p class="upr">BIGGER WHEN YOU HOLD YOUR DEVICE UPRIGHT</p>':''}${rulesHTML(m.id)}${/^drift/.test(m.id)?'':`<p>${m.tip}</p>`}${holTip(m.id)}${m.id==='hungy'&&hgQuiet()?'<button type="button" id="hgwback">SHOW THE WARNING AGAIN</button><p id="hgwst" role="status"></p>':''}<div class="btns gobar"><button class="go" id="gobtn">START</button></div>`;
   m.cardExtra&&m.cardExtra(c);soonWay(m,c);
   if(['derby','hrderby','drift','driftroad','bowl','trickbowl'].includes(m.id)){
     const bar=c.querySelector('.gobar'),box=document.createElement('div');
@@ -6490,7 +6514,7 @@ function startCard(m,go){
     const choices=Array.from(c.children).filter(x=>x!==bar);
     c.insertBefore(box,bar);choices.forEach(x=>box.appendChild(x));c.scrollTop=box.scrollTop=0
   }
-  $('gobtn').addEventListener('click',()=>{c.hidden=true;blip(880,.06);go()});
+  $('gobtn').addEventListener('click',e=>{if(wait&&wait(e))return;c.hidden=true;blip(880,.06);go()});
   holCard('start',m,c)
 }
 function finish(m,score,label){
@@ -6891,7 +6915,7 @@ function pairs(o){
 /* ---------- Star catch ---------- */
 function catcher(o){frame=onField(frame);
   let items=[],bits=[],score=0,count=0,tx=W/2,px=W/2,spawnT=0,el=0;
-  const trayW=Math.max(70,W*.24),sp=1+o.diff*.06;
+  const trayW=Math.max(70,W*.24),sp=1+o.diff*.06;let golds=0;
   let lastX=W/2;
   function spawn(){const reach=o.arcade?W:climb(el,[0,90,15,130,40,210,75,W],W),x0=Math.max(20,lastX-reach),x1=Math.min(W-20,lastX+reach),nx=o.arcade?20+rnd()*(W-40):x0+rnd()*(x1-x0);lastX=nx;const heart=rnd()<.02+Math.min(.04,el*.0008),gold=!heart&&rnd()<.09;items.push({x:nx,y:-20,vy:o.arcade?(150+rnd()*80+el*6)*sp:climb(el,[0,125,15,155,36,240,66,370,110,560,180,800])*(.9+rnd()*.25),gold,heart,rot:rnd()*6})}
   function star(x,y,r,rot,c){cx.save();cx.translate(x,y);cx.rotate(rot);cx.fillStyle=c;cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill();cx.restore()}
@@ -6900,13 +6924,14 @@ function catcher(o){frame=onField(frame);
     if(G.live){el+=dt;spawnT-=dt;if(spawnT<=0){spawn();spawnT=o.arcade?Math.max(.28,.6-el*.01)/Math.sqrt(sp):climb(el,[0,.95,15,.8,36,.58,66,.42,110,.3,180,.2],.14)}}
     px+=(tx-px)*Math.min(1,dt*18);
     cx.clearRect(0,0,W,H);
+    /* 11.4.3 catch: 3 gold stars, one life */if(o.life){if(golds>=3&&o.life())golds=0;const sy=F8?Math.max(62,36/(F8[0]*S9)+11):52;cx.lineWidth=2;cx.strokeStyle=cx.fillStyle='#ffc23d';for(let i=0;i<3;i++){cx.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,r=k%2?5:11;cx.lineTo(22+i*26+Math.cos(a)*r,sy+Math.sin(a)*r)}cx.closePath();cx.stroke();if(i<golds)cx.fill()}cx.fillStyle='#ff5a3c';cx.font='20px sans-serif';cx.textAlign='left';cx.fillText('\u2665',94,sy+7)}
     const ty=H-34;
-    items=items.filter(it=>{it.y+=it.vy*dt;it.rot+=dt*2;
+    let lost=0;items=items.filter(it=>{it.y+=it.vy*dt;it.rot+=dt*2;
       if(G.live&&it.y>ty-10&&it.y-it.vy*dt<ty+14&&Math.abs(it.x-px)<trayW/2+8){
-        score+=it.heart?0:it.gold?5:1;if(!it.heart)count++;if((it.heart||it.gold)&&o.life)o.life();blip(it.gold||it.heart?1100:760,.06);buzz(6);
+        score+=it.heart?0:it.gold?5:1;if(!it.heart)count++;if(it.heart&&o.life&&!o.out)o.life();if(it.gold&&o.life&&!o.out){if(golds<3)golds++;if(golds>2&&o.life())golds=0}blip(it.gold||it.heart?1100:760,.06);buzz(6);
         for(let k=0;k<8;k++){const a=Math.random()*7,s=60+Math.random()*120;bits.push({x:it.x,y:ty,vx:Math.cos(a)*s,vy:-Math.abs(Math.sin(a)*s),life:.5,c:it.gold?'#ffc23d':'#3fd0c0'})}
         o.tick({score,count});return false}
-      if(it.heart){cx.font="26px sans-serif";cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='#2a1712';cx.strokeText('\u2665',it.x,it.y+9);cx.fillStyle='#ff5a3c';cx.fillText('\u2665',it.x,it.y+9)}else star(it.x,it.y,it.gold?17:13,it.rot,it.gold?'#ffc23d':'#f6ede4');if(it.y>=H+30){if(G.live&&o.miss&&!it.heart)o.miss();return false}return true});
+      if(it.heart){cx.font="26px sans-serif";cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='#2a1712';cx.strokeText('\u2665',it.x,it.y+9);cx.fillStyle='#ff5a3c';cx.fillText('\u2665',it.x,it.y+9)}else star(it.x,it.y,it.gold?17:13,it.rot,it.gold?'#ffc23d':'#f6ede4');if(it.y>=H+30){if(G.live&&!it.heart)lost++;return false}return true});while(lost--&&o.miss)o.miss();
     bits=bits.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.life-=dt;cx.globalAlpha=Math.max(0,p.life*2);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,4,4);return p.life>0});
     cx.globalAlpha=1;
     cx.fillStyle='#3fd0c0';cx.fillRect(px-trayW/2,ty,trayW,12);cx.fillStyle='#0b8e86';cx.fillRect(px-trayW/2,ty+12,trayW,6);
@@ -7964,12 +7989,45 @@ function hoops(o){
   return {get:()=>({score,count})};
 }
 
+/* ---------- BLUE THUNDER's picture, for AMINAL HUNGY and FIELD GOAL ---------- */
+  function hzBuild(){
+    const GW=44,GH=33,OY=3,inP=(P,x,y0)=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [a,b]=P[i],[c,d]=P[j];if((b>y0)!==(d>y0)&&x<(c-a)*(y0-b)/(d-b)+a)r=!r}return r};
+    /* near front, far front, near back, far back: knee, then hoof */
+    const legs=[
+      [[29,21,33,24.5],[30,20.5,35.5,23],[5,22,1.5,25.5],[7,22.5,4,26.5]],
+      [[25,23,25,27],[28.5,21.5,31,25.5],[7,23,4,26.5],[10,23,8,27]],
+      [[26.5,22,21.5,24.5],[28,21.5,24.5,26],[11.5,22,15,25],[13,22.5,18,26]],
+      [[28,21,27,25.5],[29.5,20.5,31,24.5],[8,23,9,27],[11,23,13,27]]],hips=[[23.5,17],[25,17],[8,17],[10,17]],tails=[0,1.2,0,-1];
+    return [0,1].map(silly=>legs.map((L,f)=>{
+      const g=Array.from({length:GH},()=>Array(GW).fill('.')),fill=(P,c)=>{for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(inP(P,i+.5,j+.5-OY))g[j][i]=c};
+      const line=(a,b,c,d,w,col)=>{for(let u=0;u<=1;u+=.04){const px=a+(c-a)*u,py=b+(d-b)*u;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(Math.hypot(i+.5-px,j+.5-OY-py)<w)g[j][i]=col}};
+      const leg=(n,c)=>{const h=hips[n],q=L[n];line(h[0],h[1],q[0],q[1],n>1?1.9:1.6,c);line(q[0],q[1],q[2],q[3],1.05,c);const hx=Math.round(q[2]),hy=Math.min(27,Math.round(q[3]));for(let i=-1;i<=1;i++)g[hy+OY][Math.max(0,hx+i)]='H'};
+      leg(1,'D');leg(3,'D');const tl=tails[f];
+      fill([[7,12.5],[4,10.5],[1,11.5+tl],[-.5,16+tl],[1,21+tl],[3,18+tl],[4.5,16.5],[7,16]],'M');
+      fill([[5,15],[7,12.4],[12,12],[20,12],[25,12],[27.5,15],[27.2,18],[24,20],[14,19.2],[9,20],[5.4,18]],'B');
+      fill([[7,18],[14,17.6],[24,18.2],[26,18.4],[24,20],[14,19.2],[9,20]],'D');
+      leg(0,'B');leg(2,'B');
+      fill([[21,12.6],[27,4],[31.5,4.5],[31.5,9],[28.5,15],[26,18],[21.5,16]],'B');
+      fill([[26.5,3.6],[30,2],[35,2.4],[38,6],[41,8.6],[41.4,11.6],[39,13.4],[35,13],[31,11.6],[27,9]],'B');
+      fill([[37,7.4],[41,8.4],[41.6,11.6],[39,13.6],[35.6,13.2],[35.6,10]],'L');
+            fill([[25.5,1.6],[28,3.6],[28.4,6],[25.8,10.5],[24,13.4],[19.4,12.8],[21,10.4],[20.4,8.6],[23,7.4],[22.8,5],[25,4.4]],'M');
+      fill([[28.4,1.8],[31,1.6],[31,4.8],[29.2,5]],'M');
+      fill([[27.6,-2.6],[30.4,2.6],[26.6,3.4]],'B');fill([[32,-2.6],[34.4,2.8],[30.8,2.8]],'B');g[OY+1][28]=g[OY+1][32]='L';
+      for(let i=9;i<20;i++)if(g[OY+12][i]==='B')g[OY+12][i]='L';
+      /* two big eyes that glow red */
+      [[31,4],[35,4]].forEach(([a,b],n)=>{for(let j=0;j<3;j++)for(let i=0;i<(n?2:3);i++)g[OY+b+j][a+i]='R';g[OY+b][a]='W'});
+      g[OY+9][39]='K';g[OY+10][36]='K';
+      for(let i=37;i<41;i++)g[OY+11][i]='K';if(silly){for(let i=37;i<41;i++)g[OY+12][i]='K';[[37,12],[38,12],[39,12],[37,13],[38,13],[39,13],[37,14],[38,14],[39,14],[38,15]].forEach(([a,b])=>{g[OY+b][a]='P'})}
+      const o=g.map((r,j)=>r.map((c,i)=>c!=='.'?c:[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const v=(g[j+b]||[])[i+a];return v&&v!=='.'})?'K':'.')),runs=[];
+      o.forEach((r,j)=>{for(let i=0;i<GW;){const c=r[i];let n=1;while(i+n<GW&&r[i+n]===c)n++;if(c!=='.')runs.push([i,j,n,c]);i+=n}});return runs}))}
+  const HZCOL={K:OUT,B:'#2f78ff',D:'#1c4bbd',L:'#8cc0ff',M:'#14205c',H:'#c9d6f2',R:'#ff2222',W:'#ffd0c8',P:'#ff7a9a'};
+
 /* ---------- Field goal (11.1): kick the football over the bar and between the posts. No clock ---------- */
 /* the rules. No drawing in here, so test players can play it without a screen. Yards and seconds, the same on every device.
    x goes to the right from the middle of the field, y up from the grass, z from the tee to the posts. A kick is worked out as a whole the moment the ball leaves the tee, so a slow device or a pause changes nothing.
-   FG_HW half the way between the posts, FG_BAR the bar, FG_TIP ball and post touch when their middles are this near, FG_WIN field goals win the round, FG_ROW in a row win a life while no more than FG_LIFE are made, FG_SOCK how far on its way the ball meets the wind sock (low enough to stay clear of the words on top of a small screen), FG_POCKET gusts fit in the pocket, FG_BIRDS seconds for one trip of the pigeon */
-const FG_HW=4.2,FG_BAR=3.4,FG_TIP=.4,FG_G=22,FG_WIN=60,FG_ROW=5,FG_POCKET=2,FG_NEAR=1.4,FG_CAP=6,FG_LIFE=30,FG_SOCK=.21,FG_BIRDS=9,FG_HOP=2.6,FG_BZ=7,FG_CAMH=4.5,FG_CAMZ=8;
-/* a kick: a = the way of the swipe (sideways for each step up), p = how long it was (0 to 1), c = how much it was bent (-1 to 1), el = the time on the clock of the field, g = the gust that helps it */
+   FG_HW half the way between the posts, FG_BAR the bar, FG_TIP ball and post touch when their middles are this near, FG_WIN field goals win the round, FG_ROW in a row win a life while no more than FG_LIFE are made, FG_SHOE how far on its way the ball meets the horseshoe, FG_HIT how near it has to come to it, FG_SHOER half its size, all in yards, FG_POCKET horseshoes fit in the pocket, FG_BIRDS seconds for one trip of the pigeon */
+const FG_HW=4.2,FG_BAR=3.4,FG_TIP=.4,FG_G=22,FG_WIN=60,FG_ROW=5,FG_POCKET=2,FG_NEAR=1.4,FG_CAP=6,FG_LIFE=30,FG_SHOE=.3,FG_HIT=1.55,FG_SHOER=.8,FG_BIRDS=9,FG_HOP=2.6,FG_BZ=7,FG_CAMH=4.5,FG_CAMZ=8;
+/* a kick: a = the way of the swipe (sideways for each step up), p = how long it was (0 to 1), el = the time on the clock of the field, g = the help of BLUE THUNDER. A bent swipe counts from its start to its end: it used to swing the ball out and back, and that looked like a wind from the wrong side */
 const fgCarry=p=>22+46*p;
 /* a longer swipe flies farther and lower */
 function fgFly(p){const A=(54-16*p)*Math.PI/180,R=fgCarry(p),t=Math.tan(A),c=Math.cos(A),s=Math.sqrt(FG_G*R*R/(2*c*c*(R*t-FG_BAR-.5)));return {vz:s*c,vy:s*c*t}}
@@ -7981,14 +8039,18 @@ const fgPosts=(S,el)=>S.roll?S.roll.A*Math.sin(S.roll.t+el*6.2832/8):0;
 const fgHop=(S,i,el)=>S.block.J*Math.max(0,Math.sin(S.block.t+i*1.3+el*6.2832/FG_HOP));
 /* the pigeon flies over and back */
 const fgBird=(S,el)=>{const u=((el/FG_BIRDS+S.bird.t)%1+1)%1,k=u<.5?u*4-1:3-u*4;return {x:k*12,y:S.bird.y+Math.sin(el*2)*.2,d:u<.5?1:-1}};
-function fgAt(S,K,t){const q=fgFly(K.p),T=S.D/q.vz,u=t/T;let x=S.x0+K.a*fgLead(S.D)*u+K.c*16*Math.max(0,u*(1-u))+.18*S.w*t*t,y=q.vy*t-FG_G*t*t/2;
+/* the swipe that is right for this kick: 7 yards to spare */
+const fgEase=S=>Math.max(.12,Math.min(1,(S.D+7-22)/46));
+/* the wind: how many yards it pushes the ball until the posts. The same for a short and a long swipe, so there is one thing to learn. fgAt: it starts at the tee and grows a little on the way */
+const fgPush=S=>{const t=S.D/fgFly(fgEase(S)).vz;return .16*S.w*t*t};
+function fgAt(S,K,t){const q=fgFly(K.p),T=S.D/q.vz,u=t/T;let x=S.x0+K.a*fgLead(S.D)*u+fgPush(S)*u*(.4+.6*u),y=q.vy*t-FG_G*t*t/2;
   if(K.g&&t>K.g.t){const v=Math.min(1,(t-K.g.t)/(T-K.g.t));x+=K.g.x*v*v;y+=K.g.y*v*v}return {x,y,z:q.vz*t}}
 /* what becomes of a kick. gusts: how many wait in the pocket. T is when it is decided, kind says how */
 function fgFate(S,K,gusts){
   const q=fgFly(K.p),D=S.D,T=D/q.vz,tz=z=>z/q.vz,P=fgPosts(S,K.el+T),o={T,x:0,y:0,px:P,kind:'',good:false,mid:false,doink:false,near:false,gust:null,caught:false};
   const end=(kind,t,a)=>Object.assign(o,{kind,T:t,x:a.x,y:a.y});
   if(S.block){const t=tz(FG_BZ),a=fgAt(S,K,t);if(S.block.l.some((x,i)=>Math.abs(a.x-S.x0*(1-FG_BZ/D)-x)<1.05&&a.y<2.3+fgHop(S,i,K.el+t)))return end('block',t,a)}
-  if(S.sock){const a=fgAt(S,K,tz(D*FG_SOCK));if(Math.hypot(a.x-S.sock.x,a.y-S.sock.y)<2.1){o.caught=true;gusts++}}
+  if(S.shoe){const a=fgAt(S,K,tz(D*FG_SHOE));if(Math.hypot(a.x-S.shoe.x,a.y-S.shoe.y)<FG_HIT){o.caught=true;gusts++}}
   if(S.bird){const t=tz(D*.44),a=fgAt(S,K,t),b=fgBird(S,K.el+t);if(Math.abs(a.x-b.x)<1.5&&Math.abs(a.y-b.y)<1.3)return end('bird',t,a)}
   let a=fgAt(S,K,T);const h=fgHalf(S),w=Math.abs(a.x-P)-h,over=a.y-FG_BAR;
   const kind=over<-.35?'short':w>=FG_TIP?'wide':over<-.05?'bar':w>=0?'post':'good';
@@ -8001,43 +8063,48 @@ function fgFate(S,K,gusts){
 /* 3 for a field goal. Far kicks, the middle, a post, a gust and a row of good kicks add to it */
 const fgFar=D=>D>=50?3:D>=40?2:D>=30?1:0,fgRowPay=r=>r>=10?3:r>=6?2:r>=3?1:0;
 const fgPay=(D,o)=>3+fgFar(D)+(o.doink?2:o.mid?1:0)+(o.gust?1:0)+fgRowPay(o.row);
-/* the most a round can give: every kick far, off a post, never a miss, and 1 for every wind sock */
-const fgMost=()=>{let s=0;for(let i=1;i<=FG_WIN;i++)s+=fgPay(60,{doink:1,row:i})+(fgSocks(i-1)?1:0);return s};
+/* the most a round can give: every kick far, off a post, never a miss, and 1 for every horseshoe */
+const fgMost=()=>{let s=0;for(let i=1;i<=FG_WIN;i++)s+=fgPay(60,{doink:1,row:i})+(fgShoes(i-1)?1:0);return s};
 /* where kick number k (0 is the first) is from. The first 14 have a plan, so it gets harder in small steps: yards, side, wind, what is there */
-const FG_PLAN=[[20,0,0],[22,0,0],[25,0,0],[25,1,0],[28,-1,0],[28,0,3],[30,0,0,'sock'],[32,1,0],[28,0,4,'bird'],[34,-1,3],[30,0,0,'block'],[40,0,0],[30,1,5,'sock'],[32,0,0,'roll']];
+const FG_PLAN=[[20,0,0],[22,0,0],[25,0,0],[25,1,0],[28,-1,0],[28,0,3],[30,0,0,'shoe'],[32,1,0],[28,0,4,'bird'],[34,-1,3],[30,0,0,'block'],[40,0,0],[30,1,5,'shoe'],[32,0,0,'roll']];
 /* the posts come a little closer together with every kick that is made */
-const fgSocks=k=>k<FG_PLAN.length?FG_PLAN[k][3]==='sock':k%6===3;
+const fgShoes=k=>k<FG_PLAN.length?FG_PLAN[k][3]==='shoe':k%6===3;
 const fgWide=k=>{const L=[[5,4.2],[10,3.1],[17,2.15],[27,1.8],[40,1.55],[55,1.3]];if(k<=5)return 4.2;for(let i=1;i<L.length;i++)if(k<=L[i][0]){const [a,x]=L[i-1],[b,y]=L[i];return Math.round((x+(y-x)*(k-a)/(b-a))*100)/100}return 1.3};
 function fgSpot(k,rn){
   const u=Math.min(1,Math.max(0,(k-14)/18)),v=Math.min(1,Math.max(0,(k-32)/24)),m=rn()<.5?-1:1,has=[];let D,side,w;
   if(k<FG_PLAN.length){const q=FG_PLAN[k];D=q[0]+(k>4?Math.floor(rn()*3)-1:0);side=q[1]*m;w=q[2]*(rn()<.5?-1:1);if(q[3])has.push(q[3])}
-  else{/* every 5th one is a long one. From 32 to 56 made they grow another 5 yards and the wind 3 */
-    const far=k%5===4;D=Math.min(60,Math.round((far?44+u*8+rn()*8:31+u*11+rn()*12)+v*5));side=Math.floor(rn()*3)-1;w=rn()<.2?0:Math.round((2+rn()*(4+6*u+3*v))*(rn()<.5?-1:1));
-    const l=['block','bird','roll'],one=()=>l.splice(Math.floor(rn()*l.length),1)[0];if(!far&&rn()<.45+.25*u)has.push(one());if(k>=25&&!far&&has.length&&rn()<.4*u+.1)has.push(one());if(fgSocks(k))has.push('sock')}
+  else{/* every 5th one is a long one. From 32 to 56 made they grow another 5 yards and the wind 3. After 34 made comes a bit more in small steps, until 56: 6 yards and 4 wind. Never past 60 yards and wind 15 */
+    const far=k%5===4,z=Math.min(1,Math.max(0,(k-34)/22));D=Math.min(60,Math.round((far?44+u*8+rn()*8:31+u*11+rn()*12)+v*5+z*6));side=Math.floor(rn()*3)-1;w=rn()<.2?0:Math.round(Math.min(15,2+rn()*(4+6*u+3*v)+z*4)*(rn()<.5?-1:1));
+    const l=['block','bird','roll'],one=()=>l.splice(Math.floor(rn()*l.length),1)[0];if(!far&&rn()<.45+.25*u)has.push(one());if(k>=25&&!far&&has.length&&rn()<.4*u+.1)has.push(one());if(fgShoes(k))has.push('shoe')}
   return fgMake({k,D,x0:side*3.2,w,hw:fgWide(k)},has,rn,u)}
 function fgMake(S,has,rn,u){
-  /* the pigeon and the wind sock hang where a kick of the right length flies by */
-  const p=Math.max(.12,Math.min(1,(S.D+7-22)/46)),K={a:-S.x0/fgLead(S.D),p,c:0,el:0},at=f=>fgAt({...S,w:0},K,S.D*f/fgFly(p).vz);
+  /* the pigeon and the horseshoe hang where a kick of the right length flies by */
+  const p=fgEase(S),K={a:-S.x0/fgLead(S.D),p,el:0},at=f=>fgAt({...S,w:0},K,S.D*f/fgFly(p).vz);
   S.block=has.includes('block')?{t:rn()*6.28,J:3+1.1*u,l:u>.5?[-3.9,-1.3,1.3,3.9]:[-2.6,0,2.6]}:null;S.bird=has.includes('bird')?{t:rn(),y:at(.44).y}:null;S.roll=has.includes('roll')?{t:rn()*6.28,A:2+u}:null;
-  if(has.includes('sock')){const q=at(FG_SOCK);S.sock={x:q.x+(rn()<.5?-1:1)*(1.1+.5*rn()),y:q.y}}else S.sock=null;return S}
+  if(has.includes('shoe')){const q=at(FG_SHOE);S.shoe={x:q.x+(rn()<.5?-1:1)*(.35+.45*rn()),y:q.y}}else S.shoe=null;return S}
 /* a round: 5 lives (the arcade counts them), a gust in the pocket, no clock */
-const fgRound=rn=>({made:0,kicks:0,score:0,row:0,best:0,long:0,gusts:1,saved:0,doinks:0,mids:0,miss:0,won:false,spot:fgSpot(0,rn)});
-/* the ball flies through the wind sock: 'gust' when one more really comes, 'full' when two wait already and none is needed. Then it pays 1 point. It counts once, at the sock, hit or miss */
+const fgRound=rn=>({made:0,kicks:0,score:0,row:0,best:0,long:0,gusts:1,saved:0,doinks:0,mids:0,miss:0,wind:0,blown:false,won:false,spot:fgSpot(0,rn)});
+/* the ball flies through the horseshoe: 'gust' when one more really comes, 'full' when two wait already and none is needed. Then it pays 1 point. It counts once, at the horseshoe, hit or miss */
 function fgCatch(R,f){if(!f.caught||f.told)return null;f.told=true;if(R.gusts<FG_POCKET||f.gust)return 'gust';R.score++;return 'full'}
 /* counts a kick that is over */
 function fgDone(R,f){
   fgCatch(R,f);R.kicks++;R.gusts=Math.min(FG_POCKET,R.gusts+(f.caught?1:0)-(f.gust?1:0));
   if(!f.good){R.row=0;R.miss++;return {good:false,pts:0,life:false,gust:false}}
-  const D=R.spot.D;R.made++;R.row++;R.miss=0;R.best=Math.max(R.best,R.row);const far=D>R.long;R.long=Math.max(R.long,D);if(f.gust)R.saved++;if(f.doink)R.doinks++;if(f.mid)R.mids++;
+  const D=R.spot.D;R.made++;R.row++;R.miss=0;R.blown=false;if(R.spot.w)R.wind++;R.best=Math.max(R.best,R.row);const far=D>R.long;R.long=Math.max(R.long,D);if(f.gust)R.saved++;if(f.doink)R.doinks++;if(f.mid)R.mids++;
   const pts=fgPay(D,{doink:f.doink,mid:f.mid,gust:f.gust,row:R.row});R.score+=pts;if(R.made>=FG_WIN)R.won=true;return {good:true,pts,life:R.row%FG_ROW===0&&R.made<=FG_LIFE,gust:!!f.gust,far}}
-/* the next kick. A miss comes again. After two misses the ball moves 5 yards closer, with half the wind and nothing in the way */
+/* the next kick. A miss comes again. After two misses the ball moves 5 yards closer, but never nearer than 20, with half the wind and nothing in the way */
 function fgNext(R,rn){
   if(R.won)return null;if(!R.miss)return R.spot=fgSpot(R.made,rn);if(R.miss<2)return R.spot;const s=R.spot;R.miss=0;
-  R.spot=fgMake({k:s.k,D:Math.max(20,s.D-5),x0:s.x0,w:Math.trunc(s.w/2),hw:Math.min(FG_HW,fgHalf(s)+.5)},[],rn,0);R.spot.closer=true;return R.spot}
+  R.spot=fgMake({k:s.k,D:Math.max(20,s.D-5),x0:s.x0,w:Math.trunc(s.w/2),hw:Math.min(FG_HW,fgHalf(s)+.5)},[],rn,0);R.spot.closer=true;R.spot.near=s.D-R.spot.D;R.spot.calm=Math.abs(R.spot.w)<Math.abs(s.w);return R.spot}
+/* why a kick missed, in one short line. The wind gets the blame only when the same kick is good without it */
+function fgWhy(S,K,f){if(f.kind==='short'||f.kind==='bar')return S.D-fgCarry(K.p)>5?'SWIPE LONGER':'A LITTLE LONGER';if(f.kind!=='wide'&&f.kind!=='post')return '';
+  const l=f.x<f.px,b=fgPush(S);if(b&&b<0===l&&Math.abs(f.x-b-f.px)<fgHalf(S))return 'THE WIND TOOK IT '+(l?'LEFT':'RIGHT');return (Math.abs(f.x-f.px)-fgHalf(S)>3?'AIM MORE':'A LITTLE MORE')+' TO THE '+(l?'RIGHT':'LEFT')}
+/* the coach steps back. n: how much of the flight the dots show while you aim. line: a dotted straight kick before you aim. The first windy kicks show it all, and so does the next try after the wind took one */
+function fgHelp(R){const old=R.made<6?.66:R.made<14?.44:.28,S=R.spot;if(!S.w)return {n:old,line:false};if(R.wind<3||R.blown||S.closer)return {n:1,line:true};return {n:R.wind<6?.66:old,line:false}}
 /* how much a finger path bends: the biggest gap between the path and the straight line, against its length. A small wobble is straight */
 function fgBend(p,len){if(!p||p.length<3||!(len>0))return 0;const [x0,y0]=p[0],[x1,y1]=p[p.length-1],dx=x1-x0,dy=y1-y0;let b=0;for(const q of p){const d=((q[0]-x0)*dy-(q[1]-y0)*dx)/len;if(Math.abs(d)>Math.abs(b))b=d}b=-b/len;const m=Math.abs(b);return m<.07?0:Math.sign(b)*Math.min(1,(m-.04)*4)}
 /* the words for a screen reader */
-const fgTell=S=>S.D+' yards'+(S.x0?', from the '+(S.x0<0?'left':'right')+' side':', straight ahead')+'. '+(S.w?'Wind '+Math.abs(S.w)+' to the '+(S.w<0?'left':'right'):'No wind')+(S.block?'. Jumping gophers':'')+(S.bird?'. A pigeon flies by':'')+(S.roll?'. The posts roll from side to side':'')+(S.sock?'. Hit the wind sock to catch a gust':'')+'.';
+const fgTell=S=>S.D+' yards'+(S.x0?', from the '+(S.x0<0?'left':'right')+' side':', straight ahead')+'. '+(S.w?'Wind '+Math.abs(S.w)+' to the '+(S.w<0?'left':'right'):'No wind')+(S.block?'. Jumping gophers':'')+(S.bird?'. A pigeon flies by':'')+(S.roll?'. The posts roll from side to side':'')+(S.shoe?'. Fly through the horseshoe to call BLUE THUNDER':'')+'.';
 /* the screen of FIELD GOAL */
 /* what the last round was like: the words on top of the end card */
 let fgLast=null;
@@ -8052,46 +8119,56 @@ function fgPrize(ms=0){if(FROZEN||(ST.fgMade|0)<FG_HAT||save.own[FG_KEY])return;
 setTimeout(()=>fgPrize(3600),0);
 const FG_PIC={},fgPic=n=>{if(FG_PIC[n])return FG_PIC[n];const P=PIX[n],w=P.m[0].length,h=P.m.length,c=document.createElement('canvas'),g=c.getContext('2d'),u=6,o=4;c.width=w*u+2*o;c.height=h*u+2*o;
   for(let k=0;k<2;k++)P.m.forEach((r,y)=>[...r].forEach((q,x)=>{if(q==='.')return;g.fillStyle=k?P.c[q]:'#120e16';if(k)g.fillRect(o+x*u,o+y*u,u,u);else g.fillRect(x*u,y*u,u+2*o,u+2*o)}));return FG_PIC[n]=c};
-const FG_YAY=["IT'S GOOD!","IT'S GOOD!",'UP AND GOOD!','WHAT A KICK!','RIGHT THROUGH!'],FG_MID=['RIGHT DOWN THE MIDDLE!','PERFECT!'],FG_WIDE=['OFF TO THE SIDE','THE BALL WENT SIGHTSEEING','THE POSTS LEANED AWAY'],FG_SHORT=['A LITTLE SHORT','THE BALL TOOK A NAP'],FG_FAR=['SWIPE LONGER','TOO SHORT. SWIPE LONGER'];
+const FG_YAY=["IT'S GOOD!","IT'S GOOD!",'UP AND GOOD!','WHAT A KICK!','RIGHT THROUGH!'],FG_MID=['RIGHT DOWN THE MIDDLE!','PERFECT!'];
 /* what is new the first time it shows up in a round */
-const FG_NEW={w:['WATCH THE WIND','AIM THE OTHER WAY'],sock:['HIT THE WIND SOCK','TO CATCH A GUST'],bird:['LET THE PIGEON PASS'],block:['KICK WHEN','THE GOPHERS LAND'],roll:['THE POSTS HAVE WHEELS'],side:['AIM AT THE POSTS']};
+const FG_NEW={w:['WATCH THE WIND','AIM THE OTHER WAY'],shoe:['FLY THROUGH THE HORSESHOE','TO CALL BLUE THUNDER'],bird:['LET THE PIGEON PASS'],block:['KICK WHEN','THE GOPHERS LAND'],roll:['THE POSTS HAVE WHEELS'],side:['AIM AT THE POSTS']};
 /* where the field sits on the screen: hor = far away, by = the tee, f = how big. The words are on the left and right on top */
 function fgLay(W,H,S9){const wide=W>H*1.2,fs=Math.max(12/S9,Math.min(20,W/38,H/23)),hor=H*(wide?.4:.43),by=H-(wide?Math.max(24,H*.1):Math.max(50,H*.14)),f=(by-hor)*FG_CAMZ/FG_CAMH;return {wide,fs,hor,by,f,ref:(by-hor)*.95,top:44/S9}}
-/* the box the wind sock is drawn in. Its star hangs on a balloon on top, or under it when the words on top of the screen are too near */
-const fgSockUp=(y,s,L)=>y-s*2.2-4>L.top+L.fs*4.2,fgSockBox=(x,y,s,d,L)=>{const u=fgSockUp(y,s,L);return [x-s*1.52,y-s*(u?2.12:.62),x+s*1.52,y+s*(u?.62:2.12)]};
+/* a horseshoe, open on top. r: half its size. on: a full one, else only a thin line */
+function fgShoeArt(x,y,r,on){const a=-.2*Math.PI,b=1.2*Math.PI;for(const [c,w] of on?[[OUT,r*.62+4],['#8cc0ff',r*.62]]:[['#8d86a8',2]]){cx.strokeStyle=c;cx.lineWidth=w;cx.lineCap='butt';cx.beginPath();cx.arc(x,y,r*.7,a,b);cx.stroke()}if(on){cx.fillStyle='#14205c';const q=Math.max(1.5,r*.17);for(const k of [0,.3,.7,1])cx.fillRect(x+Math.cos(Math.PI*k)*r*.7-q/2,y+Math.sin(Math.PI*k)*r*.7-q/2,q,q)}}
+/* who helps on a near miss: their name and their picture, in one place. The picture is the one of AMINAL HUNGY, one gallop step, their feet on y, h high, d: the way they run */
+let fgRuns=null;
+const FG_PAL={name:'BLUE THUNDER',draw(x,y,h,step,d){const s=h/31,runs=(fgRuns=fgRuns||hzBuild())[0][step&3];cx.fillStyle='rgba(18,14,22,.35)';cx.beginPath();cx.ellipse(x,y,s*17,s*1.6,0,0,7);cx.fill();cx.save();cx.translate(x,y-31*s);cx.scale(d,1);cx.translate(-22*s,0);
+  cx.fillStyle='#a9d0ff';runs.forEach(r=>cx.fillRect(r[0]*s-1.5,r[1]*s-1.5,r[2]*s+3,s+3));runs.forEach(r=>{cx.fillStyle=HZCOL[r[3]];cx.fillRect(r[0]*s,r[1]*s,r[2]*s+.4,s+.4)});cx.restore()}};
+/* the wind in the air: a few pale lines, each with a leaf in front, that drift the way the wind blows. x is the place on a band as wide as the screen and a bit */
+/* dots along a flight. l: [x, y, half size] from the tee on, ring: where the ball comes down. A dot that would touch the ring or a dot before it is left out (k and g: how near they may come; round ones may come nearer), so the line thins out toward the end and the ring stays clear */
+const fgTrail=(l,ring,k=1.42,g=5)=>{const o=ring?[ring]:[];for(const q of l)if(!o.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<(p[2]+q[2])*k+g))o.push(q);return ring?o.slice(1):o};
+/* places along a flight, evenly spaced on the screen and not in time, because the ball leaves the tee fast and would leave a hole there. at(0 to 1): the flight, r0: how far from the tee the first one is, gap: from one to the next. Each is [x, y, how far on its way] */
+const fgWay=(at,r0,gap)=>{const o=[];let l=at(0);for(let i=1;i<=240;i++){const q=at(i/240);if(Math.hypot(q[0]-l[0],q[1]-l[1])>=(o.length?gap:r0)){o.push([q[0],q[1],i/240]);l=q}}return o};
+const fgStreaks=(w,el,W,y0,y1)=>{const m=Math.abs(w),n=m?2+Math.min(3,Math.floor(m/3)):0,B=W+100,v=Math.sign(w)*(12+m*5);return Array.from({length:n},(_,i)=>({x:(((i*.37+.12)*B+v*el)%B+B)%B-50,y:y0+(y1-y0)*((i*.41+.15)%1),l:16+m*2}))};
 function fieldGoal(o){
   fgPrize();const still=reduceMo(),pick=l=>l[Math.floor(Math.random()*l.length)],R=fgRound(Math.random),me=()=>G.live&&curId==='fieldgoal',had=ST.fgLong|0,met={};
-  let S=R.spot,ph='aim',el=0,pt=0,K=null,F=null,D=null,res=null,msg='',msgT=0,sub='',aimK=null,view={D:S.D,x0:S.x0},hop=0,wob=0,cheer=0,news=null,puff=[],snap=0,own=0,L={};
+  let S=R.spot,ph='aim',el=0,pt=0,K=null,F=null,D=null,res=null,msg='',msgT=0,sub='',aimK=null,view={D:S.D,x0:S.x0},hop=0,wob=0,cheer=0,news=null,pal=null,own=0,L={},aim=null,newsAt=0;
   const live=document.createElement('div');live.className='stagebar fglive';live.setAttribute('role','status');$('stage').append(live);
-  const tell=t=>{live.textContent=t},hello=()=>{tell(fgTell(S)+(R.kicks?'':' Keys: left and right arrows aim, up and down arrows set the power, A and D bend the ball, Space kicks.')+(R.gusts?' '+R.gusts+(R.gusts>1?' gusts wait':' gust waits')+' to help you.':'')+(R.made>=FG_LIFE?' '+R.made+' of '+FG_WIN+' made.':''));
-    news=null;for(const k of ['roll','block','bird','sock','w','side'])if((k==='side'?S.x0:S[k])&&!met[k]&&!news){met[k]=1;news=FG_NEW[k]}if(S.closer)news=['5 YARDS CLOSER','YOU GOT THIS!']};
+  const tell=t=>{live.textContent=t},hello=()=>{const fresh=S.closer&&!S.told;S.told=1;tell((fresh&&S.near>0?'Flag on the play. '+S.near+(S.near>1?' yards':' yard')+' closer. ':'')+fgTell(S)+(R.kicks?'':' Keys: left and right arrows aim, up and down arrows set the power, Space kicks.')+(R.gusts?' BLUE THUNDER can help '+(R.gusts>1?R.gusts+' times.':'once.'):'')+(R.made>=FG_LIFE?' '+R.made+' of '+FG_WIN+' made.':''));
+    news=null;for(const k of ['roll','block','bird','shoe','w','side'])if((k==='side'?S.x0:S[k])&&!met[k]&&!news){met[k]=1;news=FG_NEW[k]}if(fresh)news=S.near>0?['FLAG ON THE PLAY!',S.near+(S.near>1?' YARDS':' YARD')+' CLOSER']:S.calm?['LESS WIND NOW','YOU GOT THIS!']:['YOU GOT THIS!'];newsAt=el+Math.max(0,msgT)};
   /* yards to the screen */
   const sc=z=>L.f/(fgDeep(view.D,z)+FG_CAMZ),X=(x,z)=>W/2+(x-view.x0)*sc(z),Y=(y,z)=>L.hor+(FG_CAMH-y)*sc(z);
   const free=()=>me()&&ph==='aim';
-  const shotOf=d=>{const dx=d.x-d.x0,up=d.y0-d.y,len=Math.hypot(dx,up);return up<20?null:{a:Math.max(-1.6,Math.min(1.6,dx/up)),p:Math.max(0,Math.min(1,(len-20)/(L.ref-20))),c:fgBend(d.pts,len)}};
-  function kickIt(k){if(!free())return;K={...k,el};F=fgFate(S,K,R.gusts);if(F.gust)K.g=F.gust;D=null;res=null;pops=[];ph='fly';pt=0;msgT=0;aimK=null;news=null;hop=.35;puff=[];own=0;blip(150,.07,'square',.07);blip(300+k.p*200,.1,'triangle',.05);buzz(10)}
+  const shotOf=d=>{const dx=d.x-d.x0,up=d.y0-d.y,len=Math.hypot(dx,up);return up<20?null:{a:Math.max(-1.6,Math.min(1.6,dx/up)),p:Math.max(0,Math.min(1,(len-20)/(L.ref-20)))}};
+  function kickIt(k){if(!free())return;K={...k,el};F=fgFate(S,K,R.gusts);if(F.gust)K.g=F.gust;D=null;res=null;pops=[];ph='fly';pt=0;msgT=0;aimK=null;news=null;hop=.35;pal=null;own=0;blip(150,.07,'square',.07);blip(300+k.p*200,.1,'triangle',.05);buzz(10)}
   const drag=swipeInput((dx,dy,s)=>{if(!free())return;const k=shotOf(s);if(!k){if(Math.hypot(dx,dy)>16){msg='SWIPE UP';sub='';msgT=1}return}kickIt(k)},free);
-  /* keys: left and right aim, up and down set the power, A and D bend, Space or Enter kicks */
-  keyHandler=e=>{if(!me()||e.target&&e.target.closest&&e.target.closest('button'))return;const k=e.key,go=k===' '||k==='Enter';if(!go&&!/^(Arrow(Left|Right|Up|Down)|[adAD])$/.test(k))return;e.preventDefault&&e.preventDefault();if(!free())return;
-    const q=aimK=aimK||{a:0,p:Math.min(1,(S.D-14)/46),c:0},lim=(v,a,b)=>Math.max(a,Math.min(b,v));if(go){if(!e.repeat)kickIt({...q});return}msgT=0;pops=[];
-    if(k==='ArrowLeft'||k==='ArrowRight')q.a=lim(q.a+(k==='ArrowLeft'?-.025:.025),-1.6,1.6);else if(k==='ArrowUp'||k==='ArrowDown')q.p=lim(q.p+(k==='ArrowUp'?.04:-.04),0,1);else q.c=lim(q.c+(/a/i.test(k)?-.1:.1),-1,1);
-    const x=S.x0+q.a*fgLead(S.D);tell('Aim '+(Math.abs(x)<.4?'at the middle':Math.abs(x).toFixed(0)+' yards '+(x<0?'left':'right')+' of the middle')+', power '+Math.round(q.p*100)+(fgCarry(q.p)<S.D?', too short':'')+(Math.abs(q.c)>.05?', bends '+(q.c<0?'left':'right'):''))};
+  /* keys: left and right aim, up and down set the power, Space or Enter kicks */
+  keyHandler=e=>{if(!me()||e.target&&e.target.closest&&e.target.closest('button'))return;const k=e.key,go=k===' '||k==='Enter';if(!go&&!/^Arrow(Left|Right|Up|Down)$/.test(k))return;e.preventDefault&&e.preventDefault();if(!free())return;
+    const q=aimK=aimK||{a:0,p:Math.min(1,(S.D-14)/46)},lim=(v,a,b)=>Math.max(a,Math.min(b,v));if(go){if(!e.repeat)kickIt({...q});return}msgT=0;pops=[];
+    if(k==='ArrowLeft'||k==='ArrowRight')q.a=lim(q.a+(k==='ArrowLeft'?-.025:.025),-1.6,1.6);else q.p=lim(q.p+(k==='ArrowUp'?.04:-.04),0,1);
+    const x=S.x0+q.a*fgLead(S.D)+fgPush(S);tell((S.w?'With the wind the ball goes ':'Aim ')+(Math.abs(x)<.4?'at the middle':Math.abs(x).toFixed(0)+' yards '+(x<0?'left':'right')+' of the middle')+', power '+Math.round(q.p*100)+(fgCarry(q.p)<S.D?', too short':''))};
   /* the kick is decided: count it, say it, cheer or whomp */
   function judge(){
     const f=F,r=res=fgDone(R,f),sx=X(f.x,Math.min(S.D,fgFly(K.p).vz*f.T)),sy=Y(Math.max(1,f.y),S.D);ph='after';pt=0;sub='';const cx0=Math.max(60,Math.min(W-60,sx));
     if(r.good){cheer=1.2;ST.fgMade=(ST.fgMade|0)+1;ST.fgLong=Math.max(ST.fgLong|0,S.D);ST.fgRow=Math.max(ST.fgRow|0,R.row);ST.fgMost=Math.max(ST.fgMost|0,R.made);if(f.doink)ST.fgDoink=(ST.fgDoink|0)+1;if(r.gust)ST.fgGust=(ST.fgGust|0)+1;fgPrize();store();
       lastPt={x:cx0,y:Math.min(H-30,sy+44),t:performance.now()};o.tick({score:R.score,count:R.made});jingle();buzz(12);
-      msg=r.gust?"WHAT A GUST! IT'S GOOD!":f.doink?"IT'S GOOD!":f.mid?pick(FG_MID):pick(FG_YAY);sub=S.D>=45||r.far&&S.D>=40?S.D+' YARDS!':R.row>=3?R.row+' IN A ROW':'';msgT=1.5;
+      msg=r.gust?"IT'S GOOD!":f.doink?"IT'S GOOD!":f.mid?pick(FG_MID):pick(FG_YAY);sub=r.gust?'THANKS, '+FG_PAL.name+'!':S.D>=45||r.far&&S.D>=40?S.D+' YARDS!':R.row>=3?R.row+' IN A ROW':'';msgT=1.5;
       if(f.doink){wob=.7;blip(988,.14,'square',.06);timers.push(setTimeout(()=>blip(740,.2,'square',.05),90));FXJ.great('\u2605 DOINK!',W/2,Math.max(L.top+L.fs*7.5,sy))}
       else if(r.gust)FXJ.great('\u2605 SAVED!',W/2,Math.max(L.top+L.fs*7.5,sy));else if(f.mid||S.D>=45)FXJ.great('',cx0,sy);
       if(R.won){FXJ.great('YOU WIN!');msg=FG_WIN+' FIELD GOALS!';sub='YOU WIN!';msgT=3}
       if(R.made===FG_LIFE){msg='HALFWAY THERE! NO MORE BONUS HEARTS NOW';sub='';msgT=3;if(!f.doink&&!r.gust&&!f.mid&&S.D<45)FXJ.great('',cx0,sy)}
       if(r.life)r.life=!!(o.life&&o.life())}
-    else{const short=S.D-fgCarry(K.p);msg=f.kind==='block'?'BOINK! GOPHER CATCH':f.kind==='bird'?'THE PIGEON SAYS MINE':f.kind==='post'||f.kind==='bar'?'DOINK! SO CLOSE':f.kind==='wide'?(Math.abs(f.x-f.px)-fgHalf(S)<2.5?'JUST WIDE':pick(FG_WIDE)):short>4?pick(FG_FAR):pick(FG_SHORT);msgT=1.5;
+    else{const why=fgWhy(S,K,f);R.blown=/WIND/.test(why);msg=f.kind==='block'?'BOINK! GOPHER CATCH':f.kind==='bird'?'THE PIGEON SAYS MINE':f.doink?'DOINK! SO CLOSE':why;if(f.doink)sub=why;msgT=2;
       if(f.doink){wob=.5;blip(620,.1,'square',.05)}else if(f.kind==='bird'){blip(700,.06,'square',.04);timers.push(setTimeout(()=>blip(560,.1,'square',.04),90))}
       o.miss&&o.miss()}
-    tell((own===2?'Pocket full. 1 point. ':'')+(r.good&&f.doink?'Doink, off the post. ':'')+msg+'. '+(r.good?r.pts+' points. '+R.score+' in all.'+(r.life?' Bonus life.':''):f.kind==='wide'||f.kind==='post'?'It went '+(f.x<f.px?'left':'right')+'.':'')+(r.gust?' A gust blew it in.':''))}
-  function next(){if(R.won){ph='end';fin();return}S=fgNext(R,Math.random);ph='aim';K=F=res=null;pt=0;hello()}
+    tell((own===2?'Pocket full. 1 point. ':'')+(r.good&&f.doink?'Doink, off the post. ':'')+msg+'. '+(sub&&!r.good?sub+'. ':'')+(r.good?r.pts+' points. '+R.score+' in all.'+(r.life?' Bonus life.':''):f.kind==='wide'||f.kind==='post'?'It went '+(f.x<f.px?'left':'right')+'.':'')+(r.gust?' BLUE THUNDER carried it in.':''))}
+  function next(){if(R.won){ph='end';fin();return}S=fgNext(R,Math.random);ph='aim';K=F=res=pal=null;pt=0;hello()}
   function fin(){o.done()}
   const keep=()=>{fgLast={made:R.made,long:R.long,best:R.best,won:R.won,rec:R.long>had&&had>0}};
   /* where the ball is, also after it is decided */
@@ -8126,53 +8203,67 @@ function fieldGoal(o){
     box(c-lw*.9,y+(g-y)*.35,lw*1.8,(g-y)*.65,'#ff7ad9',OUT,2);
     /* two little flags on top lean with the wind */
     for(const q of [a,b])flag(q,t-lw/2,Math.max(9,s*1.1))}
-  /* a flag: as long as the wind is strong. In a gust it snaps out all the way */
-  function flag(x,y,q){const v=snap>0?snapD:S.w,m=Math.abs(v),s=Math.sign(v),n=snap>0?1.3:m?.45+m/12*.75:0,k=still?0:Math.sin(el*(4+m*.5)+x)*q*.12;if(!n)poly([[x,y],[x+q*.28,y+q*.2],[x+q*.1,y+q*.95],[x-q*.1,y+q*.9]],'#ff8a00',2);else poly([[x,y],[x+s*q*n*1.2,y+q*(.62-n*.3)+k],[x,y+q*.62]],'#ff8a00',2)}
-  let snapD=0;
+  /* a flag: as long as the wind is strong. Nothing but the wind turns it */
+  function flag(x,y,q){const v=S.w,m=Math.abs(v),s=Math.sign(v),n=m?.45+m/12*.75:0,k=still?0:Math.sin(el*(2+m*.3)+x)*q*.12;if(!n)poly([[x-q*.1,y],[x+q*.1,y],[x+q*.17,y+q*.95],[x-q*.17,y+q*.95]],'#ff8a00',2);else poly([[x,y],[x+s*q*n*1.2,y+q*(.62-n*.3)+k],[x,y+q*.62]],'#ff8a00',2)}
+  /* the wind sock on its own pole beside the posts: it hangs down without wind, and the more wind the straighter it stands. The pole comes in from the edge when the end would hang over it */
+  function windsock(){const z=view.D,s=sc(z),y=Y(7,z),q=Math.max(26,s*3.2),m=Math.abs(S.w),d=Math.sign(S.w)||1,e0=q*.2+7,e1=m?q+7:e0,x=Math.max(d<0?e1:e0,Math.min(W-(d>0?e1:e0),X((S.x0<0?-1:1)*8,z))),a=(m?Math.min(1.5,.6+m*.08):0)+(still?0:Math.sin(el*(1.4+m*.12))*.05),u=d*Math.sin(a),v=Math.cos(a),h=k=>q*(m?.2:.13)*(1-k*.13);
+    for(const [c,w] of [[OUT,6],['#cfc8e6',2.5]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,Y(0,z));cx.lineTo(x,y-3);cx.stroke()}
+    for(let i=0;i<4;i++){const p=k=>[x+u*q*k/4,y+v*q*k/4],[e,f]=p(i),[g,j]=p(i+1),r=h(i),t=h(i+1);poly([[e-v*r,f+u*r],[g-v*t,j+u*t],[g+v*t,j-u*t],[e+v*r,f-u*r]],i%2?'#ffffff':'#ff5a3c',2)}}
+  /* pale lines and leaves drift with the wind. With reduced motion they stand still, with an arrow point */
+  function air(){cx.lineCap='round';const d=Math.sign(S.w);for(const q of fgStreaks(S.w,still?0:el,W,L.top+L.fs*4.6,L.hor+(L.by-L.hor)*.3)){cx.globalAlpha=.5;cx.strokeStyle='#dff6ff';cx.lineWidth=2;cx.beginPath();cx.moveTo(q.x-d*q.l,q.y);cx.lineTo(q.x,q.y);if(still){cx.moveTo(q.x-d*5,q.y-5);cx.lineTo(q.x,q.y);cx.lineTo(q.x-d*5,q.y+5)}cx.stroke();if(!still){cx.globalAlpha=.8;cx.fillStyle='#b9dc8c';cx.beginPath();cx.ellipse(q.x+d*5,q.y+Math.sin(el*1.5+q.y)*2,5,2.6,d*.4,0,7);cx.fill()}}cx.globalAlpha=1;cx.lineCap='butt'}
   const starDot=(x,y)=>tag77(true,x,y);
-  function sock(q,z){const s=Math.max(9,sc(z)*1.05),x=X(q.x,z),y0=Y(q.y,z),y=y0+(still?0:Math.sin(el*2)*3),d=S.w<0?-1:1,up=fgSockUp(y0,s,L)?-1:1;disc(x-d*s*.9,y+up*s*1.5,s*.62,'#3fd0c0',OUT,2.5);cx.strokeStyle=OUT;cx.lineWidth=2;cx.beginPath();cx.moveTo(x-d*s*.9,y+up*s*.9);cx.lineTo(x-d*s*.9,y);cx.stroke();
-    for(let i=0;i<4;i++){const a=x+d*s*(-.9+i*.55),b=a+d*s*.55,h=k=>s*(.62-k*.09);poly([[a,y-h(i)],[b,y-h(i+1)],[b,y+h(i+1)],[a,y+h(i)]],i%2?'#ffffff':'#ff5a3c',2)}starDot(x-d*s*.9,y+up*s*1.5)}
+  function shoe(q,z){const r=Math.max(11,sc(z)*FG_SHOER);fgShoeArt(X(q.x,z),Y(q.y,z)+(still?0:Math.sin(el*2)*3),r,true)}
   function gophers(){const s=sc(FG_BZ);S.block.l.forEach((x,i)=>{const j=fgHop(S,i,el),u=X(S.x0*(1-FG_BZ/S.D)+x,FG_BZ),g=Y(0,FG_BZ);cx.fillStyle='rgba(18,14,22,.4)';cx.beginPath();cx.ellipse(u,g,s*.9,s*.25,0,0,7);cx.fill();const h=pic('gopher',u,Y(j,FG_BZ),s*2.1);if(i===1)tag77(false,u,Y(j,FG_BZ)-h-4)})}
   function pigeon(){const b=fgBird(S,el),z=S.D*.44;if(F&&F.kind==='bird'&&ph==='after')return;bird(b,z)}
   function bird(b,z){const w=Math.max(26,sc(z)*2.6),x=X(b.x,z),y=Y(b.y,z),h=pic(!still&&Math.floor(el*5)%2?'pigeonB':'pigeonA',x,y+w*.35,w,b.d>0);tag77(false,x-b.d*w*.1,y+w*.35-h-8)}
-  /* the gust: lines and leaves that push the ball. With reduced motion three still arrows show the way */
-  function gust(b){const g=K.g,v=(pt-g.t)/(F.T-g.t);if(v<0||ph!=='fly'&&pt>.5)return;const d=Math.abs(g.x)>.2?Math.sign(g.x):0,x=X(b.x,b.z),y=Y(b.y,b.z),s=Math.max(16,sc(b.z)*2.4);cx.lineCap='round';
-    for(let i=0;i<3;i++){const k=still?0:((el*2.4+i/3)%1-.5)*s,q=(i-1)*s*.55;const a=d?[x-d*(s*1.5)+d*k,y+q]:[x+q,y+s*1.5-k],e=d?[a[0]+d*s*.95,a[1]]:[a[0],a[1]-s*.95];for(const [c,w] of [[OUT,6],['#dff6ff',3]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(...a);cx.lineTo(...e);if(d){cx.moveTo(e[0]-d*5,e[1]-5);cx.lineTo(...e);cx.lineTo(e[0]-d*5,e[1]+5)}else{cx.moveTo(e[0]-5,e[1]+5);cx.lineTo(...e);cx.lineTo(e[0]+5,e[1]+5)}cx.stroke()}}
-    cx.lineCap='butt';if(!still)for(const q of puff){cx.fillStyle=OUT;cx.fillRect(q.x-3,q.y-3,7,6);cx.fillStyle=q.c;cx.fillRect(q.x-2,q.y-2,5,4)}}
-  const swirl=(x,y,s,on)=>{for(const [c,w] of on?[[OUT,6],['#dff6ff',3]]:[['#8d86a8',2]]){cx.strokeStyle=c;cx.lineWidth=w;cx.lineCap='round';cx.beginPath();cx.moveTo(x-s,y-s*.35);cx.lineTo(x+s*.35,y-s*.35);cx.arc(x+s*.35,y-s*.7,s*.35,Math.PI/2,-Math.PI,true);cx.moveTo(x-s*.7,y+s*.25);cx.lineTo(x+s*.6,y+s*.25);cx.arc(x+s*.6,y+s*.58,s*.33,-Math.PI/2,Math.PI*.8);cx.stroke()}cx.lineCap='butt'};
-  /* left: how far and the row. Right: the wind, its flag and the gusts in the pocket */
+  /* their wind: a few round puffs right behind the ball. No arrows, no leaves: those belong to the wind */
+  function gust(b){const g=K.g;if(pt<g.t&&ph==='fly'||ph!=='fly'&&pt>.5)return;const t=ph==='fly'?pt:F.T+pt,r=Math.max(5,sc(b.z)*.42);for(let i=3;i>0;i--){const a=fgAt(S,K,Math.max(g.t,t-i*.06)),x=X(a.x,a.z),y=Y(a.y,a.z)+r*i*.7;disc(x,y,r*(1.15-i*.2),i%2?'#dff6ff':'#8cc0ff',OUT,2)}}
+  /* BLUE THUNDER gallops past behind the kicker, once. With reduced motion they stand beside the tee */
+  function gallop(){if(!pal)return;const h=(L.by-L.hor)*.46,w=h*.75,u=pal.t/1.5;if(u>=1&&!still)return;FG_PAL.draw(still?Math.min(W*.77,W-h*.76):pal.d>0?-w+(W+2*w)*u:W+w-(W+2*w)*u,L.by-2,h,still?0:Math.floor(pal.t*8.7),pal.d)}
+  /* the kick was moved closer: a small yellow flag lies on the grass beside the ball. It does not move */
+  function yellow(){if(!(S.near>0))return;const r=Math.max(8.5,Math.min(W,H)/32),x=W*.82,y=L.by-r*.1;cx.fillStyle='rgba(18,14,22,.35)';cx.beginPath();cx.ellipse(x+r*1.2,y+r*.5,r*1.7,r*.4,0,0,7);cx.fill();poly([[x,y+r*.1],[x+r*.2,y-r*1.1],[x+r*1.2,y-r*.8],[x+r*2.2,y-r*1.2],[x+r*2.5,y+r*.2],[x+r*1.5,y+r*.5],[x+r*.6,y+r*.2]],'#ffe14d',2);cx.strokeStyle='#b07f10';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x+r*1.2,y-r*.7);cx.lineTo(x+r*.8,y);cx.moveTo(x+r*1.9,y-r*.9);cx.lineTo(x+r*1.7,y+r*.2);cx.stroke();disc(x+r*.1,y+r*.2,r*.32,'#ff8a00',OUT,2)}
+  /* before the first windy kicks: where a straight kick goes. A bright dot walks along it */
+  function coach(){const k={a:-S.x0/fgLead(S.D),p:fgEase(S),el:0},T=S.D/fgFly(k.p).vz,at=u=>{const a=fgAt(S,k,T*u);return [X(a.x,a.z),Y(a.y,a.z)]},r=Math.max(2.8,Math.min(W,H)/110);const [x,y]=at(1);for(const q of fgTrail(fgWay(at,teeR(),Math.max(r*2+8,H/28)).map(q=>[q[0],q[1],r*(1.5-.5*q[2])]),[x,y,ringR()],1,4))disc(q[0],q[1],q[2],'#bfe6ff',OUT,1.5);ring(x,y);if(!still){const [p,q]=at((el*.35)%1);disc(p,q,r*1.6,'#ffffff',OUT,2)}}
+  /* the first dot stands right above the ball on the tee */
+  function teeR(){return L.f/FG_CAMZ*.67+11}
+  function ringR(){return Math.max(7,Math.min(W,H)/40)}
+  function ring(x,y){const r=ringR();for(const [c,w] of [[OUT,6],['#ffffff',3]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke()}}
+  /* left: how far and the row. While you aim, how far this swipe kicks. Right: the wind, and under it the horseshoes in the pocket */
   function words(){const f=L.fs,big=f*1.35;cx.textAlign='left';const y=L.top+big+2;ink(S.D+' YARDS',10,y,'#ffe066',Math.min(big,(W*.5-14)/(S.D+' YARDS').length));
-    const more=R.made<FG_LIFE||R.made===FG_LIFE&&ph==='after';if(more)for(let i=0;i<FG_ROW;i++){const on=i<(R.row%FG_ROW||(R.row&&ph==='after'?FG_ROW:0));cx.save();cx.translate(17+i*(f+3),y+f*.95);cx.scale(1,.66);disc(0,0,f*.42,on?'#ffc23d':'#2a2132',on?OUT:'#8d86a8',2);cx.restore()}else ink(R.made+'/'+FG_WIN,10,y+f*1.5,'#dff6ff');
-    if(R.row>=2)ink('ROW '+R.row,17+5*(f+3),y+f*1.5,'#fff3c4');
+    const more=R.made<FG_LIFE||R.made===FG_LIFE&&ph==='after';if(aim){const n=Math.floor(fgCarry(aim.p)+1e-6),ok=n>=S.D,t='KICK '+n;ink(t,10,y+f*1.5,ok?'#7fffd0':'#ffc23d');if(ok)check(10+t.length*f+f*.5,y+f*1.5-f*.35,f/13)}else if(more)for(let i=0;i<FG_ROW;i++){const on=i<(R.row%FG_ROW||(R.row&&ph==='after'?FG_ROW:0));cx.save();cx.translate(17+i*(f+3),y+f*.95);cx.scale(1,.66);disc(0,0,f*.42,on?'#ffc23d':'#2a2132',on?OUT:'#8d86a8',2);cx.restore()}else ink(R.made+'/'+FG_WIN,10,y+f*1.5,'#dff6ff');
+    if(R.row>=2&&!aim&&!S.shoe)ink('ROW '+R.row,17+5*(f+3),y+f*1.5,'#fff3c4');
     cx.textAlign='right';const n=Math.abs(S.w),t=n?'WIND '+n:'NO WIND',w=Math.max(t.length*f+(n?f*2.4:0),f*8.2)+14,x=W-w-8,h=f*4.3+4;cx.globalAlpha=.88;box(x,8/S9,w,h,'#1c1526',n?'#dff6ff':'#5d5878',2);cx.globalAlpha=1;const ty=8/S9+f*1.55;
-    if(n){const s=Math.sign(S.w),q=f*.85,cX=W-16-q;for(const [c,k] of [[OUT,0],['#7fe0ff',0]])poly([[cX+s*q,ty-f*.5],[cX,ty-f*.5-q*.75],[cX,ty-f*.5-q*.28],[cX-s*q,ty-f*.5-q*.28],[cX-s*q,ty-f*.5+q*.28],[cX,ty-f*.5+q*.28],[cX,ty-f*.5+q*.75]],c,c===OUT?3:0);ink(t,W-16-q*2-f*.55,ty,'#dff6ff')}else ink(t,W-16,ty,'#cfc8e6');
-    cx.textAlign='left';ink('GUST',x+8,8/S9+f*3.5,R.gusts?'#fff3c4':'#a79fc4');const used=ph==='fly'&&K&&K.g&&pt>K.g.t?1:0;for(let i=0;i<FG_POCKET;i++)swirl(x+8+f*5.4+i*f*1.9,8/S9+f*3.15,f*.62,i<Math.min(FG_POCKET,R.gusts+(own&&ph==='fly'?1:0)-used));cx.textAlign='center'}
+    /* 1, 2 or 3 arrow points: a soft, a good and a strong wind */
+    if(n){const s=Math.sign(S.w),q=f*.42,c=n<4?1:n<8?2:3,cX=W-16-f*1.05;for(const [o,w] of [[OUT,f*.3+4],['#7fe0ff',f*.3]]){cx.strokeStyle=o;cx.lineWidth=w;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();for(let i=0;i<c;i++){const p=cX+(i-(c-1)/2)*f*.72+s*q*.5;cx.moveTo(p-s*q,ty-f*.5-q*1.25);cx.lineTo(p,ty-f*.5);cx.lineTo(p-s*q,ty-f*.5+q*1.25)}cx.stroke()}cx.lineCap='butt';ink(t,W-16-f*2.35,ty,'#dff6ff')}else ink(t,W-16,ty,'#cfc8e6');
+    cx.fillStyle='#5d5878';cx.fillRect(x+6,8/S9+f*2.05,w-12,1.5);
+    cx.textAlign='left';ink('HELP',x+8,8/S9+f*3.6,R.gusts?'#fff3c4':'#a79fc4');const used=ph==='fly'&&pal?1:0;for(let i=0;i<FG_POCKET;i++)fgShoeArt(x+8+f*5.4+i*f*1.9,8/S9+f*3.12,f*.72,i<Math.min(FG_POCKET,R.gusts+(own&&ph==='fly'?1:0)-used));cx.textAlign='center'}
+  function check(x,y,k){for(const [c,w] of [[OUT,7],['#ffffff',3.5]]){cx.strokeStyle=c;cx.lineWidth=w*k;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+5*k,y+6*k);cx.lineTo(x+15*k,y-7*k);cx.stroke()}}
   /* the power beside the ball: the line shows how long the swipe has to be. It turns into a check mark when it is enough */
-  function power(p){const need=Math.max(0,Math.min(1,(S.D+1-22)/46)),h=Math.min(150,(L.by-L.hor)*.55),x=W/2+Math.max(34,L.f/FG_CAMZ*.75),y=L.by+8,ok=p>=need;box(x,y-h,13,h,'#1c1526','#fff3c4',2);cx.fillStyle=ok?'#3fd0c0':'#ff8a00';cx.fillRect(x+2,y-2-(h-4)*p,9,(h-4)*p);cx.fillStyle='#ffffff';cx.fillRect(x-5,y-2-(h-4)*need-1.5,23,3);
-    if(ok){for(const [c,w] of [[OUT,7],['#ffffff',3.5]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x+22,y-h*.55);cx.lineTo(x+27,y-h*.55+6);cx.lineTo(x+37,y-h*.55-7);cx.stroke()}}}
-  function dots(k){const T=S.D/fgFly(k.p).vz,n=R.made<6?.66:R.made<14?.44:.28,m=Math.round(n*18);for(let i=1;i<=m;i++){const a=fgAt(S,k,T*n*i/m),r=Math.max(2,4.6-i*.16)*Math.max(1,Math.min(W,H)/460);const x=X(a.x,a.z),y=Y(a.y,a.z);cx.fillStyle=OUT;cx.fillRect(x-r-1.5,y-r-1.5,2*r+3,2*r+3);cx.fillStyle='#ffffff';cx.fillRect(x-r,y-r,2*r,2*r)}}
+  function power(p){const need=Math.max(0,Math.min(1,(S.D-22)/46)),h=Math.min(150,(L.by-L.hor)*.55),x=W/2+Math.max(34,L.f/FG_CAMZ*.75),y=L.by+8,ok=p>=need-1e-6;box(x,y-h,13,h,'#1c1526','#fff3c4',2);cx.fillStyle=ok?'#3fd0c0':'#ff8a00';cx.fillRect(x+2,y-2-(h-4)*p,9,(h-4)*p);cx.fillStyle='#ffffff';cx.fillRect(x-5,y-2-(h-4)*need-1.5,23,3);
+    if(ok)check(x+22,y-h*.55,1)}
+  function dots(k){const T=S.D/fgFly(k.p).vz,n=fgHelp(R).n,z=Math.max(1,Math.min(W,H)/460),at=u=>{const a=fgAt(S,k,T*n*u);return [X(a.x,a.z),Y(a.y,a.z)]},e=fgAt(S,k,T),end=n===1&&e.y>0?[X(e.x,e.z),Y(e.y,e.z),ringR()]:null;for(const [x,y,r] of fgTrail(fgWay(at,teeR(),Math.max(18*z,H/26)).map(q=>[q[0],q[1],Math.max(1.8,4.6-q[2]*n*3)*z]),end)){cx.fillStyle=OUT;cx.fillRect(x-r-1.5,y-r-1.5,2*r+3,2*r+3);cx.fillStyle='#ffffff';cx.fillRect(x-r,y-r,2*r,2*r)}if(end)ring(end[0],end[1])}
   const wrap=(t,w,q)=>{const m=Math.max(4,Math.floor(w/q)),l=[''];t.split(' ').forEach(s=>{const k=l.length-1;if((l[k]+' '+s).trim().length<=m)l[k]=(l[k]+' '+s).trim();else l.push(s)});return l};
   /* big words stand low on the grass, where no ball flies while they show */
   function say(t,s,a){const q=Math.min(L.fs*1.45,27),l=wrap(t,W-20,q),y=L.hor+(L.by-L.hor)*(L.wide?.5:.47);cx.globalAlpha=Math.min(1,a);cx.textAlign='center';{const n=Math.max(s?s.length*L.fs:0,...l.map(x=>x.length*q))+18,z=Math.min(1,a)*.72;cx.globalAlpha=z;cx.fillStyle='#1c1526';cx.fillRect(W/2-n/2,y-q*1.5,n,(l.length+(s?1:0))*q*1.5+q*.6);cx.globalAlpha=Math.min(1,a)}l.forEach((x,i)=>ink(x,W/2,y+i*q*1.5,'#ffe066',q));if(s)ink(s,W/2,y+l.length*q*1.5,'#fff3c4');cx.globalAlpha=1}
   function frame(t){
     const dt=Math.min(.05,Math.max(0,(t-(frame.l||t))/1000));frame.l=t;L=fgLay(W,H,S9);
     if(G.live){el+=dt;if(ph==='fly'){pt+=dt;
-        if(F.caught&&!own&&pt>S.D*FG_SOCK/fgFly(K.p).vz){const sx=Math.max(60,Math.min(W-60,X(S.sock.x,S.D*FG_SOCK))),sy=Y(S.sock.y,S.D*FG_SOCK),full=fgCatch(R,F)==='full';own=full?2:1;if(full){lastPt={x:sx,y:sy+30,t:performance.now()};o.tick({score:R.score,count:R.made})}blip(660,.08);blip(990,.12);buzz(8);FXJ.great(full?'POCKET FULL':'+1 GUST',full?W/2:sx,Math.max(L.top+L.fs*7.4,sy))}
-        if(K.g&&pt>K.g.t&&!snap){snap=1.6;snapD=Math.sign(K.g.x)||(S.w<0?-1:1);blip(240,.3,'sawtooth',.03);blip(420,.35,'sine',.05);buzz([10,20,10])}
-        if(K.g&&pt>K.g.t&&!still&&puff.length<16){const b=fgAt(S,K,pt);puff.push({x:X(b.x,b.z)-snapD*(20+Math.random()*50),y:Y(b.y,b.z)+(Math.random()-.5)*60,c:pick(['#8ad13f','#ffc23d','#ff8a00'])})}
+        if(F.caught&&!own&&pt>S.D*FG_SHOE/fgFly(K.p).vz){const sx=Math.max(60,Math.min(W-60,X(S.shoe.x,S.D*FG_SHOE))),sy=Y(S.shoe.y,S.D*FG_SHOE),full=fgCatch(R,F)==='full';own=full?2:1;if(full){lastPt={x:sx,y:sy+30,t:performance.now()};o.tick({score:R.score,count:R.made})}blip(660,.08);blip(990,.12);buzz(8);FXJ.great(full?'POCKET FULL':'+1 HORSESHOE',W/2,Math.max(L.top+L.fs*7.4,sy))}
+        if(K.g&&pt>K.g.t&&!pal){pal={t:0,d:K.g.x<-.05?-1:1};msg=FG_PAL.name+'!';sub='';msgT=2;for(let i=0;i<6;i++)timers.push(setTimeout(()=>{if(G.live)blip([92,78,66][i%3],.07,'triangle',.08)},(i%3)*95+(i>2?460:0)));buzz([10,20,10])}
         if(pt>=F.T)judge()}
       else if(ph==='after'){pt+=dt;if(pt>(R.won?2.2:res&&res.good?1.35:1.25))next()}}
-    keep();puff.forEach(q=>{q.x+=snapD*190*dt;q.y+=Math.sin(el*9+q.x*.05)*40*dt});snap=Math.max(0,snap-dt);wob=Math.max(0,wob-dt);hop=Math.max(0,hop-dt);cheer=Math.max(0,cheer-dt);if(G.live)msgT-=dt;
+    keep();if(pal)pal.t+=dt;wob=Math.max(0,wob-dt);hop=Math.max(0,hop-dt);cheer=Math.max(0,cheer-dt);if(G.live)msgT-=dt;
     /* the walk to the next spot */
     const k=still?1:Math.min(1,dt*7);if(ph==='aim'){view.D+=(S.D-view.D)*k;view.x0+=(S.x0-view.x0)*k;if(Math.abs(view.D-S.D)<.05)view.D=S.D;if(Math.abs(view.x0-S.x0)<.02)view.x0=S.x0}
-    cx.clearRect(0,0,W,H);field();
+    const d=drag();aim=free()?d?shotOf(d):aimK:null;cx.clearRect(0,0,W,H);field();air();
     const b=ballAt(),far=b&&b.z>S.D,r=b?Math.max(6.2,Math.min(W,H)/70,sc(b.z)*.3):0,spin=b?(ph==='after'&&b.y<=.21?0:(still?.6:(K.el+pt+(ph==='after'?F.T:0))*9)):0,ball=()=>{if(b.bird){bird({x:b.x,y:b.y+1,d:b.bird},b.z)}cx.fillStyle='rgba(18,14,22,.4)';if(b.y>.3&&!b.bird){cx.beginPath();cx.ellipse(X(b.x,b.z),Y(0,b.z),r*1.1,r*.35,0,0,7);cx.fill()}football(X(b.x,b.z),Y(b.y,b.z)-(b.y<.3?r*.4:0),r,spin)};
-    words();if(far)ball();posts();
+    /* the horseshoe hangs nearer than the posts, so it is in front of them. The words are always on top of it */
+    const up=S.shoe&&!own;if(!up)words();windsock();if(far)ball();posts();if(up){shoe(S.shoe,S.D*FG_SHOE);words()}
     /* what stands farther back is drawn first */
-    const Q=[];if(S.bird)Q.push([S.D*.44,pigeon]);if(S.sock&&!own)Q.push([S.D*FG_SOCK,()=>sock(S.sock,S.D*FG_SOCK)]);if(S.block)Q.push([FG_BZ,gophers]);if(b&&!far)Q.push([b.z,()=>{if(K.g)gust(b);ball()}]);Q.sort((x,y)=>y[0]-x[0]).forEach(q=>q[1]());if(far&&K.g&&ph==='after'&&pt<.4)gust(b);
-    const d=drag(),aim=free()?d?shotOf(d):aimK:null,tx=W/2,ty=L.by,s0=L.f/FG_CAMZ,px=Math.max(2.2,Math.min(8,s0/13)),a=hop>0?Math.sin(hop/.35*Math.PI):0;
+    const Q=[];if(S.bird)Q.push([S.D*.44,pigeon]);if(S.block)Q.push([FG_BZ,gophers]);if(b&&!far)Q.push([b.z,()=>{if(K.g)gust(b);ball()}]);Q.sort((x,y)=>y[0]-x[0]).forEach(q=>q[1]());yellow();gallop();
+    const tx=W/2,ty=L.by,s0=L.f/FG_CAMZ,px=Math.max(2.2,Math.min(8,s0/13)),a=hop>0?Math.sin(hop/.35*Math.PI):0;
     /* the big words first, so the dots and Aminal are on top of them. The wind and the yards were drawn before the ball: nothing hides behind them */
-    if(msgT>0)say(msg,sub,msgT*3);else if(ph==='aim'&&G.live&&!aim){if(!R.kicks)say('SWIPE UP TO KICK','',1);else if(news)say(news[0],news[1]||'',1)}
+    if(ph==='aim'&&G.live&&!aim&&fgHelp(R).line)coach();if(msgT>0)say(msg,sub,msgT*3);else if(ph==='aim'&&G.live&&!aim){if(!R.kicks)say('SWIPE UP TO KICK','',1);else if(news&&!(fgHelp(R).line&&el-newsAt>3.5))say(news[0],news[1]||'',1)}
     if(aim)dots(aim);
     box(tx-s0*.22,ty-s0*.04,s0*.44,s0*.16,'#ff5a3c',OUT,2);if(!b)football(tx,ty-s0*.34,s0*.33,aim?Math.PI/2+aim.a*.25:Math.PI/2);if(aim)power(aim.p);
     drawAminal(tx-s0*.5-16*px+a*10,ty-11.5*px-a*12,px,ph==='after'&&res?(res.good?'happy':'oops'):'');
@@ -8270,7 +8361,7 @@ const MIX=[[['FB',.55],['CH',.45]],[['FB',.45],['CH',.2],['CU',.2],['SL',.15]],[
 function pickPitch(rn,inn,derby){const m=derby?[['FB',.6],['CH',.2],['CU',.2]]:MIX[Math.min(2,Math.max(0,inn-1))];let r=rn(),a=0;for(const [id,w] of m){a+=w;if(r<=a)return PBYID[id]}return PBYID[m[0][0]]}
 /*@@ALB-PITCH-END@@*/
 
-/* ---------- Aminal League Baseball (3 innings). Big Fly is a quick mode inside it. ---------- */
+/* ---------- Aminal League Baseball (3 innings). HR Challenge is a quick mode inside it. ---------- */
 const TEAMS={RAIDERS:{c:'#d33b2b',c2:'#ffb13a',hat:'#7a1d14'},WARDENS:{c:'#2f7fd8',c2:'#bfe6ff',hat:'#173f7a'}};
 /* a team is saved under its key; this is the name a player reads */
 const TSHOW={RAIDERS:'HUNGYS',WARDENS:'SNACKS'};
@@ -8288,7 +8379,7 @@ function leagueCard(c){
     const sl=lgSlots(),tx=save.tix|0,names=PORDER.slice(0,sl).map(i=>PBYID[i].name),nx=sl<6?LG_COST[sl]:0;
     const cur={mode:ST.lgMode==='derby'?'derby':'league',hand:ST.lgHand==='L'?'L':'R',team:lgTeam()};
     const b=(k,v,t)=>`<button class="alt${cur[k]===v?' on':''}" data-lg="${k}:${v}">${t}</button>`;
-    box.innerHTML=row('GAME',b('mode','league','LEAGUE GAME')+b('mode','derby','BIG FLY'))+
+    box.innerHTML=row('GAME',b('mode','league','LEAGUE GAME')+b('mode','derby','HR CHALLENGE'))+
       (cur.mode==='derby'?'':row('YOUR TEAM',b('team','RAIDERS',TSHOW.RAIDERS)+b('team','WARDENS',TSHOW.WARDENS)))+
       row('YOU BAT AND THROW',b('hand','R','RIGHTY')+b('hand','L','LEFTY'))+
       (cur.mode==='derby'?'':row('PITCHES ('+sl+' OF 6)','<small>'+names.join(', ')+'</small>'+(sl<6?`<button class="alt" data-lg="unlock:1" ${tx>=nx?'':'disabled'}>UNLOCK ${PBYID[PORDER[sl]].name}: ${nx} TICKETS</button>`:'')));
@@ -8711,7 +8802,7 @@ function bowlCard(c){
 const TK_HAT=25;
 /* it is his the moment the 25th alley is cleared, also when the player leaves right after. The words wait until no round is on */
 function tkPrize(ms=0){if(FROZEN||(ST.tkClear|0)<TK_HAT||save.own['hat:pinhat'])return;save.own['hat:pinhat']=1;store();
-  const say=()=>trPush({svg:`<svg class="tsv" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy',{hat:HATS.find(x=>x.id==='pinhat')})}</svg>`,title:'YOU WON THE TIPPY PIN HAT!',line:'A pin fell on his head. He wants to keep it.',pay:0});if(ms)setTimeout(say,ms);else say()}
+  const say=()=>trPush({svg:`<svg class="tsv" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy',{hat:HATS.find(x=>x.id==='pinhat')})}</svg>`,title:'YOU WON THE TIPPY PIN HAT!',line:'A pin fell on Aminal\'s head. They want to keep it.',pay:0});if(ms)setTimeout(say,ms);else say()}
 const TK_MISS=['THE PINS GIGGLED','THE PINS SAY HELLO','THE PINS DID A DANCE','THE BALL WENT FOR A WALK'],TK_GUT=['THE GUTTER SAYS HI','SPLASH! HELLO, GUTTER'],TK_HOME=['THE BALL MISSED YOU','IT CAME BACK FOR A HUG'],TK_NAP=['THE BALL TOOK A NAP','SLEEPY BALL. SHHH'],
   TK_LEFT=['THOSE PINS HAVE STRONG LEGS','THE LAST PINS SEND A HIGH FIVE','NICE ROLLING! ON WE GO'],TK_YAY=['CLEAN ALLEY!','ALL PINS DOWN!','NOTHING LEFT BUT DUST!'];
 /* where the alley sits on the screen. Upright there is a free line right over it (edge) for the words of a moment, sideways those words stand left of it */
@@ -9124,9 +9215,13 @@ function tipText(tp,x,y,n){const a=tipLines(tp[0],n),l=a.concat(tipLines(tp[1],n
 function hudWords(l,x,y){cx.textAlign=x<99?'left':'right';cx.font="9px 'Press Start 2P', monospace";cx.lineWidth=4;cx.lineJoin='round';cx.strokeStyle=OUT;l.forEach(q=>{cx.strokeText(q[0],x,y);cx.fillStyle=q[1];cx.fillText(q[0],x,y);y+=14});return y}
 /* the gold mark: every gift that a guest brings has a gold ring or a small gold arrow, and nothing that hurts has one */
 const GRING={bubble:20,sq:22,num:25,let:26,beel:28,cardx:28,star:20,clock:30,peg:24,cookie:19,orb:19,carry:20,target:22,note:24,coin:18,burg:27,ropeh:21},GARR={dface:16,brick:9,talk:13,hoop3:46,flag:52};
+/* calm: these come in rows. No ring, and an even outline in a darker shade of the thing's own color: one step for each, not four to eight */
+const GSOFT={bubble:1,coin:1,star:1,orb:1,beel:1,sq:1,cardx:1,let:1,wrap:1,pad:1,light:1,target:1,carry:1,cookie:1},GBAND={wrap:1,pad:1,light:1},gEdges={},gEdge=(c,soft)=>{const key=c+(soft?1:0);if(gEdges[key])return gEdges[key];const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),l=v.map(q=>Math.pow(q/255,2.2)),L=.2126*l[0]+.7152*l[1]+.0722*l[2],f=Math.pow(soft?Math.max(.42,(L-.16)/L):Math.max(.045,L*.1)/L,1/2.2);return gEdges[key]='#'+v.map(q=>Math.round(q*f).toString(16).padStart(2,'0')).join('')},shadeL=(x,y,r,c)=>disc(x,y,r-1,c,gEdge(c),3),
+/* a song ball and its pad: the same color and the same small shape */
+SONGC={'#ff5a3c':'#ff8f78','#9b7bff':'#c6b3ff'},songMark=(x,y,r,c)=>{cx.fillStyle='rgba(18,14,22,.6)';cx.beginPath();if(c==='#ff5a3c')cx.rect(x-r*.8,y-r*.8,r*1.6,r*1.6);else if(c==='#ffc23d')cx.arc(x,y,r*.95,0,7);else if(c==='#3fd0c0'){cx.moveTo(x,y-r);cx.lineTo(x+r*1.1,y+r*.8);cx.lineTo(x-r*1.1,y+r*.8)}else{cx.moveTo(x,y-r*1.2);cx.lineTo(x+r*1.1,y);cx.lineTo(x,y+r*1.2);cx.lineTo(x-r*1.1,y)}cx.fill()};
 function gMark(it,x,y,gy,el){
-  const r=GRING[it.t],u=GARR[it.t];if(it.red||it.t==='sock')return;cx.beginPath();
-  if(r||it.m==='g'){if(r)cx.arc(x,y+(it.t==='ropeh'?10:0),r,0,7);else cx.ellipse(x,gy+2,it.w/2+5,12,0,0,7);cx.lineWidth=7;cx.strokeStyle=OUT;cx.stroke();cx.lineWidth=3.5;cx.strokeStyle='#ffc23d';cx.stroke()}
+  const r=GRING[it.t],u=GARR[it.t];if(it.red||it.t==='sock'||it.t==='note'||it.t==='num'||GSOFT[it.t])return;cx.beginPath();
+  if(r||it.m==='g'){if(r)cx.arc(x,y+(it.t==='ropeh'?10:0),r,0,7);else cx.ellipse(x,gy+2,it.w/2+5,12,0,0,7);if(it.t!=='beel'&&it.t!=='let'){cx.lineWidth=7;cx.strokeStyle=OUT;cx.stroke()}cx.lineWidth=3.5;cx.strokeStyle='#ffc23d';cx.stroke()}
   else if(u){const q=y-u-9-Math.abs(Math.sin(el*3))*6;cx.moveTo(x-8,q-8);cx.lineTo(x+8,q-8);cx.lineTo(x,q+3);cx.closePath();cx.fillStyle='#ffc23d';cx.fill();cx.lineWidth=2.5;cx.strokeStyle=OUT;cx.stroke()}}
 /* PUCK SHOT: a puck that missed the net rolls back. Could it still slide in on its own? half = half of the net, gy = the goal line */
 function puckBack(q,half,gy,r){let x=q.x,y=q.y,a=q.vx,b=q.vy;const h=1/180,f=Math.exp(-.45*h);for(let i=0;i<4000&&Math.hypot(a,b)>=30;i++){x+=a*h;y+=b*h;a*=f;b*=f;if(x<r){x=r;a=Math.abs(a)*.8}if(x>W-r){x=W-r;a=-Math.abs(a)*.8}if(y>H-r){y=H-r;b=-Math.abs(b)*.6}if(y<gy+r){if(Math.abs(x-W/2)<half+6)return true;y=gy+r;b=Math.abs(b)*.7}}return false}
@@ -9142,7 +9237,7 @@ const BIOMES=[
  {n:'FOREST',busy:1,sky:['#6fc3e6','#cdeefa'],far:'#7fbf7a',mid:'#2f7a3f',g:'#6b4a2a',gt:'#3f9f4a',deco:'trees'},
  {n:'BEACH',busy:2,sky:['#ff9a6b','#ffe3a8'],far:'#2f8fd8',mid:'#f6c66b',g:'#f2d18a',gt:'#ffe7b0',deco:'beach'},
  {n:'DESERT',busy:3,sky:['#ffc75a','#fff1c4'],far:'#f0b766',mid:'#d9934a',g:'#e8b86a',gt:'#f5d290',deco:'desert'},
- {n:'MOUNTAINS',busy:4,sky:['#8cc8ff','#eaf6ff'],far:'#8f96b5',mid:'#6a7090',g:'#8a7a6a',gt:'#f4f8ff',deco:'peaks'},
+ {n:'MOUNTAINS',busy:4,sky:['#8cc8ff','#eaf6ff'],far:'#a9b3d0',mid:'#9aa5c6',g:'#8a7a6a',gt:'#f4f8ff',deco:'peaks'},
  {n:'CANDY LAND',s:'CANDY SEA',busy:5,sky:['#ff9ee0','#ffe3f6'],far:'#ffc0ec',mid:'#c86bff',g:'#ff7ac8',gt:'#fff',deco:'candy'},
  {n:'VOLCANO',busy:6,dark:1,sky:['#2a0b0b','#8c2412'],far:'#4a1a14',mid:'#2a1010',g:'#2a1a1a',gt:'#ff5a1a',deco:'volcano'},
  {n:'CITY',busy:7,dark:1,sky:['#1b1838','#40306a'],far:'#2a2246',mid:'#3a2f5e',g:'#3a3a48',gt:'#5a5a6a',deco:'city'},
@@ -9388,15 +9483,15 @@ function hungy(o){
     if(!zD||zA<=0)return;const gy=GY(),pl=reduceMo(),a=pl||(zD!=='water'&&zD!=='under')?ease(zA):1,z=zD,rise=pl?0:1-ease(zA/.6);cx.save();if(z==='water')cx.translate(0,rise*(H-gy+12));if(z==='under'&&rise>0){const top=rise*(H+20);cx.beginPath();cx.moveTo(0,H+30);cx.lineTo(0,top);for(let i=0;i<=8;i++)cx.lineTo(W*i/8,top+Math.sin(el*3+i*1.3)*6);cx.lineTo(W,H+30);cx.closePath();cx.clip()}cx.globalAlpha=a;
     if(z==='water'){
       const g=cx.createLinearGradient(0,gy-30,0,H);g.addColorStop(0,'#58b8f0');g.addColorStop(1,'#1d5fb0');cx.fillStyle=g;cx.fillRect(0,gy+2,W,H-gy);cx.fillStyle='#8fd3ff';cx.fillRect(0,gy-2,W,5);
-      cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=2;const o=reduceMo()?0:(dist*10)%36;for(let x=-o;x<W;x+=36){cx.beginPath();cx.arc(x+10,gy+14,7,Math.PI,0);cx.stroke()}for(let x=-o*1.4;x<W;x+=52){cx.beginPath();cx.arc(x+24,gy+34,9,Math.PI,0);cx.stroke()}}
+      cx.strokeStyle='rgba(255,255,255,.2)';cx.lineWidth=2;/* calm: slower and wider waves, they went by like a flicker */const o=reduceMo()?0:(dist*3)%90;for(let x=-o;x<W+90;x+=90){cx.beginPath();cx.arc(x+16,gy+20,12,Math.PI,0);cx.stroke();cx.beginPath();cx.arc(x+61,gy+42,14,Math.PI,0);cx.stroke()}}
     else if(z==='under'){
       const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f58ccb');g.addColorStop(.55,'#a974e6');g.addColorStop(1,'#6f7ae6');cx.globalAlpha=a*.9;cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalAlpha=a;
       cx.fillStyle='#ffc4e4';cx.fillRect(0,gy,W,H-gy);cx.fillStyle='#fff';cx.fillRect(0,gy,W,5);
-      const o=(dist*10*.5)%110;cx.fillStyle='#a8f0d0';for(let x=-o;x<W;x+=110){cx.fillRect(x+30,gy-34,5,34);cx.fillRect(x+36,gy-24,4,24);cx.fillRect(x+24,gy-20,4,20)}
+      const o=(dist*10*.5)%110;cx.fillStyle='#a08ee8';for(let x=-o;x<W;x+=110){cx.fillRect(x+30,gy-34,5,34);cx.fillRect(x+36,gy-24,4,24);cx.fillRect(x+24,gy-20,4,20)}
       if(!reduceMo()){cx.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<14;i++){const bx=(i*83+40)%W,by=gy-((el*30+i*61)%gy);cx.fillRect(bx,by,3,3)}if(zA<1){cx.fillStyle='rgba(230,248,255,.8)';for(let i=0;i<16;i++){const bx=(i*67+20)%W,by=H-((el*150+i*53)%H),q=5+i%3*3;cx.fillRect(bx,by,q,q)}}}
       cx.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<4;i++)cx.fillRect(i*W/4+20,0,18,gy)}
     else if(z==='sky'){
-      cx.fillStyle='rgba(180,225,255,.55)';cx.fillRect(0,0,W,gy);cx.fillStyle='#fff';cx.fillRect(0,gy,W,H-gy);const o=(dist*10*.6)%80;cx.fillStyle='#e9f3ff';for(let x=-o;x<W+80;x+=80){cx.beginPath();cx.arc(x+30,gy+2,26,Math.PI,0);cx.fill()}cx.fillStyle='#cfe3f7';cx.fillRect(0,gy+26,W,H-gy-26)}
+      cx.fillStyle='rgba(180,225,255,.55)';cx.fillRect(0,0,W,gy);cx.fillStyle='#fff';cx.fillRect(0,gy,W,H-gy);const o=(dist*10*.3)%160;cx.fillStyle='#e9f3ff';/* calm: wide and slow, else they flicker */for(let x=-o;x<W+160;x+=160){cx.beginPath();cx.ellipse(x+60,gy+2,56,26,0,Math.PI,0);cx.fill()}cx.fillStyle='#cfe3f7';cx.fillRect(0,gy+26,W,H-gy-26)}
     else if(z==='space'){
       cx.globalAlpha=a*.92;cx.fillStyle='#05030c';cx.fillRect(0,0,W,gy);cx.globalAlpha=a;cx.fillStyle='#fff';for(let i=0;i<36;i++){cx.globalAlpha=a*(reduceMo()?.8:.5+.4*Math.sin(el*3+i*1.3));cx.fillRect((i*89)%W,(i*47)%(gy-10),2,2)}cx.globalAlpha=a;
       cx.fillStyle='#ff9a5a';cx.beginPath();cx.arc(W*.2,gy*.35,26,0,7);cx.fill();cx.strokeStyle='#ffd9a6';cx.lineWidth=3;cx.beginPath();cx.ellipse(W*.2,gy*.35,42,9,-.3,0,7);cx.stroke();
@@ -9425,7 +9520,7 @@ function hungy(o){
     const gy=GY();
     /* meteor landing marks */
     obs.forEach(m=>{if(m.k==='meteor'&&m.fall){const rem=(gy-m.y)/330,ix=m.x-(spd+90)*rem,s=Math.max(.3,1-rem/1.4);cx.strokeStyle='rgba(255,110,60,.85)';cx.lineWidth=3;cx.beginPath();cx.ellipse(ix,gy+3,26*s,7*s,0,0,7);cx.stroke()}});
-    clouds.forEach(c=>{const pf=c.puff?1+c.puff*.4:1;cx.fillStyle='#fff';cx.strokeStyle='#cfe3f7';cx.lineWidth=3;cx.beginPath();cx.ellipse(c.x,c.y+8,c.w/2*pf,14/pf,0,0,7);cx.fill();cx.stroke();cx.beginPath();cx.arc(c.x-c.w*.18,c.y-2,15,0,7);cx.arc(c.x+c.w*.12,c.y-6,19,0,7);cx.fill();cx.fillStyle='rgba(120,160,210,.35)';cx.fillRect(c.x-c.w*.4,c.y+16,c.w*.8,3)});
+    clouds.forEach(c=>{const pf=c.puff?1+c.puff*.4:1;cx.fillStyle='#dbe6f5';cx.strokeStyle='#8fa6c9';cx.lineWidth=3;cx.beginPath();cx.ellipse(c.x,c.y+8,c.w/2*pf,14/pf,0,0,7);cx.fill();cx.stroke();cx.beginPath();cx.arc(c.x-c.w*.18,c.y-2,15,0,7);cx.arc(c.x+c.w*.12,c.y-6,19,0,7);cx.fill();cx.fillStyle='rgba(120,160,210,.35)';cx.fillRect(c.x-c.w*.4,c.y+16,c.w*.8,3)});
     banners.forEach(b=>{const fl=reduceMo()?0:Math.sin(el*3+b.x*.02)*4;box(b.x-3,gy-130,5,130,'#6b3a1f',OUT,2);cx.fillStyle=b.got?'#a89070':'#d9a85a';cx.strokeStyle=OUT;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(b.x+2,gy-124);cx.lineTo(b.x+40+fl,gy-114);cx.lineTo(b.x+30,gy-104);cx.lineTo(b.x+42+fl,gy-94);cx.lineTo(b.x+30,gy-84);cx.lineTo(b.x+2,gy-80);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#8c5426';cx.fillRect(b.x+9,gy-112,14,10)});
     ufos.forEach(u=>{if(!u.got){cx.fillStyle='rgba(180,255,220,.22)';cx.beginPath();cx.moveTo(u.x-12,u.y+8);cx.lineTo(u.x+12,u.y+8);cx.lineTo(u.x+30,gy-100);cx.lineTo(u.x-30,gy-100);cx.closePath();cx.fill()}
       cx.strokeStyle=OUT;cx.lineWidth=3;cx.fillStyle='#c8d4e6';cx.beginPath();cx.ellipse(u.x,u.y,30,9,0,0,7);cx.fill();cx.stroke();cx.fillStyle='#8be8ff';cx.beginPath();cx.arc(u.x,u.y-5,12,Math.PI,0);cx.fill();cx.stroke();cx.fillStyle='#ffc23d';[-18,0,18].forEach(dx=>cx.fillRect(u.x+dx-2,u.y+1,4,4))});
@@ -9528,13 +9623,17 @@ function hungy(o){
   }
   const wordSp=()=>fastT>0?1.18:1;
   function wordSmash(ob){if(bigT>0&&ob.k!=='meteor'){ob.dead=1;tix+=2;lbump('hBig');sparks(ob.x,ob.y-ob.h/2,16,240);popText(ob.x,ob.y-ob.h-10,'SMASH +2','#ffc23d',10);blip(300,.06,'sawtooth',.05);return true}return false}
+  /* the volcano, the city and the moon are dark */
+  const hgNight=()=>!!BIOMES[seq(mx>.5?wi+1:wi)].dark;
+  /* gFrame where: inW(n) */
+  const gFrame=()=>zD==='under'&&zA>.5,gTile=(x,y,r,c)=>{[[r+3,OUT],[r,'#fff3c4'],[r-3,c]].forEach(q=>{cx.fillStyle=q[1];cx.fillRect(x-q[0],y-q[0],q[0]*2,q[0]*2)})};
   function wordPickDraw(p){
     if(p.k!=='w')return false;
     const bob=reduceMo()?0:Math.sin(el*4+p.x*.03)*4,y=p.y+bob,x=p.x,t=p.w==='ans'?String(p.v):p.w==='HEART'?'\u2665':p.w,c=p.w==='ans'?'#ffffff':WPK[p.w].c;
     cx.font="13px 'Press Start 2P', monospace";cx.textAlign='center';const tw=cx.measureText(t).width+20;
-    cx.fillStyle=c;cx.strokeStyle=OUT;cx.lineWidth=4;const rx=x-tw/2,ry=y-17;
+    const nt=p.w==='ans'&&hgNight();/* calm: in the dark a dark tile with light numbers, not a white one */cx.fillStyle=nt?'#26304a':c;cx.strokeStyle=nt?'#9fb2d6':c==='#ffffff'?'#6f7f9c':gEdge(c);cx.lineWidth=3;const rx=x-tw/2,ry=y-17;
     cx.beginPath();if(cx.roundRect)cx.roundRect(rx,ry,tw,34,10);else cx.rect(rx,ry,tw,34);cx.fill();cx.stroke();
-    cx.lineWidth=4;cx.strokeStyle='#1a1424';cx.fillStyle='#fff';cx.strokeText(t,x,y+5);cx.fillText(t,x,y+5);return true}
+    if(p.w==='ans'){cx.fillStyle=nt?'#fff':'#120e16';cx.fillText(t,x,y+7);return true}cx.lineWidth=4;cx.strokeStyle='#1a1424';cx.fillStyle='#fff';cx.strokeText(t,x,y+5);cx.fillText(t,x,y+5);return true}
   function wordFront(){
     const r=fxSize();
     flipFront();
@@ -9661,31 +9760,34 @@ function hungy(o){
   const onStrip=()=>gu&&gu.id==='snap'&&y>=-3?gu.I.find(it=>it.t==='strip'&&!it.got&&Math.abs(it.x-AX())<it.w/2+14):null;
   function px5(x,y,s,m,c){for(let i=0;i<m.length;i++)for(let j=0;j<m[i].length;j++)if(m[i][j]!=='.'){cx.fillStyle=c[m[i][j]];cx.fillRect(x+j*s,y+i*s,s+.4,s+.4)}}
   function gText(s,x,y,sz,c){cx.font=(sz||12)+"px 'Press Start 2P', monospace";cx.textAlign='center';cx.lineWidth=4;cx.lineJoin='round';cx.strokeStyle=OUT;cx.strokeText(s,x,y);cx.fillStyle=c||'#fff';cx.fillText(s,x,y)}
-  function star5(x,y,r,c){cx.fillStyle=c;cx.strokeStyle=OUT;cx.lineWidth=2.5;cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();cx.fill();cx.stroke()}
+  function star5(x,y,r,c,flat){cx.fillStyle=c;cx.strokeStyle=OUT;cx.lineWidth=2.5;cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();cx.fill();if(flat)cx.strokeStyle=flat;cx.lineJoin='round';cx.stroke()}
   function drawGuest(front){
     if(!gu)return;const gy=GY(),mo=!reduceMo();
+    /* calm: notes come so close together that a ring around each one flickers. So one gold band goes under all of them */
+    if(!front){const ns=gu.I.filter(it=>it.t==='note'&&!it.got);if(ns.length){cx.save();cx.lineWidth=48;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#7a5c18';cx.beginPath();ns.forEach(it=>cx.lineTo(it.x,it.y));if(ns.length===1)cx.lineTo(ns[0].x+.1,ns[0].y);cx.stroke();cx.lineWidth=42;cx.strokeStyle='#241c30';cx.stroke();cx.restore()}}
+    if(!front){const gs=gu.I.filter(it=>GBAND[it.t]&&!it.got);if(gs.length){const a=gs[0],b=gs[gs.length-1],x0=a.x-a.w/2-5;cx.fillStyle='#ffc23d';cx.fillRect(x0,gy-11,b.x+b.w/2+5-x0,24)}}
     gu.I.forEach(it=>{
       const x=it.x,w=it.w||0;if(x>W+80||x+w<-90)return;
       if((it.m==='a')!==front)return;
       if(it.m==='a'&&(it.off||(it.got&&!it.go)))return;
       const yy=it.y+(mo&&front&&!it.go?Math.sin(el*4+x*.03)*3:0);if(!it.got&&!it.go)gMark(it,x+(it.sl&&mo?Math.sin(el*2.4+it.s*2)*10:0),yy,gy,mo?el:0);
       switch(it.t){
-        case 'bubble':drawBubble(x,yy,15);break;
+        case 'bubble':shadeL(x,yy,16,'#7cc4ee');cx.fillStyle='#fff';cx.fillRect(x-9,yy-7,5,4);break;
         case 'wrap':box(x-16,gy-3,32,9,'#8fc8ea',OUT,2);if(it.got){cx.fillStyle='#5b87a6';cx.fillRect(x-9,gy-1,18,4)}else{cx.fillStyle='#e8f8ff';cx.strokeStyle=OUT;cx.lineWidth=2;cx.beginPath();cx.arc(x,gy-2,11,Math.PI,0);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#fff';cx.fillRect(x-6,gy-9,4,3)}break;
-        case 'sq':box(x-13,yy-13,26,26,it.c);cx.fillStyle='rgba(255,255,255,.45)';cx.fillRect(x-9,yy-9,8,5);if(it.odd)star5(x,yy,9,'#fff3c4');break;
+        case 'sq':if(gFrame())gTile(x,yy,12,it.c);else box(x-13,yy-13,26,26,it.c,gEdge(it.c));if(it.odd)star5(x,yy,9,'#fff3c4');break;
         case 'num':case 'let':case 'beel':cx.save();cx.translate(x+(it.sl&&mo?Math.sin(el*2.4+it.s*2)*10:0),yy);if(it.t==='let'&&mo)cx.rotate(Math.sin(el*3+x*.02)*.25);
-          if(it.t==='beel'){cx.fillStyle='rgba(220,245,255,.9)';cx.strokeStyle=OUT;cx.lineWidth=2;const fl=mo?Math.sin(el*9)*3:0;[-9,9].forEach(q=>{cx.beginPath();cx.ellipse(q,-17-fl*.4,7,9+fl,q*.05,0,7);cx.fill();cx.stroke()});box(-15,-13,30,27,'#ffc23d');cx.fillStyle='#2a1712';cx.fillRect(-15,-13,5,27);cx.fillRect(10,-13,5,27)}
-          else box(-15,-15,30,30,it.c);gText(it.s,1,7,it.s.length>1?11:15,'#fff');cx.restore();break;
+          if(it.t==='beel'){const fl=mo?Math.sin(el*9)*3:0;[-9,9].forEach(q=>{cx.fillStyle='#a9d8f0';cx.strokeStyle=gEdge('#a9d8f0');cx.lineWidth=2.5;cx.beginPath();cx.ellipse(q,-17-fl*.4,7,9+fl,q*.05,0,7);cx.fill();cx.stroke()});box(-14,-13,30,28,'#f0a81e',gEdge('#f0a81e'));cx.font="15px 'Press Start 2P', monospace";cx.textAlign='center';cx.fillStyle='#2a1712';cx.fillText(it.s,2,9);cx.restore();break}
+          else if(it.t==='let'){if(gFrame())gTile(0,0,14,it.c);else box(-15,-15,30,30,it.c,gEdge(it.c));cx.font="15px 'Press Start 2P', monospace";cx.textAlign='center';cx.fillStyle='#120e16';cx.fillText(it.s,1,8);cx.restore();break}else box(-15,-15,30,30,it.c);gText(it.s,1,7,it.s.length>1?11:15,'#fff');cx.restore();break;
         case 'strip':box(x-w/2,gy-5,w,9,'#ffc23d');cx.fillStyle='#fff3c4';cx.fillRect(x-w/2+4,gy-3,w-8,3);if(!it.got)for(let i=-1;i<2;i++){cx.fillStyle='#ffc23d';cx.strokeStyle=OUT;cx.lineWidth=2.5;const q=gy-26-(mo?((el*26)%10):0);cx.beginPath();cx.moveTo(x+i*30-9,q);cx.lineTo(x+i*30,q-12);cx.lineTo(x+i*30+9,q);cx.closePath();cx.fill();cx.stroke()}break;
         case 'cardx':box(x-14,yy-19,28,38,'#fff');cx.fillStyle=it.c;cx.font="20px sans-serif";cx.textAlign='center';cx.fillText(it.s,x,yy+7);break;
-        case 'star':star5(x,yy,14,'#ffe066');break;
+        case 'star':star5(x,yy,16,'#f0a81e',gEdge('#f0a81e'));break;
         case 'clock':{disc(x,yy,24,'#8c5426');disc(x,yy,19,'#fff3c4',OUT,2.5);cx.fillStyle=OUT;[[0,-15],[0,13],[-15,0],[13,0]].forEach(q=>cx.fillRect(x+q[0]-1,yy+q[1]-1,4,4));const a=mo?el*1.5:.9;cx.strokeStyle=OUT;cx.lineWidth=3;cx.beginPath();cx.moveTo(x,yy);cx.lineTo(x+Math.sin(a)*13,yy-Math.cos(a)*13);cx.moveTo(x,yy);cx.lineTo(x+Math.sin(a/12+1)*8,yy-Math.cos(a/12+1)*8);cx.stroke();box(x-5,yy-34,10,8,'#ffc23d',OUT,2.5);break}
         case 'peg':px5(x-9,yy-18,3,['WY..YW','YY..YY','YY..YY','WWWWWW','YYYYYY','YY..YY','YY..YY','YY..YY','YY..YY','WY..YW'],{Y:'#ffc23d',W:'#7a3a10'});break;
         case 'sock':if(!it.got||!gu.pin){px5(x-15,gy-30,3,['WWWWW....','GGGGG....','WWWWW....','GGGGG....','GGGGG....','GGGGGGG..','GGGGGGGGG','GGGGGGGGG','.GGGGGGG.'],{G:'#8ad13f',W:'#f6ede4'});cx.strokeStyle='#5c9a24';cx.lineWidth=2.5;for(let i=0;i<2;i++){const o=mo?Math.sin(el*3+i)*3:0;cx.beginPath();cx.moveTo(x-8+i*14+o,gy-36);cx.quadraticCurveTo(x-2+i*14-o,gy-44,x-8+i*14+o,gy-52);cx.stroke()}}break;
-        case 'cookie':if(it.rock){cx.fillStyle='rgba(255,194,61,.7)';cx.beginPath();cx.moveTo(x-9,yy-8);cx.lineTo(x+22,yy-52);cx.lineTo(x+9,yy-3);cx.closePath();cx.fill();disc(x,yy,13,'#b9a9b8')}else{disc(x,yy,13,'#d9a066',OUT,2.5);cx.fillStyle='#5a2f14';[[-6,-5],[3,-7],[-3,3],[5,3]].forEach(q=>cx.fillRect(x+q[0],yy+q[1],4,4))}break;
+        case 'cookie':if(it.rock){cx.fillStyle='rgba(255,194,61,.7)';cx.beginPath();cx.moveTo(x-9,yy-8);cx.lineTo(x+22,yy-52);cx.lineTo(x+9,yy-3);cx.closePath();cx.fill();disc(x,yy,13,'#b9a9b8',gEdge('#b9a9b8'))}else{disc(x,yy,13,'#d9a066',gEdge('#d9a066'),3);cx.fillStyle='#8a5228';[[-6,-5],[3,-7],[-3,3],[5,3]].forEach(q=>cx.fillRect(x+q[0],yy+q[1],4,4))}break;
         case 'light':box(x-w/2+1,gy-5,w-2,11,it.got?'#ffe066':'#3a2f44',OUT,2.5);if(it.got){cx.fillStyle='rgba(255,240,150,.35)';cx.fillRect(x-w/2+4,gy-46,w-8,42)}break;
-        case 'pad':box(x-w/2+1,gy-6,w-2,12,it.c,OUT,2.5);if(it.got){cx.fillStyle='rgba(255,255,255,.6)';cx.fillRect(x-w/2+5,gy-4,w-10,5)}break;
-        case 'orb':disc(x,yy,13,it.c,OUT,2.5);cx.fillStyle='rgba(255,255,255,.7)';cx.fillRect(x-6,yy-7,5,4);break;
+        case 'pad':box(x-w/2+1,gy-6,w-2,12,SONGC[it.c]||it.c,OUT,2.5);songMark(x,gy,4.5,it.c);if(it.got){cx.fillStyle='rgba(255,255,255,.6)';cx.fillRect(x-w/2+5,gy-4,w-10,5)}break;
+        case 'orb':shadeL(x,yy,15,SONGC[it.c]||it.c);songMark(x,yy,6,it.c);break;
         case 'pic':box(x-26,it.y-26,52,52,'#fff3c4');cx.font='30px sans-serif';cx.textAlign='center';cx.fillStyle='#000';cx.fillText(it.s,x,it.y+11);break;
         case 'sum':box(x-37,it.y-22,74,40,'#2f6b3f');gText(it.s,x+1,it.y+6,16,'#fff');break;
         case 'dface':{cx.font='700 17px Menlo,Consolas,monospace';const tw=cx.measureText(it.s).width+16;box(x-tw/2,yy-14,tw,28,'#123026',OUT,2.5);cx.fillStyle='#8dffb0';cx.textAlign='center';cx.fillText(it.s,x,yy+6);break}
@@ -9695,26 +9797,26 @@ function hungy(o){
           else{cx.save();cx.translate(x,yb);if(mo&&it.go)cx.rotate(el*9);disc(0,0,r,{stone:'#ff5a3c',soccer:'#fff',golf:'#fff',bowl:'#7a5cff',base:'#fff'}[it.st]);cx.fillStyle=OUT;
             if(it.st==='soccer'){cx.fillRect(-4,-4,8,8);cx.fillRect(-11,-2,4,5);cx.fillRect(7,-2,4,5);cx.fillRect(-2,-11,5,4)}else if(it.st==='bowl'){cx.fillRect(-5,-8,4,4);cx.fillRect(2,-8,4,4);cx.fillRect(-2,-1,4,4)}else if(it.st==='base'){cx.strokeStyle='#ff3b3b';cx.lineWidth=2;cx.beginPath();cx.arc(-12,0,9,-.8,.8);cx.stroke();cx.beginPath();cx.arc(12,0,9,2.3,4);cx.stroke()}cx.restore()}
           if(!it.go){cx.fillStyle='#ffc23d';cx.strokeStyle=OUT;cx.lineWidth=2.5;const u=yb-r-14-(mo?Math.abs(Math.sin(el*3))*6:0);cx.beginPath();cx.moveTo(x-8,u-8);cx.lineTo(x+8,u-8);cx.lineTo(x,u+3);cx.closePath();cx.fill();cx.stroke()}break}
-        case 'goal':{const h=it.hit;if(it.st==='net'){cx.fillStyle=h?'rgba(255,224,102,.55)':'rgba(255,255,255,.35)';cx.fillRect(x-4,gy-86,62,86);cx.strokeStyle='rgba(18,14,22,.35)';cx.lineWidth=1.5;for(let i=8;i<62;i+=12){cx.beginPath();cx.moveTo(x-4+i,gy-86);cx.lineTo(x-4+i,gy);cx.stroke()}for(let j=12;j<86;j+=12){cx.beginPath();cx.moveTo(x-4,gy-j);cx.lineTo(x+58,gy-j);cx.stroke()}box(x-8,gy-90,7,90,'#fff');box(x-8,gy-90,70,7,'#fff');box(x+56,gy-90,7,90,'#fff')}
-          else if(it.st==='crates'){[[0,0],[28,0],[14,28]].forEach((q,i)=>{cx.save();cx.translate(x+q[0]+13+(h?(i-1)*16:0),gy-q[1]-13);if(h)cx.rotate((i-1)*.5+.2);box(-13,-13,26,26,'#d9a066');cx.strokeStyle='#8c5426';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(-9,-9);cx.lineTo(9,9);cx.moveTo(9,-9);cx.lineTo(-9,9);cx.stroke();cx.restore()})}
+        case 'goal':{const h=it.hit;if(it.st==='net'){cx.fillStyle=h?'rgba(255,224,102,.55)':'rgba(255,255,255,.35)';cx.fillRect(x-4,gy-86,62,86);cx.strokeStyle='rgba(18,14,22,.35)';cx.lineWidth=1.5;/* calm: no upright threads and plain posts, they flickered as they went by */for(let j=12;j<86;j+=12){cx.beginPath();cx.moveTo(x-4,gy-j);cx.lineTo(x+58,gy-j);cx.stroke()}cx.fillStyle=OUT;cx.fillRect(x-9,gy-91,9,91);cx.fillRect(x-9,gy-91,73,9);cx.fillRect(x+55,gy-91,9,91)}
+          else if(it.st==='crates'){[[0,0],[28,0],[14,28]].forEach((q,i)=>{cx.save();cx.translate(x+q[0]+13+(h?(i-1)*16:0),gy-q[1]-13);if(h)cx.rotate((i-1)*.5+.2);box(-13,-13,26,26,'#d9a066',gEdge('#d9a066'));cx.strokeStyle=gEdge('#d9a066');cx.lineWidth=2.5;cx.beginPath();cx.moveTo(-9,-9);cx.lineTo(9,9);cx.moveTo(9,-9);cx.lineTo(-9,9);cx.stroke();cx.restore()})}
           else if(it.st==='cup'){cx.fillStyle='#2f9e55';cx.fillRect(x-30,gy-2,76,8);cx.fillStyle=OUT;cx.beginPath();cx.ellipse(x+4,gy+1,13,4,0,0,7);cx.fill();box(x+3,gy-74,4,74,'#f6ede4',OUT,2);cx.fillStyle='#ff5a3c';cx.strokeStyle=OUT;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(x+7,gy-74);cx.lineTo(x+36,gy-62);cx.lineTo(x+7,gy-50);cx.closePath();cx.fill();cx.stroke()}
           else if(it.st==='pinz'){for(let i=0;i<4;i++){cx.save();cx.translate(x+i*15,gy);if(h)cx.rotate((i%2?1:-1)*(.9+i*.12));cx.fillStyle='#fff';cx.strokeStyle=OUT;cx.lineWidth=2.5;cx.beginPath();cx.ellipse(0,-14,7,14,0,0,7);cx.fill();cx.stroke();cx.beginPath();cx.arc(0,-31,5,0,7);cx.fill();cx.stroke();cx.fillStyle='#ff3b3b';cx.fillRect(-4,-25,8,4);cx.restore()}}
           else{for(let i=0;i<4;i++)box(x+i*20-10,gy-54,19,54,i%2?'#3a6bff':'#2a55d8',OUT,2);gText('\u2605',x+28,gy-22,16,'#ffe066')}break}
         case 'slick':cx.fillStyle='#e9f5fb';cx.fillRect(x,gy,w,14);cx.fillStyle='#2a6bd8';cx.fillRect(x+w*.35,gy,5,14);cx.fillStyle='#d33';cx.fillRect(x+w*.6,gy,5,14);break;
-        case 'carry':disc(x,yy,14,'#ff8a00');cx.lineWidth=2;cx.beginPath();cx.moveTo(x-14,yy);cx.lineTo(x+14,yy);cx.moveTo(x,yy-14);cx.lineTo(x,yy+14);cx.stroke();break;
-        case 'hoop3':box(x+24,it.y-46,9,gy-it.y+46,'#8a8a9a');box(x+16,it.y-46,8,44,'#f6ede4');cx.strokeStyle=OUT;cx.lineWidth=8;cx.beginPath();cx.ellipse(x-4,it.y,21,7,0,0,7);cx.stroke();cx.strokeStyle='#ff5a3c';cx.lineWidth=4;cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=2;for(let i=-2;i<3;i++){cx.beginPath();cx.moveTo(x-4+i*9,it.y+6);cx.lineTo(x-4+i*6,it.y+26);cx.stroke()}break;
-        case 'ring':cx.strokeStyle=OUT;cx.lineWidth=11;cx.beginPath();cx.ellipse(x,yy,13,24,0,0,7);cx.stroke();cx.strokeStyle='#ffc23d';cx.lineWidth=6;cx.stroke();break;
+        case 'carry':shadeL(x,yy,15,'#ff8a00');cx.strokeStyle=gEdge('#ff8a00');cx.lineWidth=2;cx.beginPath();cx.moveTo(x-14,yy);cx.lineTo(x+14,yy);cx.moveTo(x,yy-14);cx.lineTo(x,yy+14);cx.stroke();break;
+        case 'hoop3':box(x+24,it.y-46,9,gy-it.y+46,'#8a8a9a',null);box(x+15,it.y-46,9,44,'#f6ede4',null);cx.strokeStyle=OUT;cx.lineWidth=8;cx.beginPath();cx.ellipse(x-4,it.y,21,7,0,0,7);cx.stroke();cx.strokeStyle='#ff5a3c';cx.lineWidth=4;cx.stroke();cx.fillStyle='rgba(255,255,255,.45)';/* calm: one pale net, not five white threads */cx.beginPath();cx.moveTo(x-22,it.y+7);cx.lineTo(x+14,it.y+7);cx.lineTo(x+8,it.y+27);cx.lineTo(x-16,it.y+27);cx.closePath();cx.fill();break;
+        case 'ring':cx.strokeStyle=gEdge('#ffc23d');cx.lineWidth=11;cx.beginPath();cx.ellipse(x,yy,13,24,0,0,7);cx.stroke();cx.strokeStyle='#ffc23d';cx.lineWidth=6;cx.stroke();break;
         case 'pal':{const q=it.y+(mo?Math.sin(el*2)*12:0);cx.fillStyle='#3fd0c0';cx.strokeStyle=OUT;cx.lineWidth=3;cx.beginPath();cx.moveTo(x+28,q);cx.lineTo(x-24,q-14);cx.lineTo(x-14,q+2);cx.lineTo(x-24,q+14);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#fff';for(let i=0;i<3;i++)cx.fillRect(x-40-i*14,q-1,8,3);break}
         case 'river':cx.fillStyle='#3a9be8';cx.fillRect(x,gy-2,w,26);cx.fillStyle='#8fd3ff';cx.fillRect(x,gy-2,w,5);cx.fillStyle='rgba(255,255,255,.7)';for(let i=12;i<w-14;i+=40)cx.fillRect(x+i,gy+10,14,3);break;
         case 'step':for(let i=0;i<it.h/30;i++)box(x+1,gy-30*(i+1),w-2,28,COL[(i+COL.indexOf(it.c))%8]);cx.fillStyle='rgba(255,255,255,.4)';cx.fillRect(x+5,gy-it.h+4,w-10,4);break;
-        case 'hedge':for(let i=0;i<w;i+=26)box(x+i,gy-80,Math.min(26,w-i),17,'#2f8a47',OUT,2);cx.fillStyle='#8ad13f';cx.fillRect(x+2,gy-80,w-4,5);[0,.5,.97].forEach(u=>box(x+u*w,gy-63,8,63,'#2f7a3f',OUT,2));break;
+        case 'hedge':/* calm: one long hedge, no lines between its parts */box(x,gy-80,w,17,'#2f8a47',OUT,2);cx.fillStyle='#8ad13f';cx.fillRect(x+2,gy-80,w-4,5);[0,.5,.97].forEach(u=>box(x+u*w,gy-63,8,63,'#2f7a3f',OUT,2));break;
         case 'hill':cx.fillStyle=it.c;cx.strokeStyle=OUT;cx.lineWidth=3;cx.beginPath();cx.moveTo(x,gy+4);for(let i=0;i<=16;i++)cx.lineTo(x+w*i/16,gy-it.hf(i/16));cx.lineTo(x+w,gy+4);cx.closePath();cx.fill();cx.beginPath();for(let i=0;i<=16;i++)cx.lineTo(x+w*i/16,gy-it.hf(i/16));cx.stroke();break;
-        case 'flag':box(x-3,gy-78,5,78,'#8c5426',OUT,2);for(let i=0;i<3;i++)for(let j=0;j<4;j++){cx.fillStyle=(i+j)%2?'#fff':'#120e16';cx.fillRect(x+3+j*9,gy-76+i*9,9,9)}cx.strokeStyle=OUT;cx.lineWidth=2;cx.strokeRect(x+3,gy-76,36,27);break;
-        case 'target':disc(x,yy,16,it.red?'#ff5a5a':'#3fd0c0');if(it.red){cx.strokeStyle='#fff';cx.lineWidth=4;cx.beginPath();cx.moveTo(x-6,yy-6);cx.lineTo(x+6,yy+6);cx.moveTo(x+6,yy-6);cx.lineTo(x-6,yy+6);cx.stroke()}else disc(x,yy,7,'#fff',OUT,2);break;
-        case 'note':disc(x-4,yy+7,8,it.c,OUT,2.5);box(x+2,yy-17,4,24,it.c,OUT,2);box(x+2,yy-17,12,6,it.c,OUT,2);break;
+        case 'flag':box(x-3,gy-78,5,78,'#8c5426',OUT,2);for(let i=0;i<2;i++)for(let j=0;j<2;j++){cx.fillStyle=(i+j)%2?'#fff':'#120e16';cx.fillRect(x+3+j*18,gy-76+i*13.5,18,13.5)}cx.strokeStyle=OUT;cx.lineWidth=2;cx.strokeRect(x+3,gy-76,36,27);break;
+        case 'target':shadeL(x,yy,17,it.red?'#ff5a5a':'#3fd0c0');if(it.red){cx.strokeStyle='#fff';cx.lineWidth=4;cx.beginPath();cx.moveTo(x-6,yy-6);cx.lineTo(x+6,yy+6);cx.moveTo(x+6,yy-6);cx.lineTo(x-6,yy+6);cx.stroke()}else{cx.strokeStyle=gEdge('#3fd0c0',1);cx.lineWidth=3;cx.beginPath();cx.arc(x,yy,8,0,7);cx.stroke();disc(x,yy,6,'#fff',null)}break;
+        case 'note':cx.fillStyle=it.c;cx.beginPath();cx.arc(x-4,yy+7,9,0,7);cx.fill();cx.fillRect(x,yy-18,5,25);cx.fillRect(x,yy-18,14,7);break;
         case 'brick':box(x-19,it.y-9,38,18,it.c);cx.fillStyle='rgba(255,255,255,.4)';cx.fillRect(x-15,it.y-6,30,3);break;
         case 'road':cx.fillStyle='#3a3a48';cx.fillRect(x,gy,w,22);cx.fillStyle='#ffd86b';for(let i=8;i<w-20;i+=38)cx.fillRect(x+i,gy+9,20,4);break;
-        case 'coin':disc(x,yy,12,'#ffc23d',OUT,2.5);cx.fillStyle='#fff3c4';cx.fillRect(x-3,yy-6,5,12);break;
+        case 'coin':shadeL(x,yy,14,'#f0a81e');cx.fillStyle=gEdge('#f0a81e',1);cx.fillRect(x-2,yy-6,5,12);break;
         case 'boost':for(let i=0;i<3;i++){cx.fillStyle='#ff8a00';cx.strokeStyle=OUT;cx.lineWidth=2.5;const q=x-w/2+i*30;cx.beginPath();cx.moveTo(q,gy-6);cx.lineTo(q+16,gy-6);cx.lineTo(q+28,gy+2);cx.lineTo(q+16,gy+10);cx.lineTo(q,gy+10);cx.lineTo(q+11,gy+2);cx.closePath();cx.fill();cx.stroke()}break;
         case 'ropeh':cx.strokeStyle='#8c5426';cx.lineWidth=5;cx.beginPath();cx.moveTo(x+(mo?Math.sin(el*2)*18:0),30);cx.lineTo(x,it.y);cx.stroke();cx.strokeStyle=OUT;cx.lineWidth=10;cx.beginPath();cx.arc(x,it.y+10,11,0,7);cx.stroke();cx.strokeStyle='#ff5a3c';cx.lineWidth=5;cx.stroke();break;
         case 'lander':{const q=it.y;box(x-20,q-26,40,28,'#c8d4e6');disc(x,q-13,8,'#8be8ff',OUT,2.5);cx.strokeStyle=OUT;cx.lineWidth=4;cx.beginPath();cx.moveTo(x-16,q+2);cx.lineTo(x-26,q+16);cx.moveTo(x+16,q+2);cx.lineTo(x+26,q+16);cx.stroke();cx.fillStyle='#ffb13a';cx.beginPath();cx.moveTo(x-7,q+4);cx.lineTo(x,q+18+(mo?Math.sin(el*12)*3:0));cx.lineTo(x+7,q+4);cx.closePath();cx.fill();break}
@@ -9801,37 +9903,7 @@ function hungy(o){
   function hzBurst(ob){ob.dead=1;const gy=GY(),x=Math.min(W-20,ob.x);sparks(x,gy-Math.min(90,ob.h/2+10),12,220);blip(300,.06,'sawtooth',.05);popText(Math.min(W-70,Math.max(AX()+120,x)),gy-185,'CRASH! +3','#ffe066',10);for(let i=0;i<3;i++)pick.push({k:'tix',x:ob.x+i*28,y:gy-HZB-22-(i%2)*12})}
   /* ---- his picture: our own pixel drawing, made of small squares, four gallop steps ---- */
   let hzPix=null;
-  function hzBuild(){
-    const GW=44,GH=33,OY=3,inP=(P,x,y0)=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [a,b]=P[i],[c,d]=P[j];if((b>y0)!==(d>y0)&&x<(c-a)*(y0-b)/(d-b)+a)r=!r}return r};
-    /* near front, far front, near back, far back: knee, then hoof */
-    const legs=[
-      [[29,21,33,24.5],[30,20.5,35.5,23],[5,22,1.5,25.5],[7,22.5,4,26.5]],
-      [[25,23,25,27],[28.5,21.5,31,25.5],[7,23,4,26.5],[10,23,8,27]],
-      [[26.5,22,21.5,24.5],[28,21.5,24.5,26],[11.5,22,15,25],[13,22.5,18,26]],
-      [[28,21,27,25.5],[29.5,20.5,31,24.5],[8,23,9,27],[11,23,13,27]]],hips=[[23.5,17],[25,17],[8,17],[10,17]],tails=[0,1.2,0,-1];
-    return [0,1].map(silly=>legs.map((L,f)=>{
-      const g=Array.from({length:GH},()=>Array(GW).fill('.')),fill=(P,c)=>{for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(inP(P,i+.5,j+.5-OY))g[j][i]=c};
-      const line=(a,b,c,d,w,col)=>{for(let u=0;u<=1;u+=.04){const px=a+(c-a)*u,py=b+(d-b)*u;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(Math.hypot(i+.5-px,j+.5-OY-py)<w)g[j][i]=col}};
-      const leg=(n,c)=>{const h=hips[n],q=L[n];line(h[0],h[1],q[0],q[1],n>1?1.9:1.6,c);line(q[0],q[1],q[2],q[3],1.05,c);const hx=Math.round(q[2]),hy=Math.min(27,Math.round(q[3]));for(let i=-1;i<=1;i++)g[hy+OY][Math.max(0,hx+i)]='H'};
-      leg(1,'D');leg(3,'D');const tl=tails[f];
-      fill([[7,12.5],[4,10.5],[1,11.5+tl],[-.5,16+tl],[1,21+tl],[3,18+tl],[4.5,16.5],[7,16]],'M');
-      fill([[5,15],[7,12.4],[12,12],[20,12],[25,12],[27.5,15],[27.2,18],[24,20],[14,19.2],[9,20],[5.4,18]],'B');
-      fill([[7,18],[14,17.6],[24,18.2],[26,18.4],[24,20],[14,19.2],[9,20]],'D');
-      leg(0,'B');leg(2,'B');
-      fill([[21,12.6],[27,4],[31.5,4.5],[31.5,9],[28.5,15],[26,18],[21.5,16]],'B');
-      fill([[26.5,3.6],[30,2],[35,2.4],[38,6],[41,8.6],[41.4,11.6],[39,13.4],[35,13],[31,11.6],[27,9]],'B');
-      fill([[37,7.4],[41,8.4],[41.6,11.6],[39,13.6],[35.6,13.2],[35.6,10]],'L');
-            fill([[25.5,1.6],[28,3.6],[28.4,6],[25.8,10.5],[24,13.4],[19.4,12.8],[21,10.4],[20.4,8.6],[23,7.4],[22.8,5],[25,4.4]],'M');
-      fill([[28.4,1.8],[31,1.6],[31,4.8],[29.2,5]],'M');
-      fill([[27.6,-2.6],[30.4,2.6],[26.6,3.4]],'B');fill([[32,-2.6],[34.4,2.8],[30.8,2.8]],'B');g[OY+1][28]=g[OY+1][32]='L';
-      for(let i=9;i<20;i++)if(g[OY+12][i]==='B')g[OY+12][i]='L';
-      /* two big eyes that glow red */
-      [[31,4],[35,4]].forEach(([a,b],n)=>{for(let j=0;j<3;j++)for(let i=0;i<(n?2:3);i++)g[OY+b+j][a+i]='R';g[OY+b][a]='W'});
-      g[OY+9][39]='K';g[OY+10][36]='K';
-      for(let i=37;i<41;i++)g[OY+11][i]='K';if(silly){for(let i=37;i<41;i++)g[OY+12][i]='K';[[37,12],[38,12],[39,12],[37,13],[38,13],[39,13],[37,14],[38,14],[39,14],[38,15]].forEach(([a,b])=>{g[OY+b][a]='P'})}
-      const o=g.map((r,j)=>r.map((c,i)=>c!=='.'?c:[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const v=(g[j+b]||[])[i+a];return v&&v!=='.'})?'K':'.')),runs=[];
-      o.forEach((r,j)=>{for(let i=0;i<GW;){const c=r[i];let n=1;while(i+n<GW&&r[i+n]===c)n++;if(c!=='.')runs.push([i,j,n,c]);i+=n}});return runs}))}
-  const HZCOL={K:OUT,B:'#2f78ff',D:'#1c4bbd',L:'#8cc0ff',M:'#14205c',H:'#c9d6f2',R:'#ff2222',W:'#ffd0c8',P:'#ff7a9a'};
+  /* hzBuild and HZCOL stand in front of FIELD GOAL: BLUE THUNDER helps there too */
   function hzEye(x,y0,r,a){[[2.6,.12],[1.9,.18],[1.35,.3]].forEach(q=>{cx.fillStyle='rgba(255,40,40,'+(q[1]*a).toFixed(3)+')';cx.beginPath();cx.arc(x,y0,r*q[0],0,7);cx.fill()})}
   function drawHorseSky(){
     if(hzDk<=0)return;const gy=GY(),e=ease(hzDk);cx.save();cx.globalAlpha=.7*e;cx.fillStyle='#0a0c2c';cx.fillRect(0,0,W,H);
@@ -9920,8 +9992,8 @@ function hungy(o){
   /* ---- the gate he runs through on the way to the next place ---- */
   function drawGates(){const gy=GY();gates.forEach(g=>{
     if(g.x>W+90)return;const b=BIOMES[seq(g.k)],x=g.x,h=Math.min(190,gy-90);
-    const gr=cx.createLinearGradient(0,gy-h,0,gy);gr.addColorStop(0,b.sky[0]);gr.addColorStop(1,b.sky[1]);cx.save();cx.globalAlpha=.55;cx.fillStyle=gr;cx.fillRect(x-56,gy-h,112,h);cx.restore();
-    [-64,50].forEach(dx=>{box(x+dx,gy-h,14,h,b.g);cx.fillStyle=b.gt;cx.fillRect(x+dx+2,gy-h+2,4,h-4);box(x+dx-4,gy-12,22,12,b.mid)});
+    const gr=cx.createLinearGradient(0,gy-h,0,gy);gr.addColorStop(0,b.sky[0]);gr.addColorStop(1,b.sky[1]);cx.save();cx.globalAlpha=.7;cx.fillStyle=gr;cx.fillRect(x-64,gy-h,128,h);cx.restore();
+    /* calm: a curtain, no posts. Two striped posts with outlines went by like eight blinks */
     box(x-76,gy-h-32,152,32,'#2a2132','#ffc23d',3);cx.textAlign='center';let sz=12;cx.font=sz+"px 'Press Start 2P', monospace";if(cx.measureText(b.s||b.n).width>136){sz=11;cx.font=sz+"px 'Press Start 2P', monospace"}cx.fillStyle='#ffe066';cx.fillText(b.s||b.n,x,gy-h-10)})}
   /* ---- UPSIDE DOWN: gravity really turns over ---- */
   const FLIPS=6.5,ceilY=()=>78;
@@ -10057,15 +10129,15 @@ function hungy(o){
     if(hx&&hx.back)hx.back();drawZoneBack();drawGates();drawCeil();drawGuest(false);
     if(rbT>0)drawRainbow();
     drawHorseSky();drawWildBack();drawHorse();
-    cx.save();cx.shadowColor='rgba(255,255,240,.85)';cx.shadowBlur=7;obs.forEach(drawObs);cx.restore();
+    cx.save();cx.shadowColor='rgba(255,255,240,'+(hgNight()?.5:.85)+')';cx.shadowBlur=7;obs.forEach(drawObs);cx.restore();
     pick.forEach(drawPick);drawGuest(true);drawGuestGear(ax,ay,ah);
     bits=bits.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(flipT>0?-600:600)*dt;p.l-=dt;cx.globalAlpha=Math.max(0,p.l*2);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,4,4);return p.l>0});cx.globalAlpha=1;
     drawRiderGear(ax,ay,ah,aw);
     // aminal
-    if(hw?!(hx.hide&&hx.hide()):!(inv>0&&!reduceMo()&&Math.floor(el*5)%2&&!dead)){
-      cx.save();if(fs>0){const q=ease(fs);cx.translate(ax,ay-ah/2);cx.rotate(q*Math.PI);if(q>.5)cx.scale(-1,1);cx.translate(-aw/2,-ah/2)}else cx.translate(ax-aw/2,ay-ah);
+    if(hw?!(hx.hide&&hx.hide()):true){
+      cx.save();if(!hw&&inv>0&&!reduceMo()&&!dead&&Math.floor(el*3)%2)cx.globalAlpha=.5;/* calm: he turns pale and back, slower, and is never gone */if(fs>0){const q=ease(fs);cx.translate(ax,ay-ah/2);cx.rotate(q*Math.PI);if(q>.5)cx.scale(-1,1);cx.translate(-aw/2,-ah/2)}else cx.translate(ax-aw/2,ay-ah);
       const air=flipT>0?ay-ah>ceilY()+1:y<0&&!onF;
-      if(superT>0){cx.shadowColor=['#ff5a3c','#ffc23d','#3fd0c0','#9b7bff'][Math.floor(el*10)%4];cx.shadowBlur=16}
+      if(superT>0){cx.shadowColor='#ffc23d';cx.shadowBlur=16}/* calm: one steady glow. Four colors, 10 a second, made all of him flash */
       const step=Math.floor(run)%2,g=MASC.slice();
       if(dead){g[5]="KGGBGBGGGGBGBGGK";g[6]="KGGGBGGGGGGBGGGK"}
       else if(air){g[14]="..KGGK.....KGGK.";g[15]="..KKKK.....KKKK."}
@@ -10076,8 +10148,10 @@ function hungy(o){
       if(shieldT>0){cx.strokeStyle='rgba(120,200,255,.9)';cx.lineWidth=3;cx.beginPath();cx.arc(ax,ay-ah/2,aw*.7,0,7);cx.stroke();cx.fillStyle='rgba(120,200,255,.18)';cx.fill()}
     }
     drawGuestFace(ax,ay,ah);
-    if(sayT>0&&!hw){cx.font="11px 'Press Start 2P', monospace";const tw=cx.measureText(say).width+16,bx=Math.min(W-tw-6,ax-10),dn=fs>.5,by=dn?ay+16:ay-ah-38;
-      cx.fillStyle='#fff';cx.fillRect(bx,by,tw,24);cx.strokeStyle=OUT;cx.lineWidth=3;cx.strokeRect(bx,by,tw,24);cx.fillStyle='#fff';cx.beginPath();if(dn){cx.moveTo(ax,by);cx.lineTo(ax+10,by);cx.lineTo(ax+2,by-8)}else{cx.moveTo(ax,by+24);cx.lineTo(ax+10,by+24);cx.lineTo(ax+2,by+32)}cx.closePath();cx.fill();
+    if(sayT>0&&!hw){cx.font="11px 'Press Start 2P', monospace";const tw=cx.measureText(say).width+16,bx=Math.min(W-tw-6,ax+aw/2+4),dn=fs>.5;
+      /* calm: the bubble stays where he said it. Up and down with every jump, its letters and edges flickered */
+      if(say!==bub0.s||sayT>bub0.t||dn!==bub0.dn){bub0.s=say;bub0.dn=dn;bub0.y=Math.max(34,dn?ay+16:ay-ah-38)}bub0.t=sayT;const by=bub0.y;
+      cx.fillStyle='#fff';cx.fillRect(bx,by,tw,24);cx.strokeStyle=OUT;cx.lineWidth=3;cx.strokeRect(bx,by,tw,24);cx.fillStyle='#fff';cx.beginPath();if(dn){cx.moveTo(bx+3,by);cx.lineTo(bx+14,by);cx.lineTo(bx-3,by-9)}else{cx.moveTo(bx+3,by+24);cx.lineTo(bx+14,by+24);cx.lineTo(bx-3,by+33)}cx.closePath();cx.fill();
       cx.fillStyle=OUT;cx.textAlign='left';cx.fillText(say,bx+8,by+17)}
     drawWildFront(ax,ay,ah);if(hq)cx.restore()}
     if(hx&&hx.draw)hx.draw(hw);
@@ -10098,13 +10172,13 @@ function hungy(o){
       case 'meadow':if(L===1){cx.fillStyle=b.far;for(let i=-1;i<5;i++){cx.beginPath();cx.ellipse(i*260-p1%260+130,gy,170,64,0,Math.PI,0);cx.fill()}
         }else{cx.fillStyle=b.mid;for(let i=-1;i<5;i++){cx.beginPath();cx.ellipse(i*210-p2%210+60,gy,140,34,0,Math.PI,0);cx.fill()}}break;
       case 'city':if(L!==1)break;cx.fillStyle='#fff3c4';for(let i=0;i<18;i++)cx.fillRect((i*71)%W,(i*37)%(gy*.4),2,2);
-        for(let i=-1;i<12;i++){const x=i*70-p1%70,h=80+((i+Math.floor(p1/70))*53%5)*26;cx.fillStyle=b.far;cx.fillRect(x,gy-h-30,60,h+30);cx.fillStyle='#ffd86b';const bn=i+Math.floor(p1/70);let rr=0;for(let wy=gy-h-20;wy<gy-30;wy+=16,rr++)for(let wx=x+8,cc=0;wx<x+52;wx+=14,cc++){if((bn*7+rr*3+cc*5)%5<3){/* lit windows stay put; a few slowly dim and glow, each well under 1 time a second */const bl=(bn+rr*2+cc)%4===0&&!reduceMo();if(!bl||((el*.4+((bn*13+rr*7+cc*3)%10)*.1)%1)<.6)cx.fillRect(wx,wy,6,8)}}}
+        for(let i=-1;i<12;i++){const x=i*70-p1%70,h=80+((i+Math.floor(p1/70))*53%5)*26;cx.fillStyle=b.far;cx.fillRect(x,gy-h-30,60,h+30);cx.fillStyle='#746140';/* calm: dim windows, so that coins and tickets stand out */const bn=i+Math.floor(p1/70);let rr=0;for(let wy=gy-h-20;wy<gy-30;wy+=16,rr++){const cc=0;/* calm: one lit floor, not four small windows. They went by too fast */if((bn*7+rr*3)%5<3){/* lit windows stay put; a few slowly dim and glow, each well under 1 time a second */const bl=(bn+rr*2+cc)%4===0&&!reduceMo();if(!bl||((el*.4+((bn*13+rr*7+cc*3)%10)*.1)%1)<.6)cx.fillRect(x+8,wy,44,8)}}}
         break;
       case 'trees':if(L===1){cx.fillStyle=b.far;for(let i=-1;i<8;i++){cx.beginPath();cx.arc(i*130-p1%130,gy-10,90,Math.PI,0);cx.fill()}
-        }else for(let i=-1;i<10;i++){const x=i*60-p2%60;cx.fillStyle='#6b3a1f';cx.fillRect(x+16,gy-44,8,44);cx.fillStyle=b.mid;cx.beginPath();cx.moveTo(x,gy-34);cx.lineTo(x+20,gy-96-(i*13%3)*10);cx.lineTo(x+40,gy-34);cx.closePath();cx.fill()}break;
-      case 'beach':if(L===1){cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(W*.75,gy*.42,30,0,7);cx.fill();cx.fillStyle=b.far;cx.fillRect(0,gy-60,W,60);cx.strokeStyle='#bfe6ff';cx.lineWidth=2;for(let i=0;i<W;i+=26){cx.beginPath();cx.arc(i-p2%26,gy-40,6,Math.PI,0);cx.stroke()}
-        }else for(let i=-1;i<4;i++){const x=i*160-p2%160+40;cx.fillStyle='#8c5426';cx.fillRect(x,gy-90,7,90);cx.fillStyle='#2f8a47';for(let k=-2;k<=2;k++){cx.beginPath();cx.ellipse(x+3+k*14,gy-92+Math.abs(k)*6,18,6,k*.4,0,7);cx.fill()}}break;
-      case 'peaks':if(L===1){cx.fillStyle=b.far;for(let i=-1;i<6;i++){const x=i*170-p1%170;cx.beginPath();cx.moveTo(x,gy);cx.lineTo(x+85,gy-170);cx.lineTo(x+170,gy);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.moveTo(x+60,gy-120);cx.lineTo(x+85,gy-170);cx.lineTo(x+110,gy-120);cx.closePath();cx.fill();cx.fillStyle=b.far}
+        }else/* calm: big trees, wide apart, and each keeps its height. Close together they went by like a flickering fence */for(let i=-1;i<W/100+1;i++){const x=i*100-p2/2%100;cx.fillStyle='#6b3a1f';cx.fillRect(x+31,gy-44,10,44);cx.fillStyle=b.mid;cx.beginPath();cx.moveTo(x,gy-34);cx.lineTo(x+36,gy-96-((i+1+Math.floor(p2/200))%4%3)*10);cx.lineTo(x+72,gy-34);cx.closePath();cx.fill()}break;
+      case 'beach':if(L===1){cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(W*.75,gy*.42,30,0,7);cx.fill();cx.fillStyle=b.far;cx.fillRect(0,gy-60,W,60);cx.strokeStyle='#4fa3e2';cx.lineWidth=2;for(let i=0;i<W+52;i+=52){cx.beginPath();cx.arc(i-p1%50*1.04,gy-40,8,Math.PI,0);cx.stroke()}
+        }else for(let i=-1;i<4;i++){const x=i*160-p2%160+40;cx.fillStyle='#b9855a';/* calm: about as light as the sea */cx.fillRect(x,gy-90,7,90);cx.fillStyle='#2f8a47';for(let k=-2;k<=2;k++){cx.beginPath();cx.ellipse(x+3+k*14,gy-92+Math.abs(k)*6,18,6,k*.4,0,7);cx.fill()}}break;
+      case 'peaks':if(L===1){cx.fillStyle=b.far;for(let i=-1;i<6;i++){const x=i*170-p1%170;cx.beginPath();cx.moveTo(x,gy);cx.lineTo(x+85,gy-170);cx.lineTo(x+170,gy);cx.closePath();cx.fill();cx.fillStyle='#d3def0';cx.beginPath();cx.moveTo(x+60,gy-120);cx.lineTo(x+85,gy-170);cx.lineTo(x+110,gy-120);cx.closePath();cx.fill();cx.fillStyle=b.far}
         }else{cx.fillStyle=b.mid;for(let i=-1;i<8;i++){const x=i*110-p2%110;cx.beginPath();cx.moveTo(x,gy);cx.lineTo(x+55,gy-80);cx.lineTo(x+110,gy);cx.closePath();cx.fill()}}break;
       case 'desert':if(L===1){cx.fillStyle='#fff7d6';cx.beginPath();cx.arc(W*.3,gy*.35,26,0,7);cx.fill();cx.fillStyle=b.far;for(let i=-1;i<7;i++){cx.beginPath();cx.ellipse(i*150-p1%150,gy,120,46,0,Math.PI,0);cx.fill()}
         }else for(let i=-1;i<6;i++){const x=i*140-p2%140+30;cx.fillStyle='#c9b87e';cx.fillRect(x,gy-33,7,33);cx.fillRect(x-7,gy-24,7,5);cx.fillRect(x-7,gy-31,4,8);cx.fillRect(x+7,gy-20,7,5);cx.fillRect(x+10,gy-28,4,9)}break;
@@ -10125,7 +10199,7 @@ function hungy(o){
     cx.globalAlpha=a;
     cx.fillStyle=b.g;cx.fillRect(0,gy,W,H-gy);cx.fillStyle=b.gt;cx.fillRect(0,gy,W,5);
     const p3=(dist*10)%40;cx.fillStyle='rgba(0,0,0,.12)';for(let x=-p3;x<W;x+=40)cx.fillRect(x,gy+16,20,4);
-    if(b.deco==='city'){cx.fillStyle='#ffd86b';for(let x=-p3;x<W;x+=40)cx.fillRect(x,gy+30,22,4)}
+    if(b.deco==='city'){cx.fillStyle='#ffd86b';cx.fillRect(0,gy+30,W,4)}
     if(b.deco==='moon'){cx.fillStyle='rgba(0,0,0,.18)';for(let x=-(dist*10)%120;x<W;x+=120){cx.beginPath();cx.ellipse(x+40,gy+26,18,6,0,0,7);cx.fill()}}
     cx.globalAlpha=1;
   }
@@ -10148,16 +10222,17 @@ function hungy(o){
       case 'snowball':disc(x,y-h/2,h/2,'#f4f8ff');cx.fillStyle='#cfe0f5';cx.fillRect(x-4,y-h/2,8,4);break;
       case 'cactus':box(x-6,y-h,12,h,'#3f8f45');box(x-16,y-h*.6,10,8,'#3f8f45');box(x-16,y-h*.8,6,14,'#3f8f45');box(x+6,y-h*.45,10,8,'#3f8f45');box(x+10,y-h*.7,6,16,'#3f8f45');break;
       case 'lolly':box(x-3,y-h+22,6,h-22,'#fff');disc(x,y-h+12,13,'#ff5a9a');cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(x,y-h+12,6,0,5);cx.stroke();break;
-      case 'lava':cx.fillStyle=reduceMo()||Math.floor(Date.now()/400)%2?'#ff5a1a':'#ffb13a';cx.fillRect(x-w/2,y-8,w,8);cx.strokeStyle=OUT;cx.strokeRect(x-w/2,y-8,w,8);cx.fillStyle='#ffe066';cx.fillRect(x-6,y-14,4,4);cx.fillRect(x+8,y-12,3,3);break;
+      case 'lava':cx.fillStyle='#ff7a24';/* calm: no blinking */cx.fillRect(x-w/2,y-8,w,8);cx.strokeStyle=OUT;cx.strokeRect(x-w/2,y-8,w,8);cx.fillStyle='#ffe066';cx.fillRect(x-6,y-14,4,4);cx.fillRect(x+8,y-12,3,3);break;
       case 'log':box(x-w/2,y-h,w,h,'#8c5426');disc(x+w/2,y-h/2,h/2,'#c98a4b',OUT,3);cx.strokeStyle='#8c5426';cx.lineWidth=2;cx.beginPath();cx.arc(x+w/2,y-h/2,h/4,0,7);cx.stroke();break;
       case 'hydrant':box(x-8,y-h+8,16,h-8,'#ff3b3b');disc(x,y-h+8,9,'#ff3b3b');box(x-13,y-h*.6,26,7,'#ff3b3b');break;
       case 'rock':cx.fillStyle='#7a7a88';cx.beginPath();cx.moveTo(x-w/2,y);cx.lineTo(x-w/3,y-h);cx.lineTo(x+w/4,y-h+4);cx.lineTo(x+w/2,y);cx.closePath();cx.fill();cx.stroke();break;
     }
   }
   function drawPick(p){if(wildPickDraw(p)||hx&&hx.snack&&hx.snack(p))return;drawPick0(p)}
+  const bub0={s:'',t:0,y:0,dn:false};
   function drawPick0(p){const x=p.x,y=p.y,bob=Math.sin(el*5+x*.05)*3;cx.lineWidth=2.5;cx.strokeStyle=OUT;
     switch(p.k){
-      case 'tix':cx.fillStyle='#ffc23d';cx.fillRect(x-10,y-7+bob,20,14);cx.strokeRect(x-10,y-7+bob,20,14);cx.fillStyle='#ff5a3c';cx.fillRect(x-3,y-4+bob,8,8);break;
+      case 'tix':/* calm: tickets come in long rows, so they stay at one height, and body and middle are close in light */box(x-10,y-7,20,14,'#f0a81e',gEdge('#f0a81e'),3);cx.fillStyle='#f58a3a';cx.fillRect(x-4,y-4,8,8);break;
       case 'shield':cx.fillStyle='rgba(120,200,255,.5)';cx.beginPath();cx.arc(x,y+bob,14,0,7);cx.fill();cx.stroke();cx.fillStyle='#fff';cx.fillRect(x-5,y-6+bob,4,4);break;
       case 'magnet':cx.strokeStyle=OUT;cx.lineWidth=10;cx.beginPath();cx.arc(x,y+bob,10,Math.PI,0,true);cx.stroke();cx.strokeStyle='#ff3b3b';cx.lineWidth=6;cx.stroke();cx.fillStyle='#e6dce6';cx.fillRect(x-13,y-2+bob,6,6);cx.fillRect(x+7,y-2+bob,6,6);break;
       case 'slow':disc(x,y+bob,13,'#9b7bff',OUT,2.5);disc(x,y+bob,8,'#fff3c4',OUT,2);cx.strokeStyle=OUT;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(x,y+bob);cx.lineTo(x,y-6+bob);cx.moveTo(x,y+bob);cx.lineTo(x+4,y+2+bob);cx.stroke();break;
@@ -10327,7 +10402,7 @@ function squeeze(o){
       const pf=fits(A,w.h,Math.max(6,w.m*.55)),pts=pf?3:2;score+=pts;count++;msg=pf?'PERFECT SQUISH!':['NOM!','SQUISH!','SLURP!','THROUGH!'][count%4];msgT=.8;mood='happy';moodT=.6;nomNom();if(slip>0)slip--;
       if(w.star){slip=3;msg='SLIPPERY! 3 BIG HOLES';msgT=1.4;jingle()}
       o.tick({score,count})
-    }else{msg=['BONK!','SPLAT!','OOF, TOO WIDE!'][Math.floor(rnd()*3)];if(fits({L:A.L,a:A.a,x:w.h.x,y:w.h.y},w.h,w.m))msg='WRONG SPOT!';else if(fits({L:A.L,a:w.h.a,x:w.h.x,y:w.h.y},w.h,w.m))msg='TURN HIM MORE!';msgT=1;mood='oops';moodT=.8;flat=.45;blip(150,.16,'triangle',.08);o.miss&&o.miss()}
+    }else{msg=['BONK!','SPLAT!','OOF, TOO WIDE!'][Math.floor(rnd()*3)];if(fits({L:A.L,a:A.a,x:w.h.x,y:w.h.y},w.h,w.m))msg='WRONG SPOT!';else if(fits({L:A.L,a:w.h.a,x:w.h.x,y:w.h.y},w.h,w.m))msg='TURN THEM MORE!';msgT=1;mood='oops';moodT=.8;flat=.45;blip(150,.16,'triangle',.08);o.miss&&o.miss()}
   }
   /* fingers */
   const F=new Map();let g=null;
@@ -10380,7 +10455,7 @@ function squeeze(o){
     if(msgT>0){sportText2(msg,msgT,H*.16,14);msgT-=dt}
     if(slip>0){cx.textAlign='center';cx.font="10px 'Press Start 2P', monospace";cx.fillStyle='#ffe066';cx.fillText('SLIPPERY x'+slip,W/2,H-14)}
     if(G.live&&!started)hint(['PUT TWO FINGERS DOWN','STRETCH, PINCH, TURN','FIT THE HOLE'],H*.74);
-    else if(G.live&&count<2&&wall)hint([wall.h.a?'STRETCH HIM TALL':'NOW STRETCH HIM WIDE'],H*.93);
+    else if(G.live&&count<2&&wall)hint([wall.h.a?'STRETCH THEM TALL':'NOW STRETCH THEM WIDE'],H*.93);
     raf=requestAnimationFrame(frame);
   });
   raf=requestAnimationFrame(frame);
@@ -10512,24 +10587,38 @@ function trail(o){
 }
 
 /* 11.4.2: a word of warning before every start of AMINAL HUNGY. Nothing of the game is built until PLAY. RUN AGAIN stays in the same visit and asks nothing */
+/* 11.4.3: DON'T SHOW THIS AGAIN. It counts for this game on this device: START OVER, a backup code and BRING BACK change GEN, and the card comes back */
+const hgQuiet=()=>save.hgq===(GEN||'first'),hgQuietSet=on=>{if(on)save.hgq=GEN||'first';else delete save.hgq;store()};
 function hgWarnOff(){const w=$('hgwarn');if(w){w.remove();$('app').inert=false}}
 function hgWarn(go){
   hgWarnOff();const t=performance.now(),w=document.createElement('div');w.id='hgwarn';
   w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Before you play');w.setAttribute('aria-describedby','hgwtxt');
-  w.innerHTML='<div><p id="hgwtxt">'+HGWARN+'</p><button type="button" id="hgwno">PICK ANOTHER GAME</button><button type="button" id="hgwyes">PLAY</button></div>';
+  w.innerHTML='<div><p id="hgwtxt">'+HGWARN+'</p><button type="button" id="hgwyes">PLAY</button><button type="button" id="hgwno">PICK ANOTHER GAME</button><button type="button" role="checkbox" aria-checked="false" id="hgwq"><i aria-hidden="true"></i><span>DON\'T SHOW THIS AGAIN</span></button></div>';
   document.body.appendChild(w);$('app').inert=true;
   /* a double tap never answers: 0.6 seconds, as everywhere. The keyboard (no click count) isn't held up for leaving */
   $('hgwno').addEventListener('click',e=>{if(e.detail&&!yesOK(t))return;blip(520,.06);stopAll();show('menu')});
   $('hgwyes').addEventListener('click',()=>{if(!yesOK(t))return;hgWarnOff();blip(880,.06);go();const b=$('gobtn');if(b)b.focus({preventScroll:true})});
-  $('hgwno').focus({preventScroll:true});
+  /* alone it neither starts nor leaves. Pressed again, it is off again */
+  $('hgwq').addEventListener('click',e=>{if(e.detail&&!yesOK(t))return;const on=$('hgwq').getAttribute('aria-checked')!=='true';hgQuietSet(on);$('hgwq').setAttribute('aria-checked',String(on));blip(on?660:440,.06)});
+  /* the focus starts on the card itself, so a stray Enter does nothing */
+  w.tabIndex=-1;w.focus({preventScroll:true});
 }
-/* while the warning is up, keys work only on its two buttons: Tab goes between them, Escape picks another game, a held key counts once */
+/* while the warning is up, keys work only on its three buttons: Tab goes around them, Escape picks another game, a held key counts once */
 window.addEventListener('keydown',e=>{
   if(!$('hgwarn'))return;e.stopPropagation();
   if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();
   else if(e.key==='Escape'){e.preventDefault();$('hgwno').click()}
-  else if(e.key==='Tab'){e.preventDefault();$(document.activeElement===$('hgwno')?'hgwyes':'hgwno').focus()}
+  else if(e.key==='Tab'){e.preventDefault();const l=['hgwyes','hgwno','hgwq'],i=l.findIndex(x=>$(x)===document.activeElement);$(l[i<0?e.shiftKey?2:0:(i+(e.shiftKey?2:1))%3]).focus()}
 },true);
+/* its start card: the second tap of a double tap never starts the run, and with the warning turned off there is a way back */
+function hgStart(m,go){
+  const t=performance.now();startCard(m,go,e=>e&&e.detail&&!yesOK(t));
+  if(!$('hgwback'))return;
+  $('hgwback').addEventListener('click',e=>{if(e.detail&&!yesOK(t))return;hgQuietSet(false);blip(520,.06);
+    /* a full device keeps the old choice: say so, and leave the button */
+    let kept=null;try{kept=JSON.parse(lsGet(KEY)).hgq}catch(x){}if(kept){$('hgwst').textContent='THIS DEVICE COULD NOT SAVE THAT.';return}
+    $('hgwback').hidden=true;$('hgwst').textContent='THE WARNING COMES BACK NEXT TIME.';$('gobtn').focus({preventScroll:true})});
+}
 function startHungy(m){
   const c=$('card');
   const go=()=>{
@@ -10559,7 +10648,7 @@ function startHungy(m){
       }});
   };
   hud('METERS','0','TICKETS','0');
-  hgWarn(()=>startCard(m,go));
+  if(hgQuiet())hgStart(m,go);else hgWarn(()=>hgStart(m,go));
 }
 function wrap(){
   const g=$('grid');let pops=0,counted=false;
@@ -11308,7 +11397,7 @@ function tyKit(){let n=0,seen=false;
     hold(e){try{cv.setPointerCapture(e.pointerId)}catch(_){}},ret:{get:()=>({score:0,count:0})}}}
 
 /* ASK AMINAL: he lives in a snow globe. Ask, then tap or drag to shake. It never asks for the motion sensor */
-const FORTUNES=["YES! SAID THE PICKLE","MY TUMMY SAYS YES","YES, WITH SPRINKLES ON TOP","THE NOODLES SAY YES","A BIG FLUFFY YES","YEPPERS PEPPERS","YES, AND CONFETTI TOO","THE STARS WINKED. THAT MEANS YES","ALL MY SOCKS AGREE","TWO THUMBS UP. I ONLY HAVE PAWS","SIGNS POINT TO WAFFLES","LOOKS SPARKLY TO ME","THE DUCKS AGREE. IT IS A QUACK","IT IS POSSIBLE. SO ARE LLAMAS","YOU ALREADY KNOW, SMARTY PANTS","GOOD THINGS ARE WADDLING YOUR WAY","THE PANCAKE LANDED SMILEY SIDE UP","I ASKED A CLOUD. IT GIGGLED","MAYBE. ASK A POTATO","HMM. LET ME CHEW ON THAT","MAYBE AFTER SNACK TIME","I WAS NAPPING. ASK AGAIN","THE GLOBE IS BUFFERING","ASK AGAIN IN A ROBOT VOICE","ASK AGAIN, BUT WIGGLE","50 PERCENT YES, 50 PERCENT CHEESE","MY CRYSTAL BALL IS A SNOW GLOBE","FIFTY FIFTY. LIKE A ZEBRA","THE ANSWER IS BEHIND YOU. JUST KIDDING","I FORGOT THE QUESTION. IT WAS A GREAT ONE","TOO MUCH SNOW IN HERE. SHAKE AGAIN","SPIN AROUND AND ASK ME AGAIN","THE SNAIL IS BRINGING THE ANSWER. HE IS SLOW","ERROR 404. SNACK NOT FOUND","BLOOP. THAT IS ALL I KNOW","NOT TODAY, SAID THE TURTLE","NOPE, BUT HERE IS A HIGH FIVE","THE WALRUS SAYS NO. HE IS VERY POLITE","NO, BUT YOU LOOK FANTASTIC","NOT YET. EVEN COOKIES NEED TIME","NAH. LET US DANCE INSTEAD","THE BROCCOLI SAYS NO. IT ALWAYS DOES","MY EARS SAY NO. MY FEET SAY BOOGIE","ONLY ON A TUESDAY","ONLY IF A PENGUIN AGREES","WHEN LLAMAS LEARN TO SKATE","THE ANSWER IS PURPLE","THE ANSWER IS 7 MEATBALLS","FIRST, TELL ME A JOKE","I SEE SNOW. SO MUCH SNOW","I SEE A SANDWICH IN SOMEBODY'S FUTURE","SOMEBODY THINKS YOU ARE AWESOME. IT IS ME","YOU ASK THE BEST QUESTIONS","TODAY HAS SPARKLES IN IT","A GIGGLE IS COMING. WAIT FOR IT","PLOT TWIST! YOU ARE THE WIZARD","BEEP BOOP. WISDOM LOADING","THE MOON SAYS HI","OOH, GOOD ONE. I HAVE NO IDEA","ASK ME AGAIN AND I WILL MAKE UP SOMETHING NEW"];
+const FORTUNES=["YES! SAID THE PICKLE","MY TUMMY SAYS YES","YES, WITH SPRINKLES ON TOP","THE NOODLES SAY YES","A BIG FLUFFY YES","YEPPERS PEPPERS","YES, AND CONFETTI TOO","THE STARS WINKED. THAT MEANS YES","ALL MY SOCKS AGREE","TWO THUMBS UP. I ONLY HAVE PAWS","SIGNS POINT TO WAFFLES","LOOKS SPARKLY TO ME","THE DUCKS AGREE. IT IS A QUACK","IT IS POSSIBLE. SO ARE LLAMAS","YOU ALREADY KNOW, SMARTY PANTS","GOOD THINGS ARE WADDLING YOUR WAY","THE PANCAKE LANDED SMILEY SIDE UP","I ASKED A CLOUD. IT GIGGLED","MAYBE. ASK A POTATO","HMM. LET ME CHEW ON THAT","MAYBE AFTER SNACK TIME","I WAS NAPPING. ASK AGAIN","THE GLOBE IS BUFFERING","ASK AGAIN IN A ROBOT VOICE","ASK AGAIN, BUT WIGGLE","50 PERCENT YES, 50 PERCENT CHEESE","MY CRYSTAL BALL IS A SNOW GLOBE","FIFTY FIFTY. LIKE A ZEBRA","THE ANSWER IS BEHIND YOU. JUST KIDDING","I FORGOT THE QUESTION. IT WAS A GREAT ONE","TOO MUCH SNOW IN HERE. SHAKE AGAIN","SPIN AROUND AND ASK ME AGAIN","THE SNAIL IS BRINGING THE ANSWER. THEY ARE SLOW","ERROR 404. SNACK NOT FOUND","BLOOP. THAT IS ALL I KNOW","NOT TODAY, SAID THE TURTLE","NOPE, BUT HERE IS A HIGH FIVE","THE WALRUS SAYS NO. THEY ARE VERY POLITE","NO, BUT YOU LOOK FANTASTIC","NOT YET. EVEN COOKIES NEED TIME","NAH. LET US DANCE INSTEAD","THE BROCCOLI SAYS NO. IT ALWAYS DOES","MY EARS SAY NO. MY FEET SAY BOOGIE","ONLY ON A TUESDAY","ONLY IF A PENGUIN AGREES","WHEN LLAMAS LEARN TO SKATE","THE ANSWER IS PURPLE","THE ANSWER IS 7 MEATBALLS","FIRST, TELL ME A JOKE","I SEE SNOW. SO MUCH SNOW","I SEE A SANDWICH IN SOMEBODY'S FUTURE","SOMEBODY THINKS YOU ARE AWESOME. IT IS ME","YOU ASK THE BEST QUESTIONS","TODAY HAS SPARKLES IN IT","A GIGGLE IS COMING. WAIT FOR IT","PLOT TWIST! YOU ARE THE WIZARD","BEEP BOOP. WISDOM LOADING","THE MOON SAYS HI","OOH, GOOD ONE. I HAVE NO IDEA","ASK ME AGAIN AND I WILL MAKE UP SOMETHING NEW"];
 function fortune(){
   const T=tyKit(),next=tyBag(FORTUNES),rm=reduceMo();
   let ox=0,oy=0,vx=0,vy=0,en=0,down=null,busy=0,ans='',age=9,first=true;
@@ -11570,7 +11659,7 @@ function colorWheels(){
   /* k: a color of the book. Without it: the color in the pot, and with an empty pot the mix comes off */
   function wear(k){if(mix)reveal();const pot=now(),c=k||(pot?pot.k:'');if(!c&&!worn()){toast('MIX A COLOR FIRST',1300);blip(300,.08,'triangle');return}
     const old={fur:curKind().c||curFur(),lk:lookAll()},on=cwWear(worn()===c?'':c);dip=rm||book?null:{t:0,old,c:pot?pot.c:'#3fd0c0'};blip(on?520:300,.2,'sine',.08);
-    T.say(on?'AMINAL WEARS '+cwAt(cwS().c).n:'AMINAL HAS HIS OLD FUR BACK');if(on&&(curKind().c||lookOf('fur')&&!CWSEEN.includes(lkFam(lookOf('fur')))))toast(curKind().c?'THIS AMINAL KEEPS HIS OWN COLOR':'HIS MOVING LOOK HIDES THE COLOR',2400);fill()}
+    T.say(on?'AMINAL WEARS '+cwAt(cwS().c).n:'AMINAL HAS THEIR OLD FUR BACK');if(on&&(curKind().c||lookOf('fur')&&!CWSEEN.includes(lkFam(lookOf('fur')))))toast(curKind().c?'THIS AMINAL KEEPS THEIR OWN COLOR':'THE MOVING LOOK HIDES THE COLOR',2400);fill()}
   /* the book */
   const shut=()=>{if(!book)return;book.remove();book=null;bar.inert=false;B('book').focus({preventScroll:true})};
   function drawBook(top){const s=cwS(),w=worn(),tile=x=>{const on=s.f.includes(x.k),u=w===x.k,r=`<small>${word(x.k)}</small>`;return on?`<button class="cwt${u?' use':''}" data-w="${x.k}" aria-pressed="${u}"><i style="background:${x.c}"></i><b>${x.n}</b>${r}<em>${u?'TAKE IT OFF':'WEAR IT'}</em></button>`:`<div class="cwt no"><i>?</i><b>TRY THIS</b>${r}</div>`},
@@ -11728,11 +11817,11 @@ const TR_LINES=[
  ['Aminal is telling everyone about you.','Even the pigeons clap.','Golden! Please do not bite it.'],
  ['Very fancy! Pinky up!','The snacks all bow to you.','So shiny that robots need sunglasses.'],
  ['You are a star. Sign autographs!','Aminal fainted from awe.','The whole arcade is cheering.'],
- ['Red and ready! Do not lick it.','It glows like a hot pepper.','Aminal polished it with his tummy.'],
+ ['Red and ready! Do not lick it.','It glows like a hot pepper.','Aminal polished it with their tummy.'],
  ['So green that frogs wave at it.','Fancy as a pickle in a bow tie.','It smells like winning.'],
  ['All the colors showed up for you!','A cloud wants its rainbow back.','So bright that socks matched.'],
  ['It has its own tiny moon.','Aliens asked for your autograph.','Out of this world. Really.'],
- ['There is no fancier trophy. They checked.','Aminal is bowing. He never bows.','Bards will sing of this. Badly.']];
+ ['There is no fancier trophy. They checked.','Aminal is bowing. Aminal never bows.','Bards will sing of this. Badly.']];
 const TR_LUCKY=['A four-leaf clover fell on your head.','Your socks are very lucky today.','A tiny rainbow sneezed tickets.','The ticket fairy waved at you.'];
 const TR_MS=[];
 /* 8.0: v8 marks the milestones that are new, so an old backup code can be paid for them once */
@@ -12103,7 +12192,7 @@ function drawRoom(){
   const tabs=[['fur','FUR'],['hat','HATS'],['face','GLASSES'],['fit','CLOTHES'],['back','BACK'],['body','BODY'],['kind','KINDS'],['gear','MORE']];
   let grid='';
   if(rmTab==='kind'){
-    grid=`<p class="newsintro">HOW TO FIND THEM: play a game where you have a best score. After about a minute, a little Aminal peeks in at the top. Tap him! He skips the AMINAL HUNGY games, the sports games, the toys and the runs. Tap a ? for a hint, or buy them in PRIZES. ${akHave()+1} of ${akBase().length} found.</p><div class="kshelf">${AKINDS.filter(k=>!k.hol||akFound(k.id)).map(k=>{const f=akFound(k.id),use=curKind().id===k.id;return `<button class="ktile ${f?(use?'use':''):'unk'}" data-kind="${k.id}" aria-label="${f?esc(k.name)+(use?', in use':''):'Not found yet'}"><span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span><b>${f?esc(k.name):'?'}</b></button>`}).join('')}</div>`}
+    grid=`<p class="newsintro">HOW TO FIND THEM: play a game where you have a best score. After about a minute, a little Aminal peeks in at the top. Tap them! They skip the AMINAL HUNGY games, the sports games, the toys and the runs. Tap a ? for a hint, or buy them in PRIZES. ${akHave()+1} of ${akBase().length} found.</p><div class="kshelf">${AKINDS.filter(k=>!k.hol||akFound(k.id)).map(k=>{const f=akFound(k.id),use=curKind().id===k.id;return `<button class="ktile ${f?(use?'use':''):'unk'}" data-kind="${k.id}" aria-label="${f?esc(k.name)+(use?', in use':''):'Not found yet'}"><span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span><b>${f?esc(k.name):'?'}</b></button>`}).join('')}</div>`}
   else if(!RMLIST[rmTab])grid=LKTABS[rmTab].map(lkStrip).join('')+(rmTab==='gear'?'<p class="newsintro">Pick ball, ship and car colors in PRIZES. Then give them a moving look here.</p>':'');
   else{const S=SHOPS.find(v=>v.k===(rmTab==='fur'||rmTab==='hat'?rmTab:'fit')),cur=rmCur(rmTab);
     grid=lkStrip(rmTab)+`<div class="lkhead"><b>PICK ONE</b></div><div class="pgrid">${RMLIST[rmTab]().filter(x=>!holHid(x)).map(x=>{const o=freeX(x)||!!save.own[S.k+':'+x.id],use=cur===x||(!cur&&!x.id);return `<button class="prize ${use?'use':o?'':'lock'}" data-eq="${rmTab}:${x.id}"><span class="pv ${o?'':'sil'}">${S.pv(x)}</span><span>${esc(x.name)}</span><b>${use?'WEARING':o?'WEAR':x.rank?'LV '+x.rank+' PRIZE':x.hol||x.play?holNote(S.k+':'+x.id):x.cost+' TICKETS'}</b></button>`}).join('')}</div>`}
@@ -12229,14 +12318,14 @@ function bossWin(){
   d.innerHTML=`<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('happy')}</svg><svg class="bnr" viewBox="0 0 12 14" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="14" fill="#8c5426"/><rect x="2" y="1" width="9" height="7" fill="#d33b2b" stroke="#120e16" stroke-width=".6"/><rect x="4" y="3" width="5" height="1" fill="#ffe066"/><rect x="4" y="5" width="3" height="1" fill="#ffe066"/></svg><span>BOSS DOWN!</span>`;
   st.appendChild(d);setTimeout(()=>d.remove(),2400);bannerDrop()}
 
-const GAME_V={mash:'1.0',trickbowl:'1.0',arcade:'1.1',twins:'1.1',squeeze:'1.1',hungy:'3.1',derby:'2.3',hrderby:'1.1',kick:'1.3',fieldgoal:'1.0',golf:'1.2',puck:'1.5',odd:'1.5',math:'1.0',bee:'1.0',drift:'2.3',driftroad:'2.3',snap:'1.3',aim:'1.1',rope:'1.3',hoops:'1.1',catch:'1.2',maze:'1.1',words:'1.1',pop:'1.2',stack:'1.3',reflex:'1.1',rhythm:'1.4',plane:'1.3',boat:'1.2',paddle:'1.1',lanes:'1.2',hills:'1.3',meteor:'1.2',lander:'1.2'};
+const GAME_V={mash:'1.0',trickbowl:'1.0',arcade:'1.1',twins:'1.1',squeeze:'1.1',hungy:'3.1',derby:'2.3',hrderby:'1.1',kick:'1.3',fieldgoal:'1.1',golf:'1.2',puck:'1.5',odd:'1.5',math:'1.0',bee:'1.0',drift:'2.3',driftroad:'2.3',snap:'1.3',aim:'1.1',rope:'1.3',hoops:'1.1',catch:'1.3',maze:'1.1',words:'1.1',pop:'1.2',stack:'1.3',reflex:'1.1',rhythm:'1.4',plane:'1.3',boat:'1.2',paddle:'1.1',lanes:'1.2',hills:'1.3',meteor:'1.2',lander:'1.2'};
 const gvOf=id=>GAME_V[id]||'1.0';
 /* 10.1.1: the third digit counts fixes. It is only shown: scores and world boards go by gvOf. A new number in GAME_V takes the game out of this list */
-const GAME_FIX={hungy:5,arcade:2,hoops:3,flip:2,clock:3,math:3,bee:3,twins:1,aim:1,odd:1,pairs:1,catch:2,words:1,echo:1,reflex:1,maze:1,paddle:3,slide:2,derby:3,hrderby:1,golf:2,bowl:2,wrap:2,beat:1,sweep:3,talk:3,lander:1,piano:1,fidget:1,daily:3,stack:1,trail:1,kick:1,hills:1,snap:1,fieldgoal:1,trickbowl:1,puck:2,drift:1,driftroad:1,qsum:1,qspell:1,dash:1,meteor:1,boat:1};
+const GAME_FIX={hungy:6,arcade:2,hoops:3,flip:2,clock:3,math:3,bee:3,twins:1,aim:1,odd:1,pairs:1,words:1,echo:1,reflex:1,maze:1,paddle:3,slide:2,derby:4,hrderby:2,golf:2,bowl:2,wrap:2,beat:1,sweep:3,talk:3,squeeze:1,squish:1,fortune:1,wheels:1,lander:1,piano:1,fidget:1,daily:3,stack:1,trail:1,kick:1,hills:1,snap:1,trickbowl:1,puck:2,drift:1,driftroad:1,qsum:1,qspell:1,dash:1,meteor:1,boat:1};
 const gvShow=id=>gvOf(id)+(GAME_FIX[id]?'.'+GAME_FIX[id]:'');
 function verMigrate(){if(!save.ver||typeof save.ver!=='object')save.ver={};if(!save.verMsg||typeof save.verMsg!=='object')save.verMsg={};let ch=false;Object.keys(GAME_V).forEach(id=>{const v=GAME_V[id];if(v==='1.0')return;const pv=save.ver[id]||'1.0';if(pv===v)return;if(id==='hungy'&&pv==='3.0'){save.ver[id]=v;ch=true;return}let had=false;if(save.best[id]!=null){{const q=id+'@'+pv,b0=save.best[q];save.best[q]=b0==null?save.best[id]:Math.max(b0,save.best[id])}delete save.best[id];had=true}if(Array.isArray(save.hi[id])){if(save.hi[id].length){had=true;const q=id+'@'+pv,k0={};save.hi[q]=!(save.hi[q]||[]).length?save.hi[id]:[...(Array.isArray(save.hi[q])?save.hi[q]:[]),...save.hi[id]].filter(e=>{const k=JSON.stringify(e);return k0[k]?0:k0[k]=1}).sort((a,b)=>b.s-a.s).slice(0,5)}delete save.hi[id]}if(id==='hungy'){if(ST.hBest){ST['hBest@'+pv]=ST.hBest;ST.hBest=0;had=true}if(ST.hungyBest){ST['hungyBest@'+pv]=ST.hungyBest;ST.hungyBest=0;had=true}}if(id==='driftroad'&&ST.driftBest&&Object.keys(ST.driftBest).length){ST['driftBest@'+pv]=ST.driftBest;ST.driftBest={};ST.driftGhost={};had=true}save.ver[id]=v;if(had)save.verMsg[id]=1;ch=true});if(ch)store()}
 verMigrate();
-const titleCase=t=>t.replace(/\b(\w)(\w*)/g,(a,b,c)=>b+c.toLowerCase());
+const titleCase=t=>t.replace(/\b(\w)(\w*)/g,(a,b,c)=>b+c.toLowerCase()).replace(/\bHr\b/g,'HR');
 const gvLine=m=>titleCase(m.name)+' v'+gvShow(m.id);
 function gameVersionsHTML(){return `<details class="board vbox"><summary>GAME VERSIONS</summary><ul>${[...RUNS,...MODES].map(m=>`<li>${esc(titleCase(m.name))} v${gvShow(m.id)}</li>`).join('')}</ul></details>`}
 
@@ -12907,6 +12996,7 @@ function a2Card(){
   const c=document.createElement('div');c.id='a2card';c.setAttribute('role','status');c.className='a2card';
   c.innerHTML=`<b>ENJOYING THE ARCADE?</b><div class="btns"><button class="go" id="a2yes">ADD TO HOME SCREEN</button><button class="alt" id="a2no">NOT NOW</button></div>`;
   document.body.appendChild(c);
+  const up=performance.now();c.addEventListener('click',e=>{if(e.detail&&!(yesOK(homeAt)&&yesOK(up))){e.stopImmediatePropagation();e.preventDefault()}},true);
   const done=()=>{save.a2done=1;store();c.remove()};
   $('a2yes').addEventListener('click',()=>{done();a2Open()});$('a2no').addEventListener('click',done)}
 $('a2hsbtn').addEventListener('click',a2Open);
@@ -12924,15 +13014,20 @@ $('snd').hidden=true;save.visits=(save.visits|0)+1;store();v8Up();badgeSplit();c
   }
   const b=document.createElement('div');b.id='boot';b.setAttribute('role','dialog');b.setAttribute('aria-label',"Starting Aminal's Arcade. Tap to skip.");
   b.innerHTML=`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('happy')}</svg><h1 id="bootname"></h1><div class="ld"><i id="bootld"></i></div><div class="coin">INSERT COIN</div><small>TAP TO SKIP</small>`;
-  document.body.appendChild(b);
+  const had=document.activeElement;document.body.appendChild(b);$('app').inert=true; /* Tab and Enter can't reach the menu behind */
   const name="AMINAL'S ARCADE";let i=0,done=false;
   const ty=setInterval(()=>{i++;const h=$('bootname');if(h)h.textContent=name.slice(0,i);if(i%3===1)blip(330+i*25,.03);if(i>=name.length)clearInterval(ty)},60);
   setTimeout(()=>{const l=$('bootld');if(l)l.style.width='100%'},60);
   const chime=setTimeout(()=>[523,659,784,1047,1319].forEach((f,k)=>setTimeout(()=>blip(f,.09),k*80)),1100);
-  const end=()=>{if(done)return;done=true;clearInterval(ty);clearTimeout(auto);b.classList.add('out');setTimeout(()=>b.remove(),420);
+  const end=()=>{if(done)return;done=true;clearInterval(ty);clearTimeout(auto);b.classList.add('out');$('app').inert=!!$('sover');homeAt=performance.now();if(!$('sover')&&had&&had!==document.body&&had.focus)had.focus({preventScroll:true});setTimeout(()=>b.remove(),420);
     if(pendingGift){const g=pendingGift;pendingGift=0;setTimeout(()=>{banner('WELCOME GIFT: '+g+' TICKETS');mascSay('TICKETS FOR YOU!','happy',4000);setTimeout(soTell,4500)},500)}};
-  const auto=setTimeout(end,2700);
-  b.addEventListener('pointerdown',()=>{clearTimeout(chime);blip(988,.05);setTimeout(()=>blip(1319,.1),70);end()});
+  let held=0,late=0,kd='';const auto=setTimeout(()=>{late=1;if(held)setTimeout(end,5000);else end()},2700); /* a press whose end never comes waits 5 seconds at most */
+  b.addEventListener('pointerdown',()=>{held=1});['pointerup','pointercancel'].forEach(v=>b.addEventListener(v,()=>{held=0;if(late)setTimeout(end,80)}));
+  const skip=()=>{clearTimeout(chime);end();blip(988,.05);setTimeout(()=>blip(1319,.1),70)};
+  /* Enter, Space or Escape skip too, when the key comes up, so that the same press reaches nothing behind */
+  document.addEventListener('keydown',e=>{if(done||$('sover')||e.ctrlKey||e.metaKey||e.altKey||(e.key!=='Enter'&&e.key!==' '&&e.key!=='Escape'))return;e.preventDefault();if(!e.repeat){kd=e.key;held=1}},true);
+  document.addEventListener('keyup',e=>{if(done||!kd||e.key!==kd)return;e.preventDefault();kd='';held=0;skip()},true);
+  b.addEventListener('click',()=>{if(!done)skip()});
 })();
 }
 </script>
