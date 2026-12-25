@@ -387,6 +387,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .rules b{color:var(--teal);font-weight:800}
 .card .note{font:13px var(--px);color:var(--teal);animation:blink 1s steps(1) infinite}
 .card table{max-width:300px}
+/* the warning before AMINAL HUNGY: outside the themed part of the page, so it looks the same in every theme, and nothing behind it shows */
+#hgwarn{position:fixed;inset:0;z-index:2147483000;background:#0b0810;display:flex;overflow:auto;padding:16px}
+#hgwarn>div{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px;text-align:center}
+#hgwarn p{margin:0;color:#fff;font-size:19px;line-height:1.5;font-weight:700}
+#hgwarn button{min-height:56px;padding:8px 14px;border-radius:8px;border:2px solid #fff;font:13px var(--px);line-height:1.5;cursor:pointer;background:#241b33;color:#fff}
+#hgwarn #hgwno{background:#3fd0c0;color:#0d2422}
+#hgwarn button:focus-visible,#hgwarn button:focus{outline:3px solid #ffc23d;outline-offset:3px}
+.rwarn{font-weight:700}
 .go{min-width:220px;min-height:60px;padding:0 22px;border-radius:8px;background:var(--main);color:#2a1712;font:15px var(--px);box-shadow:0 4px 0 #8c2412}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 #8c2412}
 .alt{min-height:48px;padding:0 20px;border-radius:8px;border:2px solid var(--line);font:13px var(--px);color:var(--soft)}
@@ -1615,6 +1623,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'11.4.2',date:'DEC 25, 2026',lead:'A WARNING BEFORE AMINAL HUNGY',
+   better:[
+    ['FLASHING PICTURES: A WARNING','AMINAL HUNGY has fast moving, flashing pictures, and on phones and tablets they flash more than we want. So now it tells you first, and you can pick another game. We are working on a calmer one.','hungy']]},
  {v:'11.4.1',date:'DEC 24, 2026',lead:'A NEW TOY, A FINGER SLIDER AND NEW NAMES. ALL OF 11.4 IS IN HERE TOO',
    add:[
     ['A NEW TOY: COLOR WHEELS','Spin the wheels to mix paint, fill your color book and let your Aminal wear your mix, because it is fun to find out what the colors make.','wheels'],
@@ -5789,7 +5800,7 @@ function fillScreen(){try{
   d.style.height=h;document.body.style.height=h;$('app').style.height=h}catch(e){}}
 fillScreen();addEventListener('resize',fillScreen);addEventListener('orientationchange',()=>setTimeout(fillScreen,300));
 function hdTix(){const e=$('hdtix');if(e&&!e.hidden){e.innerHTML=TIX+'<span>'+save.tix+'</span>';e.setAttribute('aria-label',save.tix+' tickets');e.setAttribute('role','img')}}
-function show(which){if(which!=='aminalroom')rmWas=null;goldLook();if(which==='menu'){HOLP='';holSync()}else holHush();$('hdtix').hidden=which!=='shop';
+function show(which){if(which!=='play')hgWarnOff();if(which!=='aminalroom')rmWas=null;goldLook();if(which==='menu'){HOLP='';holSync()}else holHush();$('hdtix').hidden=which!=='shop';
   ['menu','scores','news','stats','shop','songs','trophies','stuff','aminalroom','play'].forEach(s=>$(s).classList.toggle('on',s===which));
   $('back').hidden=which==='menu';$('snd').hidden=which==='menu';$('pause').hidden=true;musicSong(which==='play'?1:0);if(which!=='menu')plStep();
   document.querySelector('header').hidden=which==='menu';zoomLock(which==='play');
@@ -6311,7 +6322,7 @@ const G={live:false};
 let raf=0,timers=[],keyHandler=null,arc=null;
 function clearStage(){plStop();plWait=plAuto=false;duOff();lkHold=false;MX.off();if(mus.hold){mus.hold=false;musicStart()}if(PAUSED){pausedTotal+=performance.now()-pausedAt;PAUSED=false;fxOn=false;parts=[];pops=[];fxx.clearRect(0,0,fxc.width,fxc.height);musicStart()}held=[];cancelAnimationFrame(raf);timers.forEach(h=>{clearInterval(h);clearTimeout(h)});timers=[];G.live=false;
   cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;document.querySelectorAll('.stagebar').forEach(b=>b.remove());$('grid').innerHTML='';$('grid').onpointerdown=null;$('grid').onclick=null;$('grid').removeAttribute('style');cx.clearRect(0,0,W,H);$('bar').style.visibility='hidden';const cm=$('cmb');if(cm)cm.classList.remove('on');$('stage').classList.remove('hot3','hot4','hot5')}
-function stopAll(){if(curId&&playStart){const d=(now()-playStart)/1000;ST.time+=d;gstat(curId).time+=d;store()}curId=null;playStart=0;clearStage();keyHandler=null;arc=null;rnd=Math.random;$('card').hidden=true;trueCol('');hush()}
+function stopAll(){hgWarnOff();if(curId&&playStart){const d=(now()-playStart)/1000;ST.time+=d;gstat(curId).time+=d;store()}curId=null;playStart=0;clearStage();keyHandler=null;arc=null;rnd=Math.random;$('card').hidden=true;trueCol('');hush()}
 document.addEventListener('keydown',e=>{if(keyHandler&&!PAUSED)keyHandler(e)});
 
 function hud(l1,v1,l2,v2){$('hl1').textContent=l1;$('hv1').innerHTML=v1;$('hl2').textContent=l2;$('hv2').textContent=v2}
@@ -6465,7 +6476,8 @@ const RULES={
  trail:['No clock. The ring around a snack shows how long it waits','5. 20 snacks win one, then 40 more, then 60, up to 9','1 to 5 points for each snack. More snacks on your line means more points','5 times a bird takes a snack or you bump a sock'],
  fieldgoal:['No clock','5. In your first 30 field goals every 5 in a row win one, up to 6','3 for a field goal. From 30 yards 1 more, from 40 yards 2, from 50 yards 3. The middle 1 more, off a post 2, a gust 1. The wind sock 1 when your pocket is full. A long row up to 3 more','You run out of lives, or you make 60','Arrows aim and set the power. A and D bend. Space kicks'],
  puck:['No limit','5. Earn bonus lives: every 5 goals wins one, up to 9','2 points a goal, 3 in a corner. A teammate goal adds 1','5 shots are blocked, saved, wide, too short or taken by the penguin']};
-const rulesHTML=id=>{const r=RULES[id];if(!r)return '';return `<div class="rules" aria-label="Rules"><p><b>TIME:</b> ${esc(r[0])}</p><p><b>LIVES:</b> ${esc(r[1])}</p><p><b>SCORE:</b> ${esc(r[2])}</p><p><b>ENDS:</b> ${esc(r[3])}</p>${r[4]?`<p class="rkeys"><b>KEYS:</b> ${esc(r[4])}</p>`:''}</div>`};
+const HGWARN='This game has fast moving, flashing pictures. If flashing lights bother you, pick another game.';
+const rulesHTML=id=>{const r=RULES[id];if(!r)return '';return `<div class="rules" aria-label="Rules"><p><b>TIME:</b> ${esc(r[0])}</p><p><b>LIVES:</b> ${esc(r[1])}</p><p><b>SCORE:</b> ${esc(r[2])}</p><p><b>ENDS:</b> ${esc(r[3])}</p>${r[4]?`<p class="rkeys"><b>KEYS:</b> ${esc(r[4])}</p>`:''}${id==='hungy'?`<p class="rwarn">${esc(HGWARN)}</p>`:''}</div>`};
 function verNote(m){const f=save.verMsg&&save.verMsg[m.id];if(f){delete save.verMsg[m.id];store()}return f?'<p class="newrec">NEW VERSION, NEW RECORDS!</p>':''}
 ['rhythm','snap','stack','rope'].forEach(id=>{MID(id).cardExtra=bandCard});
 function startCard(m,go){
@@ -10499,6 +10511,25 @@ function trail(o){
   return {get:()=>({score,count})};
 }
 
+/* 11.4.2: a word of warning before every start of AMINAL HUNGY. Nothing of the game is built until PLAY. RUN AGAIN stays in the same visit and asks nothing */
+function hgWarnOff(){const w=$('hgwarn');if(w){w.remove();$('app').inert=false}}
+function hgWarn(go){
+  hgWarnOff();const t=performance.now(),w=document.createElement('div');w.id='hgwarn';
+  w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Before you play');w.setAttribute('aria-describedby','hgwtxt');
+  w.innerHTML='<div><p id="hgwtxt">'+HGWARN+'</p><button type="button" id="hgwno">PICK ANOTHER GAME</button><button type="button" id="hgwyes">PLAY</button></div>';
+  document.body.appendChild(w);$('app').inert=true;
+  /* a double tap never answers: 0.6 seconds, as everywhere. The keyboard (no click count) isn't held up for leaving */
+  $('hgwno').addEventListener('click',e=>{if(e.detail&&!yesOK(t))return;blip(520,.06);stopAll();show('menu')});
+  $('hgwyes').addEventListener('click',()=>{if(!yesOK(t))return;hgWarnOff();blip(880,.06);go();const b=$('gobtn');if(b)b.focus({preventScroll:true})});
+  $('hgwno').focus({preventScroll:true});
+}
+/* while the warning is up, keys work only on its two buttons: Tab goes between them, Escape picks another game, a held key counts once */
+window.addEventListener('keydown',e=>{
+  if(!$('hgwarn'))return;e.stopPropagation();
+  if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();
+  else if(e.key==='Escape'){e.preventDefault();$('hgwno').click()}
+  else if(e.key==='Tab'){e.preventDefault();$(document.activeElement===$('hgwno')?'hgwyes':'hgwno').focus()}
+},true);
 function startHungy(m){
   const c=$('card');
   const go=()=>{
@@ -10528,7 +10559,7 @@ function startHungy(m){
       }});
   };
   hud('METERS','0','TICKETS','0');
-  startCard(m,go);
+  hgWarn(()=>startCard(m,go));
 }
 function wrap(){
   const g=$('grid');let pops=0,counted=false;
