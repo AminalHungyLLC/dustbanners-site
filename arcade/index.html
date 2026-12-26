@@ -1909,6 +1909,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'11.6.1',date:'DEC 26, 2026',lead:'WORDS THAT ARE EASIER TO READ',
+   better:[
+    ["SETTINGS IN PLAIN WORDS","The small words in SETTINGS are short now and say what each button does, because some were hard to understand. What you picked stays picked.",""],
+    ["SEND IS THE WORD","WORLD SCORES has a button NEVER SEND now, and if a score can't go out you can tap SEND IT LATER, because one thing needs only one word. It all works just as before.",""],
+    ["TYPES OF AMINAL","CAT, DOG and the others are called TYPES now, because that word is easier. YOUR AMINAL tells you in fewer words how to find them.",""]]},
  {v:'11.6',date:'DEC 25, 2026',lead:'TABLE TENNIS IS OPEN',
    add:[
     ["TABLE TENNIS","Slide your paddle, send the ball over the net and beat COUCH POTATO, SPINACH and other snacks. We planned it for a later version, but it is ready, so you get it now.","tabletennis"],
@@ -3097,7 +3102,7 @@ function trCheapPrize(){
   CARS.forEach(x=>{if(x.cost&&x.cost<BOX&&!save.own['car:'+x.id])pool.push(['car:'+x.id,x.name+' CAR'])});
   SHOPS.forEach(S=>S.list.forEach(x=>{if(x.cost&&!save.own[S.k+':'+x.id]){const p=[S.k+':'+x.id,prName(S.k+':'+x.id)];pool.push(p);if(x.box)pool.push(p,p)}}));
   LOOKS.forEach(x=>{if(x.cost&&!lookOwn(x.id))pool.push(['look:'+x.id,x.name+' LOOK'])});
-  const kd=giveKindMaybe();if(kd)return ['kind:'+kd.id,kd.name+' KIND'];
+  const kd=giveKindMaybe();if(kd)return ['kind:'+kd.id,kd.name+' TYPE'];
   if(!pool.length)return null;return pool[Math.floor(Math.random()*pool.length)]}
 const giveKindMaybe=()=>Math.random()<.4?giveKind(true):null;
 /* ---------- 8.1: MOVING LOOKS. One look works on anything: every fur, kind, hat, glasses, outfit and back item, plus ball, trail, ship, car, room and top strip.
@@ -5689,7 +5694,7 @@ const wQ=(p,k)=>Array.isArray(p.q[k])?[+p.q[k][0]||0,Math.max(0,Math.min(3,p.q[k
 const wAgo=t=>{const d=Date.now()-t;return d<0?Infinity:d};
 /* 11.5: WORLD SCORES on NEVER ASK: nothing is sent and nobody is asked. Looked up on the device each time, so a second tab that was open before does not send either */
 function wMute(){if(save.wnever===1)return true;try{return JSON.parse(lsGet(KEY)).wnever===1}catch(e){return false}}
-const wMuteSay='WORLD SCORES is on NEVER ASK, so nothing was sent. Your score stays on this device.';
+const wMuteSay='WORLD SCORES is on NEVER SEND, so nothing was sent. Your score stays on this device.';
 const wIt=(k,i,s)=>wMute()?Promise.resolve({st:0}):wFetch('/scores/'+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({i,s})}).then(r=>r,()=>({st:0}));
 /* the send itself. Its mark is in the note before it starts: on['board score']=[when, 1 when the try is over]. The mark goes only when the board clearly did not take the score,
    so every tab knows about a send that is on its way, and also about one that may have arrived: a lost answer, a killed app */
@@ -5754,7 +5759,7 @@ function wPlain(btn){const x=btn.closest('.wbox'),l=$('wlater');if(l)l.remove();
 const wHeld=k=>!!(wWait()[k]&&wWait()[k].h);
 function wFail(k,s,btn,msg){
   const x=btn.closest('.wbox');if(!x)return;wCard={k,s,btn,msg};btn.textContent='TRY AGAIN';x.classList.add('wfail');
-  const l=document.createElement('button');l.id='wlater';l.className='alt';l.textContent='POST IT LATER';btn.after(l);
+  const l=document.createElement('button');l.id='wlater';l.className='alt';l.textContent='SEND IT LATER';btn.after(l);
   l.addEventListener('click',()=>{blip(700,.06);wPlain(btn);btn.hidden=true;msg.textContent=wHeld(k)?'Okay! Your best score waits in HI-SCORES. Tap SEND NOW there.':'Okay! It goes out by itself, or tap SEND NOW in HI-SCORES.';const a=$('again');if(a)a.focus({preventScroll:true})});
   /* on a low screen the big button and the two small ones stay in view */
   const c=$('card'),b=x.parentNode;if(b.getBoundingClientRect().bottom>c.getBoundingClientRect().bottom-12||b.getBoundingClientRect().top<c.getBoundingClientRect().top)b.scrollIntoView({block:b.offsetHeight>c.clientHeight?'start':'nearest'})}
@@ -5766,7 +5771,7 @@ function wTop(m){if(wMute())return null;
 function wRow(m){
   const w=wWait(),b=wTop(m);
   return Object.keys(w).filter(k=>wOf(k)===m).map(k=>{const e=w[k],n=esc(m.name)+', '+esc(fmt(m,e.s));
-    return `<span class="wtag">${wMute()?'WAITING. WORLD SCORES IS ON NEVER ASK':e.h?'WAITING FOR SEND NOW':'WAITING TO POST'}</span>${k===wKey(m)?'':'<span class="wold">OLDER VERSION</span>'}<table><tr><td><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.4V8l2.6 1.7" fill="none" stroke="currentColor" stroke-width="2"/></svg></td><td>${esc(e.i)}</td><td>${esc(fmt(m,e.s))}</td></tr></table><div class="wtwo">${wMute()?'':`<button class="wsb" data-q="now" data-k="${k}" aria-label="SEND NOW: ${n}">SEND NOW</button>`}<button class="wsb no" data-q="no" data-k="${k}" aria-label="DON'T POST: ${n}">DON'T POST</button></div>`}).join('')
+    return `<span class="wtag">${wMute()?'WAITING. WORLD SCORES IS ON NEVER SEND':e.h?'WAITING FOR SEND NOW':'WAITING TO SEND'}</span>${k===wKey(m)?'':'<span class="wold">OLDER VERSION</span>'}<table><tr><td><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.4V8l2.6 1.7" fill="none" stroke="currentColor" stroke-width="2"/></svg></td><td>${esc(e.i)}</td><td>${esc(fmt(m,e.s))}</td></tr></table><div class="wtwo">${wMute()?'':`<button class="wsb" data-q="now" data-k="${k}" aria-label="SEND NOW: ${n}">SEND NOW</button>`}<button class="wsb no" data-q="no" data-k="${k}" aria-label="DON'T SEND: ${n}">DON'T SEND</button></div>`}).join('')
     +(b?`<div class="wtwo"><button class="wsb" data-q="best" aria-label="SEND TO WORLD: ${esc(m.name)}, ${esc(fmt(m,b.s))}">SEND TO WORLD</button></div>`:'')}
 const wHold=m=>WORLD.on&&wOK(m)?`<div class="wq" data-g="${m.id}">${wRow(m)}</div><div class="wmsg wqm" role="status"></div>`:'';
 /* no: after DON'T POST the focus goes to WORLD, so a second Enter sends nothing */
@@ -5837,8 +5842,8 @@ function wPick(m,score,btn,msg,force,w){
 }
 function drawPrivacy(){
   show('scores');$('title').textContent='PRIVACY';
-  const send=WORLD.on?'A score is sent only after you tap SEND TO WORLD, SEND NOW or TRY AGAIN for it. That sends only your 3 letters, the game and the score. If the world board does not answer, or the arcade closes too soon, the score waits on this device and goes out by itself later. After BRING BACK it waits until you tap SEND NOW. While it waits, you can take it off the list in HI-SCORES. With WORLD SCORES on NEVER ASK in SETTINGS, no score is sent.':'Your scores and your 3 letters are never sent anywhere from this page. The world board is on the website.';
-  $('scores').innerHTML=`<div class="board privbox"><h3>PRIVACY</h3><ul><li>Scores, tickets and prizes stay in this browser on this device.</li><li>A game you put away with START OVER waits on this device for 7 days and is erased from it about a month later.</li><li>${send}</li><li>Opening a WORLD list asks our score server for the top scores of that game.</li><li>No names, emails, ads or cookies.</li><li>We count visits to this page, without cookies and without names, so we know how many people stop by.</li><li>A copy of the arcade stays on this device so you can play offline.</li><li>The letters come with the arcade.</li><li>Kids can play. There is no chat and no free text.</li></ul><p>Questions? See the site's privacy page: <a class="wlink2" href="https://dustbanners.com/privacy.html" target="_blank" rel="noopener">https://dustbanners.com/privacy.html</a></p></div>`;
+  const send=WORLD.on?'A score is sent only after you tap SEND TO WORLD, SEND NOW or TRY AGAIN for it. That sends only your 3 letters, the game and the score. If the world board does not answer, or the arcade closes too soon, the score waits on this device and goes out by itself later. If you bring a saved game back, the score waits until you tap SEND NOW. While it waits, you can take it off the list in HI-SCORES. With WORLD SCORES on NEVER SEND in SETTINGS, no score is sent.':'Your scores and your 3 letters are never sent anywhere from this page. The world board is on the website.';
+  $('scores').innerHTML=`<div class="board privbox"><h3>PRIVACY</h3><ul><li>Your saved game stays in this browser on this device.</li><li>A game you put away with START OVER waits on this device for 7 days and is erased from it about a month later.</li><li>${send}</li><li>Opening a WORLD list asks our score server for the top scores of that game.</li><li>No names, emails, ads or cookies.</li><li>We count visits to this page, without cookies and without names, so we know how many people stop by.</li><li>A copy of the arcade stays on this device so you can play offline.</li><li>The fonts come with the arcade.</li><li>Kids can play. There is no chat and no place to write messages.</li></ul><p>Questions? See the site's privacy page: <a class="wlink2" href="https://dustbanners.com/privacy.html" target="_blank" rel="noopener">https://dustbanners.com/privacy.html</a></p></div>`;
 }
 $('privbtn').addEventListener('click',drawPrivacy);
 function wView(m){
@@ -5923,9 +5928,9 @@ function drawMenu(){try{drawStart();const a0=document.activeElement;if(!a0||a0==
   $('newsbtn').setAttribute('aria-label',"What's new, version "+VERSION+(save.seen===VERSION?'':', new'));
 }
 function drawScores(){
-  const top=WORLD.on?'<div class="wintro">Tap WORLD on a game to see the top 100 players everywhere.</div>'
+  const top=WORLD.on?'<div class="wintro">Tap WORLD on a game to see the top 100 scores from everywhere.</div>'
     :`<div class="wintro"><a class="wlink" id="wlink" href="${WORLD.page}" target="_blank" rel="noopener">WORLD BOARD</a><div>Opens dustbanners.com/arcade, where the world top 100 lives.</div></div>`;
-  $('scores').innerHTML=top+[...RUNS,...MODES.filter(m=>!m.noscore),...ALT].map(m=>`<div class="board"><h3><span>${m.daily?'DAILY (TODAY)':m.name}</span>${WORLD.on&&wOK(m)?`<button class="wbtn" data-w="${m.id}" aria-label="WORLD top 100: ${esc(m.name)}">WORLD</button>`:''}</h3>${m.hungy?`<div class="empty">${esc(bestLine(m))}</div>`:tableHTML(m)}${wHold(m)}</div>`).join('');
+  $('scores').innerHTML=top+[...RUNS,...MODES.filter(m=>!m.noscore),...ALT].map(m=>`<div class="board"><h3><span>${m.daily?'DAILY CHALLENGE (TODAY)':m.name}</span>${WORLD.on&&wOK(m)?`<button class="wbtn" data-w="${m.id}" aria-label="WORLD top 100: ${esc(m.name)}">WORLD</button>`:''}</h3>${m.hungy?`<div class="empty">${esc(bestLine(m))}</div>`:tableHTML(m)}${wHold(m)}</div>`).join('');
   $('scores').querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>wView(MID(b.dataset.w))));
 }
 function drawNews(){
@@ -6006,7 +6011,7 @@ const MUS=[{id:'',name:'THEME MUSIC',cost:0},...BONUS];
 const SHOPS=[
  {k:'fur',title:'AMINAL FUR',list:FURS,f:'fur',pv:x=>mascPV({fur:x.c})},
  {k:'hat',title:'AMINAL HATS',list:HATS,f:'hat',pv:x=>x.id?mascPV({hat:x}):noPV({hat:null},0)},
- {k:'fit',title:'AMINAL OUTFITS, GLASSES AND BACK',list:FITS,f:'fit',pv:x=>x.id?mascPV({fit:x}):noPV({fit:null},9)},
+ {k:'fit',title:'AMINAL CLOTHES, GLASSES AND BACK',list:FITS,f:'fit',pv:x=>x.id?mascPV({fit:x}):noPV({fit:null},9)},
  {k:'ball',title:'BALL AND PUCK SKINS: SPORTS',list:BALLS,f:'ball',pv:ballPV},
  {k:'tr',title:'SCORE TRAILS',list:TRAILS,f:'trail',pv:trailPV},
  {k:'snd',title:'SOUND PACKS',list:SOUNDS,f:'pack',pv:sndPV},
@@ -6052,11 +6057,11 @@ function sureTap(b,cost){if(cost<500)return true;if(b.dataset.sure)return yesOK(
 let hintN=0;
 function kindHint(id){
   if(id==='blue')return ['I RUN IN AMINAL HUNGY. WATCH FOR RED EYES','WHEN THE SKY GOES DARK, JUMP ON MY BACK'][hintN++%2];
-  if(id==='uni'){const need=8-Object.keys(save.kinds||{}).length;return need>0?'I AM RARE. FIND '+need+' MORE KIND'+(need>1?'S':'')+' FIRST':'I AM READY. LOOK FOR ME IN THE GAMES'}
+  if(id==='uni'){const need=8-Object.keys(save.kinds||{}).length;return need>0?'I AM RARE. FIND '+need+' MORE TYPE'+(need>1?'S':'')+' FIRST':'I AM READY. LOOK FOR ME IN THE GAMES'}
   const ok=MODES.filter(m=>!m.noscore&&!NOAMI.has(m.id)&&save.best[m.id]!=null);
   if(!ok.length)return 'PLAY A GAME TO GET A BEST SCORE FIRST';
   const g=ok[Math.floor(Math.random()*ok.length)].name;
-  return ['TRY '+g+' AND WATCH THE TOP','PLAY FOR ABOUT A MINUTE. SOMEONE WILL PEEK IN','A FULL FREE BOX MAY HIDE ONE','SEE A GLOW AT THE TOP? TAP IT'][hintN++%4]}
+  return ['TRY '+g+' AND WATCH THE TOP','PLAY FOR ABOUT A MINUTE. SOMEONE WILL PEEK IN','A FULL FREE BOX MAY HIDE ONE','SEE A GLOW AT THE TOP? TAP IT','I SKIP AMINAL HUNGY, SPORTS, TOYS AND RUNS'][hintN++%5]}
 const AMI_CAP=0;
 /* 8.2: the full name of a prize from its save key, with its group: GOLD BALL, GOLD SHIP, LAVA THEME */
 function prName(key){
@@ -6064,7 +6069,7 @@ function prName(key){
   const [k,id]=key.split(':'),by=l=>(l.find(x=>x.id===id)||{name:''}),n=k==='sh'?by(SHIPS).name:k==='car'?by(CARS).name:k==='look'?by(LOOKS).name:k==='kind'?by(AKINDS).name:by((SHOPS.find(S=>S.k===k)||{list:[]}).list).name;
   if(k==='hat')return /HAT$/.test(n)?n:n+' (HAT)';
   if(k==='fit')return /GLASSES$/.test(n)?n:n+({face:' (FACE ITEM)',back:' (BACK ITEM)',fit:' (OUTFIT)'}[fitSlot(by(FITS))]||'');
-  return n+({sh:' SHIP',car:' CAR',look:' LOOK',kind:' KIND',fur:' FUR',ball:' BALL',tr:' TRAIL',snd:' SOUND PACK',mu:' SONG'}[k]||'')}
+  return n+({sh:' SHIP',car:' CAR',look:' LOOK',kind:' TYPE',fur:' FUR',ball:' BALL',tr:' TRAIL',snd:' SOUND PACK',mu:' SONG'}[k]||'')}
 /* 8.2: what the player won or bought. Prizes that came from a code do not count for the badges that ask you to collect things */
 const won=k=>!!save.own[k]&&!(save.gift&&save.gift[k]);
 const bdN=()=>Math.max(0,Object.keys(save.badges||{}).length-(save.codeBd|0));
@@ -6087,7 +6092,7 @@ function drawShop(){
    ${boxLeft?`<div class="sec">MYSTERY BOX</div><div class="pgrid"><button class="prize ${save.tix>=MYST?'can':'lock'}" data-k="mys:1"><span class="pv">${BOXPV}</span><span>MYSTERY BOX</span><b>${MYST} TICKETS</b>${bar(save.tix,MYST)}</button><p class="mysnote">A random prize you don't have yet. ${boxLeft} left.</p></div>`:`<p class="mysnote mysgone">MYSTERY BOX: ALL YOURS${partyOpen()?'. You have every prize that tickets can buy! Aminal needs a bigger closet.':''}</p>`}
    ${partyTile()}
    ${lkShop()}
-   <div class="sec">KINDS OF AMINAL</div><div class="pgrid">${pFill(AKINDS.filter(k=>k.id&&(!k.hol||akFound(k.id))).map(k=>item('kd:'+k.id,k.name,`<span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span>`,akFound(k.id),curKind().id===k.id,KPRICE[k.id])))}</div>
+   <div class="sec">TYPES OF AMINAL</div><div class="pgrid">${pFill(AKINDS.filter(k=>k.id&&(!k.hol||akFound(k.id))).map(k=>item('kd:'+k.id,k.name,`<span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span>`,akFound(k.id),curKind().id===k.id,KPRICE[k.id])))}</div>
    <div class="sec">THEMES</div><div class="pgrid">${pFill(THEMES.map((t,i)=>item('th:'+i,t[0],`<span class="sw${i===RBTH?' rbsw':t[3]==='hc'?' hcsw':''}" style="filter:${t[1]||'none'}"></span>`,ownTheme(i),(save.theme|0)===i,t[2]||0)))}</div>
    <div class="sec">SHIP COLORS: METEOR DODGE</div><div class="pgrid">${pFill(SHIPS.map(x=>item('sh:'+x.id,x.name,`<span class="pv">${shipPV(x.c)}</span>`,!x.cost||!!save.own['sh:'+x.id],shipColor()===x.c,x.cost)))}</div>
    <div class="sec">CAR SKINS: LANE DODGE, HILL HOPPER, DRIFT TRACK</div><div class="pgrid">${pFill(CARS.map(x=>item('car:'+x.id,x.name,`<span class="pv">${carPV(x)}</span>`,!x.cost||!!save.own['car:'+x.id],carSkin()===x,x.cost)))}</div>
@@ -6119,7 +6124,7 @@ $('shop').addEventListener('click',e=>{
     if(!akFound(id)){
       if(save.tix<price){blip(220,.12,'triangle');b.querySelector('b').textContent='NEED '+(price-save.tix)+' MORE';return}
       if(!sureTap(b,price))return;
-      save.tix-=price;ST.spent=(ST.spent|0)+price;(save.kinds=save.kinds||{})[id]=1;jingle();banner('NEW KIND: '+k.name+'!');const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
+      save.tix-=price;ST.spent=(ST.spent|0)+price;(save.kinds=save.kinds||{})[id]=1;jingle();banner('NEW TYPE: '+k.name+'!');const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2)}
     save.akind=save.akind===id?'':id;blip(700,.06);store();mascDraw();drawShop();checkBadges();return}
   if(kind==='mys'){
     if(!boxPool().length){const g=goalsEnsure().list.find(x=>x.id==='g_mys'&&!x.done);
@@ -6359,8 +6364,8 @@ const BADGES=[
  ['ami10','AMINAL SPOTTER','Collect 10 little Aminals',()=>(save.amiN|0)>=10],
  ['ami100','AMINAL HUNTER','Collect 100 little Aminals',()=>(save.amiN|0)>=100],
  ['ami500','AMINAL LEGEND','Collect 500 little Aminals',()=>(save.amiN|0)>=500],
- ['kind5','KIND FINDER','Find 5 kinds of Aminal',()=>Object.keys(save.kinds||{}).length+1>=5],
- ['kindall','ALL THE KINDS','Find every kind of Aminal',()=>akHave()+1>=akBase().length],
+ ['kind5','TYPE FINDER','Find 5 types of Aminal',()=>Object.keys(save.kinds||{}).length+1>=5],
+ ['kindall','ALL THE TYPES','Find every type of Aminal',()=>akHave()+1>=akBase().length],
  ['mfirst','FIRST SUMMIT','Reach the top of Math Mountain',()=>(ST.mathSummit|0)>=1],
  ['mpeak10','PEAK x10','Reach the peak of Math Mountain 10 times',()=>(ST.mathSummit|0)>=10],
  ['mkeep','TREASURE KEEPER','Finish a climb without losing any treasure',()=>(ST.mathKeeper|0)>=1],
@@ -6516,7 +6521,7 @@ function drawStats(){
   const fun=[c(ST.snacks,'Snacks eaten in AMINAL HUNGY'),c(ST.hHorse,'BLUE THUNDER rides'),c(ST.hr,'Home runs'),c(ST.strikes,'Bowling strikes'),c(ST.fgMade,'Field goals'),c(ST.hio,'Holes in one'),c(ST.beeWords,'Words spelled in SPELLING BEES'),c(ST.mathSummit,'Times on top of MATH MOUNTAIN'),c(ST.banners,'Banners won from bosses'),c(ST.goalsDone,'Goals finished')].filter(Boolean);
   const nums=`<h4 class="st3">TIME AND DAYS</h4>${dl([['Time with a game open',stTime(ST.time)],['Days in a row now',stN(shownStreak()|0)],['Most days in a row',stN(ST.bestStreak|0)]])}<h4 class="st3">BIG RUNS</h4>${dl([['Best ARCADE RUN',ST.bestLevel>0?'Level '+(ST.bestLevel|0):'None yet'],['DAILY CHALLENGE rounds finished',stN(ST.daily|0)]])}<h4 class="st3">TICKETS</h4>${dl([['Tickets now',stN(save.tix|0)],['Tickets spent',stN(ST.spent|0)]])}${fun.length?`<h4 class="st3">FUN COUNTS</h4>${dl(fun)}`:''}`;
   const backup=`<h2 class="sth">KEEP MY GAME SAFE</h2><section class="board bk"><p>Your game is saved only in this browser on this device. A backup code is a copy of your whole game. Keep it in Notes.</p><button type="button" class="key stmain" id="bkcopy">COPY MY BACKUP CODE</button><div class="msg" id="bksay" role="status"></div>${save.mashGo?'<p>Your saved SNACK MASH round does not go in the code.</p>':''}
-   ${stMini('st-in','BRING BACK A GAME FROM A CODE',`<p>Paste your code here. You see both games first, and nothing changes until you tap USE THE CODE. A setting that is not in the code stays as it is on this device. A code never turns off LESS MOTION or your NEVER ASK for WORLD SCORES. The game you have now waits for 7 days, at the bottom of this page.</p><textarea id="bkin" placeholder="Paste a backup code" aria-label="Paste a backup code"></textarea><div class="btns2"><button type="button" class="key" id="bkrest">BRING IT BACK</button><button type="button" class="key" id="bkcancel">CLEAR BOX</button></div><div class="msg" id="bkmsg" role="status"></div>`,3)}
+   ${stMini('st-in','BRING BACK A GAME FROM A CODE',`<p>Paste your code here. You see both games first, and nothing changes until you tap USE THE CODE. A setting that is not in the code stays as it is on this device. A code never turns off LESS MOTION or your NEVER SEND for WORLD SCORES. The game you have now waits for 7 days, at the bottom of this page.</p><textarea id="bkin" placeholder="Paste a backup code" aria-label="Paste a backup code"></textarea><div class="btns2"><button type="button" class="key" id="bkrest">BRING IT BACK</button><button type="button" class="key" id="bkcancel">CLEAR BOX</button></div><div class="msg" id="bkmsg" role="status"></div>`,3)}
    ${stMini('st-see','LOOK AT MY CODE','<textarea id="bkout" readonly aria-label="Backup code"></textarea>',3,'bkmake')}
    ${stMini('st-why','WHY DO I NEED THIS?',`<p>If website data gets cleared, the game is gone. On iPhone and iPad, Safari can clear a saved game after about a week without a visit. ${(b=>b&&!b.hidden)($('a2hsbtn'))?'Add the arcade to the home screen or keep':'Keep'} a backup code somewhere safe. The code holds tickets, prizes, trophies, badges, scores and settings.</p>`,3)}</section>
    <p class="stnote">Looking for SOUND, MUSIC, THEME or TEXT SIZE? Open SETTINGS on the front page.</p>`;
@@ -6591,7 +6596,7 @@ function soClose(){if(FROZEN)return;soStop();const d=$('sover');if(d)d.remove();
 function soCard(html){soBox(/<h2>(.*?)<\/h2>/.exec(html)[1],'<div class="box">'+html+'</div>');$('sokeep').addEventListener('click',()=>{blip(700,.06);soClose()});if($('saveinfo'))$('sover').setAttribute('aria-describedby','saveinfo');$('sokeep').focus({preventScroll:true});$('sover').querySelector('.box').scrollTop=0}
 const SOKEEP='<button class="go" id="sokeep">KEEP MY GAME</button>';
 function soAsk(){
-  soCard(`<h2>START OVER?</h2><h3>THIS GOES AWAY</h3><p>On this device: your 3 letters, tickets, prizes, Aminals, trophies, badges, best scores, level, streak, goals and your other settings.</p><h3>THIS STAYS</h3><p>LESS MOTION and TEXT SIZE, so you can still see and play. ${WORLD.on&&wMute()?'NEVER ASK for WORLD SCORES, so nobody asks you again. ':''}${WORLD.on?'Scores you already sent to the world board. Your old game also waits':'Your old game waits'} at the very bottom of STATS for 7 days, in case you change your mind.${Object.keys(wWait()).length?' A score that waits for the world board waits with it.':''}</p>${SOKEEP}<button class="sobtn" id="sonext">START OVER</button>`);
+  soCard(`<h2>START OVER?</h2><h3>THIS GOES AWAY</h3><p>On this device: your 3 letters, tickets, prizes, Aminals, trophies, badges, best scores, level, streak, goals and your other settings.</p><h3>THIS STAYS</h3><p>LESS MOTION and TEXT SIZE, so you can still see and play. ${WORLD.on&&wMute()?'NEVER SEND for WORLD SCORES, so no score goes out. ':''}${WORLD.on?'Scores you already sent to the world board. Your old game also waits':'Your old game waits'} at the very bottom of STATS for 7 days, in case you change your mind.${Object.keys(wWait()).length?' A score that waits for the world board waits with it.':''}</p>${SOKEEP}<button class="sobtn" id="sonext">START OVER</button>`);
   soYes('sonext',soHold)}
 function soHold(){
   soCard(`<h2>ARE YOU SURE?</h2><p>Your old game waits at the very bottom of STATS for 7 days.</p><p id="sohelp">Press and hold the red button for 3 seconds. Let go to stop.</p><button class="sohold" id="sohold" type="button" aria-describedby="sohelp"><i id="sofill"></i><span>HOLD TO START OVER</span></button><label for="sotype">OR TYPE THE WORD START</label><div class="coderow"><input id="sotype" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button class="key" id="sotypego" type="button">GO</button></div><p class="somsg" id="sostat" role="status"></p>${SOKEEP}`);
@@ -6645,7 +6650,7 @@ function plOn(){plTile();{const r=$('stage').getBoundingClientRect();size9(r.wid
 /* ---------- 10.0: pause, leave, turn and keys. Every name of this part starts with pl ---------- */
 let plUp=true,plWait=false,plAuto=false,plSeen=0,plN=0,plT=0,plF=[],plRest=false,plD=0,plAt=-1,plTx='',plFrom='';
 /* the words on the card of a round that waits */
-const plWords=()=>{if(curId==='tabletennis')return tableTennisPauseWords();const r=arc?'run':'round';return plWait?`<h2>TURN IT BACK TO PLAY ON</h2><p>Or quit and start again this way. Then this ${r} does not count.</p>`:`<h2>PAUSED</h2><p>Your game is waiting.${fxLive()?!arc&&curId==='mash'&&save.mashGo?' Your round is saved. Tap KEEP GOING next time.':` If you quit, this ${r} does not count.`:''}</p>`};
+const plWords=()=>{if(curId==='tabletennis')return tableTennisPauseWords();const r=arc?'run':'round';return plWait?`<h2>TURN YOUR SCREEN BACK</h2><p>Or quit and start again with your screen the way it is now. Then this ${r} does not count.</p>`:`<h2>PAUSED</h2><p>Your game is waiting.${fxLive()?!arc&&curId==='mash'&&save.mashGo?' Your round is saved. Tap KEEP GOING next time.':` If you quit, this ${r} does not count.`:''}</p>`};
 /* the arrow, QUIT and Escape. In a round the first touch pauses and the second one leaves. When the round is over and its card is on the way, wait for the card */
 function plLeave(q){
   const c=$('card');
@@ -10268,7 +10273,7 @@ function hungy(o){
         obs.push(o2)}
       obs.forEach(ob=>{if(!ob.dead&&ob.x-ob.w/2<ax+124)hzBurst(ob)});
       if(left<1.25&&!hz.ne){hz.ne=1;hzNeigh();if(!reduceMo())shake()}
-      if(left<=0){obs.forEach(ob=>{if(!ob.dead)hzBurst(ob)});hz.ph='off';hz.t=0;hz.v=140;vy=-160;jumps=1;soften(1.3);say_('BYE, THUNDER!',1.6);if(hz.nw&&!idleS)banner('NEW KIND: BLUE THUNDER!');checkBadges()}
+      if(left<=0){obs.forEach(ob=>{if(!ob.dead)hzBurst(ob)});hz.ph='off';hz.t=0;hz.v=140;vy=-160;jumps=1;soften(1.3);say_('BYE, THUNDER!',1.6);if(hz.nw&&!idleS)banner('NEW TYPE: BLUE THUNDER!');checkBadges()}
       return}
     if(hz.ph==='off'){hz.v+=900*dt;hz.x+=hz.v*dt;if(hz.x>W+170&&hzDk<=0)hzEnd()}
   }
@@ -12561,10 +12566,10 @@ function rmStage(){const o=lookAll();if(lkTry)o[lkTry.s]=lkTry.id;const bg=$('rm
   if(bg){const l=o.room||'';if(bg.dataset.l!==l){bg.dataset.l=l;bg.innerHTML=l?lkSwatch(l,'room',14,8,'#4a3a5e'):''}}}
 function drawRoom(){
   const el=$('aminalroom');if(!el)return;if(rmWas&&!rmPlain())rmWas=null;const keep={};el.querySelectorAll('.lkrow').forEach(r=>{keep[r.dataset.row]=r.scrollLeft});
-  const tabs=[['fur','FUR'],['hat','HATS'],['face','GLASSES'],['fit','CLOTHES'],['back','BACK'],['body','BODY'],['kind','KINDS'],['gear','MORE']];
+  const tabs=[['fur','FUR'],['hat','HATS'],['face','GLASSES'],['fit','CLOTHES'],['back','BACK'],['body','BODY'],['kind','TYPES'],['gear','MORE']];
   let grid='';
   if(rmTab==='kind'){
-    grid=`<p class="newsintro">HOW TO FIND THEM: play a game where you have a best score. After about a minute, a little Aminal peeks in at the top. Tap them! They skip the AMINAL HUNGY games, the sports games, the toys and the runs. Tap a ? for a hint, or buy them in PRIZES. ${akHave()+1} of ${akBase().length} found.</p><div class="kshelf">${AKINDS.filter(k=>!k.hol||akFound(k.id)).map(k=>{const f=akFound(k.id),use=curKind().id===k.id;return `<button class="ktile ${f?(use?'use':''):'unk'}" data-kind="${k.id}" aria-label="${f?esc(k.name)+(use?', in use':''):'Not found yet'}"><span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span><b>${f?esc(k.name):'?'}</b></button>`}).join('')}</div>`}
+    grid=`<p class="newsintro">${akHave()+1>=akBase().length?'You found all '+akBase().length+' types! Tap one to wear it.':'HOW TO FIND THEM: play a game where you have a best score. After about a minute, a little Aminal peeks in at the top. Tap them! You can also buy them in PRIZES. Tap a ? for a hint. '+(akHave()+1)+' of '+akBase().length+' found.'}</p><div class="kshelf">${AKINDS.filter(k=>!k.hol||akFound(k.id)).map(k=>{const f=akFound(k.id),use=curKind().id===k.id;return `<button class="ktile ${f?(use?'use':''):'unk'}" data-kind="${k.id}" aria-label="${f?esc(k.name)+(use?', in use':''):'Not found yet'}"><span class="pv"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">${mascSVG('',{kind:k.id,hat:null,fit:null})}</svg></span><b>${f?esc(k.name):'?'}</b></button>`}).join('')}</div>`}
   else if(!RMLIST[rmTab])grid=LKTABS[rmTab].map(lkStrip).join('')+(rmTab==='gear'?'<p class="newsintro">Pick ball, ship and car colors in PRIZES. Then give them a moving look here.</p>':'');
   else{const S=SHOPS.find(v=>v.k===(rmTab==='fur'||rmTab==='hat'?rmTab:'fit')),cur=rmCur(rmTab);
     grid=lkStrip(rmTab)+`<div class="lkhead"><b>PICK ONE</b></div><div class="pgrid">${pFill(RMLIST[rmTab]().filter(x=>!holHid(x)).map(x=>{const o=freeX(x)||!!save.own[S.k+':'+x.id],use=cur===x||(!cur&&!x.id);return `<button class="prize ${use?'use':o?'':'lock'}" data-eq="${rmTab}:${x.id}"><span class="pv ${o?'':'sil'}">${S.pv(x)}</span><span>${esc(x.name)}</span><b>${use?'WEARING':o?'WEAR':x.rank?'LV '+x.rank+' PRIZE':x.hol||x.play?holNote(S.k+':'+x.id):x.cost+' TICKETS'}</b></button>`}))}</div>`}
@@ -12664,7 +12669,7 @@ function amiCollect(){
   blip(880,.05,'square',.05);setTimeout(()=>blip(1175,.08,'square',.05),70);buzz(8);
   const r=fxSize();sparks(r.width/2,6,reduceMo()?4:14,150);
   const c=$('amcount');c.textContent='AMINALS COLLECTED: '+save.amiN+(note?'  '+note+' TICKETS':'');c.hidden=false;clearTimeout(amiCollect.h);amiCollect.h=setTimeout(()=>{c.hidden=true},2600);
-  if(kd){setTimeout(()=>{FXJ.great('NEW KIND: '+kd.name+'!');},200)}
+  if(kd){setTimeout(()=>{FXJ.great('NEW TYPE: '+kd.name+'!');},200)}
   store();checkBadges();
   setTimeout(()=>{amiHide()},reduceMo()?250:480);amiPlay=0;amiWait=45+Math.random()*45}
 function amiReact(kind){
@@ -13821,8 +13826,8 @@ function lessSet(on){if(on)save.less=1;else delete save.less;store();lessDraw()}
 function wMuteSet(on){if(on){save.wnever=1;wPark(save)}else delete save.wnever;store()}
 /* MY THREE LETTERS: the same mark as on the end cards (save.name) and the same check */
 let setABC=null;const abcNow=()=>{const n=String(save.name||'').toUpperCase();return n.trim()&&!wRude(n)?n:''};
-const abcRow=()=>{const l=['next','back'];return setABC?`<div class="setr"><div class="setl"><b>MY THREE LETTERS</b><small>Tap a letter for the next one. The arrow goes back.</small></div><div class="setabc" role="group" aria-label="MY THREE LETTERS">${l.map((w,d)=>setABC.map((c,i)=>`<button type="button" class="setc" id="setl${d}${i}" aria-label="Letter ${i+1}, now ${c}, ${w}">${d?'<svg viewBox="0 0 10 10" width="18" height="18" aria-hidden="true"><path d="M8 1V9L1.5 5z" fill="currentColor"/></svg>':c}</button>`).join('')).join('')}</div><div class="setg n2"><button type="button" class="setc" id="setlno">CANCEL</button><button type="button" class="setc" id="setlok">SAVE</button></div></div>`
-  :`<div class="setr"><div class="setl"><b>MY THREE LETTERS</b><small>They stand next to your best scores.</small></div><button type="button" class="setc" id="setabc" aria-label="MY THREE LETTERS, now ${esc(abcNow()||'not picked')}. Change them">${esc(abcNow()||'PICK')}</button></div>`};
+const abcRow=()=>{const l=['next','back'];return setABC?`<div class="setr"><div class="setl"><b>MY THREE LETTERS</b><small>Tap a letter to change it. The arrow goes back.</small></div><div class="setabc" role="group" aria-label="MY THREE LETTERS">${l.map((w,d)=>setABC.map((c,i)=>`<button type="button" class="setc" id="setl${d}${i}" aria-label="Letter ${i+1}, now ${c}, ${w}">${d?'<svg viewBox="0 0 10 10" width="18" height="18" aria-hidden="true"><path d="M8 1V9L1.5 5z" fill="currentColor"/></svg>':c}</button>`).join('')).join('')}</div><div class="setg n2"><button type="button" class="setc" id="setlno">CANCEL</button><button type="button" class="setc" id="setlok">SAVE</button></div></div>`
+  :`<div class="setr"><div class="setl"><b>MY THREE LETTERS</b><small>They show next to your scores.</small></div><button type="button" class="setc" id="setabc" aria-label="MY THREE LETTERS, now ${esc(abcNow()||'not picked')}. Change them">${esc(abcNow()||'PICK')}</button></div>`};
 function setRows(){const L=[],nw=Object.keys(wWait()).length,nh=Object.values(wWait()).filter(e=>e.h).length,home=setWay==='home',q=HOLS.find(w=>w.h.calm),odd=fsOdd(),th=THEMES[(save.theme|0)%THEMES.length][0],late=save.beatAdj|0,
     btn=(id,w,on,at)=>`<button type="button" class="setc${on?' on':''}" id="${id}" ${at}>${on?SCCHK:''}<span>${w}</span></button>`,
     row=(n,s,c)=>`<div class="setr"><div class="setl"><b>${n}</b>${s?'<small>'+s+'</small>':''}</div>${c}</div>`,
@@ -13830,19 +13835,19 @@ function setRows(){const L=[],nw=Object.keys(wWait()).length,nh=Object.values(wW
     one=(n,l)=>`<div class="setg n${l.length}" role="group" aria-label="${n}">${l.map(([id,w,on])=>btn(id,w,on,`aria-pressed="${!!on}"`)).join('')}</div>`,
     to=(id,n,s)=>`<button type="button" class="setr" id="${id}"><span class="setl"><b>${n}</b>${s?'<small>'+s+'</small>':''}</span>${SCARR}</button>`,
     sec=(n,...r)=>L.push(`<section><h3>${n}</h3>${r.join('')}</section>`);
-  sec('SOUND',row('SOUND','',sw('setsnd','SOUND',save.sound)),row('MUSIC',home?'':'You hear it when your round goes on.',sw('setmus','MUSIC',save.music)),home?to('setsong','SONG',(save.nsong?'<em>NEW SONG.</em> ':'')+esc(songPick()?curTrack().name:'MATCH THEME')):'',
-    row('SOUND LATE','Tap it if the notes and the sound do not match.',btn('setlate',late,false,`aria-label="SOUND LATE, now ${late}"`)));
-  sec('SEEING',row('TEXT SIZE','Cards, rules and messages',one('TEXT SIZE',TXS.map(v=>['settx'+v,v+'%',txOf()===v]))),row('THEME','',btn('setthm',th,false,`aria-label="THEME, now ${th}"`)),
-    row('LESS MOTION','Pictures move less in the whole arcade. Every game plays the same.'+(home?'':' Some of it starts with your next round.'),one('LESS MOTION',[['setless0','AS MY DEVICE SAYS',save.less!==1],['setless1','ON',save.less===1]])),
-    row('WARNING CARD','It comes before AMINAL HUNGY and tells you about flashing pictures.'+(hgSeen()?'':' You can skip it after you have seen it once.'),hgSeen()?one('WARNING CARD',[['sethg0','SHOW',!hgQuiet()],['sethg1','SKIP',hgQuiet()]]):''),q?row(esc(q.h.calm),'For a calmer holiday',sw('setcalm',esc(q.h.calm),holCalm())):'');
-  const play=[fsTouch()?row('FINGER SLIDER','A knob to steer with, in 5 games. A tap here sets all 5 and clears what you picked for a single game.'+(odd.length?' <em>Not the same in '+odd.join(', ')+'.</em>':'')+(home?'':' It starts with your next round.'),one('FINGER SLIDER',[['setfs0','OFF',!save.fs],['setfs1','EVERYWHERE',save.fs]])):'',
-    WORLD.on?row('WORLD SCORES',wMute()?'No score is sent. Your best scores stay on this device.'+(nw?' <em>'+(nw===1?'1 score still waits.':nw+' scores still wait.')+' You find '+(nw===1?'it':'them')+' in HI-SCORES.</em>':''):'ASK ME: a score goes out only when you tap SEND.'+(nh?' <em>'+(nh===1?'1 score waits':nh+' scores wait')+' for SEND NOW in HI-SCORES.</em>':''),one('WORLD SCORES',[['setwo0','ASK ME',!wMute()],['setwo1','NEVER ASK',wMute()]])):'',
-    row('ACTION BUTTONS','Buttons that say what they do, like JUMP and GO, in '+ABN().length+' games. FIRST PLAYS: only until you know the game. A tap here sets all '+ABN().length+' and clears what you picked for a single game.'+(abOdd().length?' <em>Not the same in '+abOdd().join(', ')+'.</em>':'')+(home?'':' It starts with your next round.'),one('ACTION BUTTONS',[['setab0','OFF',save.ab===0],['setabf','FIRST PLAYS',save.ab==null],['setab1','EVERYWHERE',save.ab===1]])),
-    row('BUTTON SIDE','Where a single button stands when you hold your device sideways.',one('BUTTON SIDE',[['setabL','LEFT',save.abl===1],['setabR','RIGHT',save.abl!==1]])),
-    row('TUTORIALS','ON: the first time you play a game, Aminal shows you how. In '+Object.keys(LIG).length+' games so far. You can always tap LEARN IT on the start card.',one('TUTORIALS',[['settu1','ON',save.tut===1],['settu0','OFF',save.tut!==1]])),
-    factAny()?row('FACTS','One true thing about the game, on its card.',sw('setfact','FACTS',save.facts===1)):''];
+  sec('SOUND',row('SOUND','',sw('setsnd','SOUND',save.sound)),row('MUSIC',home?'':'It plays when you go back to your round.',sw('setmus','MUSIC',save.music)),home?to('setsong','SONG',(save.nsong?'<em>NEW SONG.</em> ':'')+esc(songPick()?curTrack().name:'MATCH THEME')):'',
+    row('SOUND LATE','Does the beat sound late? Tap until it matches.',btn('setlate',late,false,`aria-label="SOUND LATE, now ${late}"`)));
+  sec('SEEING',row('TEXT SIZE','For cards, rules and messages.',one('TEXT SIZE',TXS.map(v=>['settx'+v,v+'%',txOf()===v]))),row('THEME','Changes the colors of the arcade.',btn('setthm',th,false,`aria-label="THEME, now ${th}"`)),
+    row('LESS MOTION','Less movement on the screen. The games play the same.'+(home?'':' Some of it starts with your next round.'),one('LESS MOTION',[['setless0','SAME AS MY DEVICE',save.less!==1],['setless1','ON',save.less===1]])),
+    row('WARNING CARD','AMINAL HUNGY has fast, flashing pictures. This card tells you first.'+(hgSeen()?'':' You can skip it after you have seen it once.'),hgSeen()?one('WARNING CARD',[['sethg0','SHOW',!hgQuiet()],['sethg1','SKIP',hgQuiet()]]):''),q?row(esc(q.h.calm),'For a calmer holiday',sw('setcalm',esc(q.h.calm),holCalm())):'');
+  const play=[fsTouch()?row('FINGER SLIDER','Steer by sliding a knob. '+[...Object.keys(FSG),'tabletennis'].length+' games have it.'+(odd.length?' <em>Not the same in '+odd.join(', ')+'.</em>':'')+(home?'':' It starts with your next round.'),one('FINGER SLIDER',[['setfs0','OFF',!save.fs],['setfs1','ON',save.fs]])):'',
+    WORLD.on?row('WORLD SCORES','ASK ME: your score goes to the world board only when you tap SEND. NEVER SEND: it stays on this device.'+(wMute()?(nw?' <em>'+(nw===1?'1 score still waits.':nw+' scores still wait.')+' You find '+(nw===1?'it':'them')+' in HI-SCORES.</em>':''):nh?' <em>'+(nh===1?'1 score waits':nh+' scores wait')+' for SEND NOW in HI-SCORES.</em>':''),one('WORLD SCORES',[['setwo0','ASK ME',!wMute()],['setwo1','NEVER SEND',wMute()]])):'',
+    row('ACTION BUTTONS','Buttons that say what they do, like JUMP and GO. '+ABN().length+' games have them. FIRST PLAYS: they go away once you know the game.'+(abOdd().length?' <em>Not the same in '+abOdd().join(', ')+'.</em>':'')+(home?'':' It starts with your next round.'),one('ACTION BUTTONS',[['setab0','OFF',save.ab===0],['setabf','FIRST PLAYS',save.ab==null],['setab1','ALWAYS',save.ab===1]])),
+    row('BUTTON SIDE','Which side the button is on when you hold your device sideways.',one('BUTTON SIDE',[['setabL','LEFT',save.abl===1],['setabR','RIGHT',save.abl!==1]])),
+    row('TUTORIALS','ON: Aminal shows you how, the first time you play. Look for LEARN IT on the start card. '+Object.keys(LIG).length+' games have it so far.',one('TUTORIALS',[['settu1','ON',save.tut===1],['settu0','OFF',save.tut!==1]])),
+    factAny()?row('FACTS','Shows a true fact about the game on its start card.',sw('setfact','FACTS',save.facts===1)):''];
   if(play.some(x=>x))sec('PLAYING',...play);
-  if(home)sec('YOUR STUFF',abcRow(),to('setbk','BACKUP CODE','Keep a copy of your game'),to('setpr','PRIVACY',''),to('setso','START OVER','It asks you first'));
+  if(home)sec('YOUR STUFF',abcRow(),to('setbk','BACKUP CODE','A code that brings your game back.'),to('setpr','PRIVACY','What gets saved, and where.'),to('setso','START OVER','Starts a new game. It asks you first.'));
   return L.join('')}
 function setDraw(){const b=$('setb'),a=document.activeElement,f=a&&a.id,y=$('sets').scrollTop;b.innerHTML=setRows();
   const did=g=>()=>{g();$('setsay').textContent=store()===false?'THIS DEVICE COULD NOT SAVE THAT.':'';setDraw()},go=g=>()=>{setShut(1);homeAt=performance.now();g()};
