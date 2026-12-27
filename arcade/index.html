@@ -1989,6 +1989,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'11.7.2',date:'DEC 27, 2026',lead:'SMALL REPAIRS',
+   fixed:[
+    ["HOLIDAYS START ON TIME","If you left a game open overnight, a holiday could be missing, or stay a day too long. Now every new round looks at the date first, because nobody should miss a party.",""],
+    ["ONE DAY FOR THE DAILY CHALLENGE","A DAILY CHALLENGE that went past midnight could land on the wrong board. Now it keeps the day you began, because that is the one you played.","daily"],
+    ["TODAY'S GOALS COUNT FROM ROUND ONE","If you left a game open overnight, your first round of the new day did not count for all goals. Now it does, because you played it.",""],
+    ["PARTY AMINAL: TWO TO START","At PARTY AMINAL a second snack now waits on the ground near the start of each run, because everybody should be able to get 2 in a row.","hungy"]]},
  {v:'11.7.1',date:'DEC 27, 2026',lead:'SMALL REPAIRS',
    fixed:[
     ["HUNGY PAW: YOUR ROUND WAITS","If it was your first game and you left before a grab, SWAP GAMES dropped the round without asking. Now the arcade asks first and keeps it, because it told you the round is saved.","hungypaw"],
@@ -3585,11 +3591,11 @@ function holAll(d){d=d||new Date();const Y=d.getFullYear(),M=d.getMonth()+1,D=d.
   HOLIDAYS.forEach(h=>{let best=null;for(let y=Y-1;y<=Y+1;y++){const p=holSpan(h,y);if(!p||n<p.a||n>p.b)continue;const real=n>=p.r&&n<=p.s;if(!best||(real&&!best.real))best={h,y,day:n-p.a,real,n}}if(best){best.rest=is(h.rest);best.plain=is(h.quiet);best.quiet=best.rest||best.plain;l.push(best)}});return l.sort((a,b)=>b.real-a.real)}
 /* the days of holiday id that are on now, or null: {h, y, day, real, n, quiet = no jokes today, rest = no jokes and no ride today} */
 const holW=id=>HOLS.find(w=>w.h.id===id)||null;
-/* the one switch. Called when the menu comes back (before it shows), at the start (2) and when the page is looked at again (1, only if the menu is on). Once a minute (3) it looks if the day has changed while the front page stayed open. A run always ends with the holiday it began with */
+/* the one switch. Called when the menu comes back (before it shows), at the start (2) and when the page is looked at again (1, only if the menu is on). Once a minute (3) it looks if the day has changed while the front page stayed open, and so does every new round (4). A run always ends with the holiday it began with */
 function holSync(how){
   if((how===1||how===3)&&!$('menu').classList.contains('on'))return;
   const l=holAll(),s=l.map(w=>w.h.id+' '+w.y+' '+w.day).join('|'),nw=s!==holSig;
-  if(how===3&&!nw)return;
+  if(how>2&&!nw)return;
   /* the days have changed: first what was reached on the old ones, then the new ones */
   if(nw){if(HOLS.length)holCheck();holSig=s;HOLS=l;holHush();holShow(l[0]||null)}
   /* the device closed the page in a run on the last night: the same when it is opened again within a week */
@@ -5974,7 +5980,8 @@ function wView(m){
 }
 
 /* high-score tables: top 5 per game, three characters each */
-const hk=m=>m.daily?'daily:'+today():m.id;
+let dDay='';/* 11.7.2: the day the daily challenge on the screen began, '' when none is */
+const hk=m=>m.daily?'daily:'+(dDay||today()):m.id;
 function table(m){
   const k=hk(m);
   if(!Array.isArray(save.hi[k])){if(m.daily)return [];const b=m.daily||m.run?null:save.best[m.id];save.hi[k]=b!=null?[{n:'YOU',s:b}]:[]}
@@ -5983,7 +5990,7 @@ function table(m){
 const better=(m,a,b)=>m.low?a<b:a>b;
 function qualifies(m,s){if(!m.low&&s<=0)return false;const t=table(m);return t.length<5||better(m,s,t[t.length-1].s)}
 function insert(m,name,s){
-  const t=table(m);const e={n:name,s,d:today()};t.push(e);if(m.daily)keepBoard(hk(m),t);
+  const t=table(m);const e={n:name,s,d:m.daily&&dDay||today()};t.push(e);if(m.daily)keepBoard(hk(m),t);
   t.sort((a,b)=>m.low?a.s-b.s:b.s-a.s);t.length=Math.min(t.length,5);
   return t.indexOf(e);
 }
@@ -6889,7 +6896,7 @@ const G={live:false};
 let raf=0,timers=[],keyHandler=null,arc=null;
 function clearStage(){if(G.off)G.off();plStop();plWait=plAuto=false;duOff();lkHold=false;MX.off();if(mus.hold){mus.hold=false;musicStart()}if(PAUSED){pausedTotal+=performance.now()-pausedAt;PAUSED=false;fxOn=false;parts=[];pops=[];fxx.clearRect(0,0,fxc.width,fxc.height);musicStart()}held=[];cancelAnimationFrame(raf);timers.forEach(h=>{clearInterval(h);clearTimeout(h)});timers=[];G.live=false;
   cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;abGone();liDrop();document.querySelectorAll('.stagebar').forEach(b=>b.remove());$('grid').innerHTML='';$('grid').onpointerdown=null;$('grid').onclick=null;$('grid').removeAttribute('style');cx.clearRect(0,0,W,H);$('bar').style.visibility='hidden';const cm=$('cmb');if(cm)cm.classList.remove('on');$('stage').classList.remove('hot3','hot4','hot5');hgOn=hgS=hgC=0;hgX=null;$('play').classList.remove('hgrun')}
-function stopAll(){hgWarnOff();if(idleS)idleBack();if(curId&&playStart){const d=(now()-playStart)/1000;ST.time+=d;gstat(curId).time+=d;store()}curId=null;playStart=0;clearStage();keyHandler=null;arc=null;rnd=Math.random;$('card').hidden=true;tcSay('');hush()}
+function stopAll(){hgWarnOff();if(idleS)idleBack();if(curId&&playStart){const d=(now()-playStart)/1000;ST.time+=d;gstat(curId).time+=d;store()}curId=null;playStart=0;clearStage();keyHandler=null;arc=null;dDay='';rnd=Math.random;$('card').hidden=true;tcSay('');hush()}
 document.addEventListener('keydown',e=>{if(!PAUSED)toKey(e)});
 
 function hud(l1,v1,l2,v2){$('hl1').textContent=l1;$('hv1').innerHTML=v1;$('hl2').textContent=l2;$('hv2').textContent=v2;$('hgb').hidden=true}
@@ -7054,10 +7061,12 @@ function verNote(m){const f=save.verMsg&&save.verMsg[m.id];if(f){delete save.ver
 /* 11.5: a round that nobody touched pays nothing. idleS holds how the counters stood when the round began, until the first touch, mouse move or key in the round. Then it is null, and the round is like any other.
    Still set at the end: the counters go back (a run without a player may have met guests or picked up snacks), and a kind card says how to play. Nothing about it is saved. Choices made in PAUSE stay */
 let LI=null,liStop=0,liJust='';let idleS=null;const idleK=['stats','tix','life','lvPaid','xp','own','kinds','trophy','badges','goals','hol'];
-let idleT=0;function idleArm(){idleT=performance.now();idleS=JSON.stringify(idleK.map(k=>save[k]??null))}
+let idleT=0;function idleArm(){roundDay();idleT=performance.now();idleS=JSON.stringify(idleK.map(k=>save[k]??null))}
 function idleBack(){const v=JSON.parse(idleS),h=save.hol&&save.hol.calm,dj=ST.dj;idleS=null;
   idleK.forEach((k,i)=>{if(k==='stats')replaceFields(ST,v[i]);else if(v[i]===null)delete save[k];else save[k]=v[i]});
   if(dj)ST.dj=dj;if(h!==undefined)holObj().calm=h;LTIX=save.tix|0}
+/* 11.7.2: a page can stay open over midnight. Each new round, RUN AGAIN too, looks at the day first: the holiday and the day's goals */
+function roundDay(){holSync(4);goalsEnsure()}
 /* The one place that marks a round as played. A real tap or key inside the game comes through idleSaw. A tap or key that the arcade itself hands to a game (the empty space beside the field, an action button, a finger from the 3 2 1) comes through toCv or toKey.
    Never call cv.onpointerdown or keyHandler from anywhere else: such a round would look as if nobody played */
 function idleHit(){idleS=null}
@@ -7075,7 +7084,7 @@ function idleCard(m,again){const c=$('card'),h=!!m.hungy;c.hidden=false;c.classL
 function finish(m,score,label){
   if(FROZEN||genMoved()||pageBehind())return;
   if(idleS){idleBack();clearStage();rnd=Math.random;$('pause').hidden=true;if(playStart){const d=(now()-playStart)/1000;gstat(m.id).time+=d;ST.time+=d;playStart=0}store();return idleCard(m,()=>open(m.id))}
-  batching=true;try{
+  batching=true;try{goalsEnsure();
   clearStage();rnd=Math.random;$('pause').hidden=true;
   const gs=gstat(m.id);gs.plays++;if(playStart){const d=(now()-playStart)/1000;gs.time+=d;ST.time+=d;playStart=0}
   if(m.daily){ST.daily++;const t=table(m);if(t.length)keepBoard(hk(m),t)}
@@ -7174,7 +7183,7 @@ const SPEC={
   slide:n=>({goal:1,shuffle:Math.min(14,10+n*2),secs:Math.max(16,28-n*.6),txt:()=>'SLIDE THE TILES INTO ORDER'}),
   lander:n=>({goal:1+Math.floor(n/5),secs:Math.max(12,16-n*.2),txt:g=>`LAND SOFTLY ${g} TIME${g>1?'S':''}`})};
 function startRun(m){
-  const seed=hashStr('fidget'+today());
+  const day=today(),seed=hashStr('fidget'+day);dDay=m.daily?day:'';
   arc={m,level:1,lives:3,score:0,stage:0,queue:[],last:'',seed,pick:m.daily?mulberry(seed):Math.random};
   nextLevel();
 }
@@ -7196,7 +7205,7 @@ function interstitial(){
   const sp=stageSpec(),gm=MID(sp.id),c=$('card');c.hidden=false;
   $('title').textContent=arc.m.name;runHud(sp);
   c.classList.remove('init');
-  c.innerHTML=`${arc.m.daily?`<p>DAILY ${esc(today())}</p>`:''}<h2>${sp.boss?'BOSS ROUND':'LEVEL '+arc.level}</h2><div class="rns">${sp.boss?bossCard():''}
+  c.innerHTML=`${arc.m.daily?`<p>DAILY ${esc(dDay||today())}</p>`:''}<h2>${sp.boss?'BOSS ROUND':'LEVEL '+arc.level}</h2><div class="rns">${sp.boss?bossCard():''}
    ${sp.boss?`<div class="note">PART ${arc.stage+1} OF 2</div>`:''}
    <div>${hearts(arc.lives)}</div><p>SCORE ${arc.score}</p></div>
    <h2 style="color:var(--ink)">${gm.name}</h2><p>${esc(sp.txt(sp.goal))} IN ${sp.secs} SECONDS</p>${arc.level===1&&arc.stage===0?rulesHTML(arc.m.id):''}
@@ -10521,6 +10530,8 @@ function hungy(o){
     begun=true;const gy=GY(),ax=AX();ST.h3n=(ST.h3n|0)+1;showT=ST.h3n<=3&&!just;
     for(let i=0;i<4;i++)pick.push({k:'tix',x:ax+150+i*32,y:gy-26});
     pick.push({k:SNACKS[Math.floor(rnd()*SNACKS.length)],x:ax+310,y:gy-28,sz:1});
+    /* 11.7.2: PARTY AMINAL asks for 2 in a row. A second one on the ground, before the first obstacle, so everybody can do it */
+    if(o.hol&&o.hol.id==='newyear')pick.push({k:'donut',x:ax+620,y:gy-28,sz:1});
     guestStart(guestNext(true),Math.max(W+60,ax+400));gT=9.5+rnd()*2;
     const base=Math.max(115,(gu.ex-ax)/10+22),low=shuffle(['cone','log','bricks']);
     script=[{at:base,k:low[0],t:'JUMP!',s:'TAP ANYWHERE TO JUMP'},{at:base+38,k:low[1],treat:1},{at:base+76,k:low[2]},{at:base+124,k:'tall',t:'DOUBLE JUMP!',s:'TAP AGAIN IN THE AIR'}];
@@ -11184,7 +11195,7 @@ function startHungy(m){
         $('hgb').hidden=$('pause').hidden=true;if(FROZEN||genMoved()||pageBehind())return;
         if(idleS){idleBack();if(playStart){const d=(now()-playStart)/1000;gstat('hungy').time+=d;ST.time+=d;playStart=now()}store();clearStage();return idleCard(m,()=>{c.hidden=true;go()})}
         const bonus=Math.floor(r.dist/25),earn=r.tix+bonus;
-        const prevBest=ST.hungyBest|0;batching=true;try{save.tix+=earn;
+        const prevBest=ST.hungyBest|0;batching=true;try{goalsEnsure();save.tix+=earn;
         ST.hungyBest=Math.max(prevBest,r.dist);ST.hungyTix=(ST.hungyTix|0)+earn;ST.hungyRuns=(ST.hungyRuns|0)+1;ST.snacks=(ST.snacks|0)+(r.snacks|0);ST.hBest=Math.max(ST.hBest|0,r.secs|0);ST.hBestSnacks=Math.max(ST.hBestSnacks|0,r.snacks|0);
         const gs=gstat('hungy');gs.plays++;if(playStart){const d=(now()-playStart)/1000;gs.time+=d;ST.time+=d;playStart=now()}
         polish('hungy',r.secs|0);markPlayed();goalPlay('hungy');store();clearStage();keyHandler=null;trAfter()}finally{batching=false;flushGame()}
@@ -13768,7 +13779,7 @@ function tableTennisRoundOver(result,showCard){
   /* QUIT. Out in the middle: a new best stays, but it is no round. Out from the card between games: the same as STOP, only without an end card */
   batching=true;try{
     if(score>0&&(!table(kind).length||score>table(kind)[0].s)){insert(kind,abcNow()||'YOU',score);save.best[kind.id]=Math.max(save.best[kind.id]|0,score)}
-    if(result.over!=='left'){gstat(kind.id).plays++;polish(kind.id,score);markPlayed();goalPlay(kind.id);save.tix+=tableTennisTickets(score);store();trAfter()}
+    if(result.over!=='left'){goalsEnsure();gstat(kind.id).plays++;polish(kind.id,score);markPlayed();goalPlay(kind.id);save.tix+=tableTennisTickets(score);store();trAfter()}
     store()}finally{batching=false;flushGame()}}
 
 const tableTennisKeyNames={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',' ':'space',Enter:'enter'};
@@ -14087,7 +14098,7 @@ const giftP=k=>`<p class="hp-gift">${pic(k)}<span><b>${LS.gift}</b><br>${nameOf(
 function begin(o){
 const learn=!!(o&&o.learn),el=(t,p,c)=>{const e=document.createElement(t);if(c)e.className=c;p.appendChild(e);return e};let R=null;
 if(!learn){
-if(!fresh())return;if(newer())return soReload();clearStage();
+if(!fresh())return;if(newer())return soReload();clearStage();roundDay();
 R=C.load(bk(),today()).round;
 if(!R){const l=book().last;R=C.start(Math.random,Array.isArray(l)&&l.length===5?l:null);const p=C.put(bk(),R);if(p.stale)return open(ID);keep(p.A);store()}}
 fit();fxNew(ID);$('card').hidden=true;
