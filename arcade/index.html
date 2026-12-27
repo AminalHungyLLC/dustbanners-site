@@ -138,6 +138,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 /* no ring until a key is used: see nokey. The marks .now, .flash and .breathe are no focus rings and stay, and so does the ring of the warning card */
 html.nokey.nokey button:focus-visible:not(.now,.flash,.breathe){outline:none}
+html.nor #card button:focus-visible{outline:none}
+.khint{margin:0;width:100%;text-align:center;color:var(--ink);font:700 calc(14px*var(--tz,1))/1.35 Nunito,system-ui,sans-serif}
 #app{max-width:560px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;min-height:60px}
 header h1{flex:1;margin:0;font:15px/1.3 var(--px);text-align:center;color:var(--gold);text-shadow:2px 2px 0 #7a3a10}
@@ -1987,6 +1989,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'11.7.1',date:'DEC 27, 2026',lead:'SMALL REPAIRS',
+   fixed:[
+    ["HUNGY PAW: YOUR ROUND WAITS","If it was your first game and you left before a grab, SWAP GAMES dropped the round without asking. Now the arcade asks first and keeps it, because it told you the round is saved.","hungypaw"],
+    ["KEYS DO WHAT THEY SHOW","The first Enter could open a game you did not pick. Now it only shows which button you are on, because a key should never surprise you. Open a game with a key, and Enter plays. It plays again, too.",""],
+    ["NO PAUSE CARD LEFT BEHIND","If you hit PAUSE just when LEARN IT ended in LANE DODGE, HILL HOPPER or MAZE DASH, the pause card stayed over the game. Now it goes away, because the game has begun.",""]]},
  {v:'11.7',date:'DEC 26, 2026',lead:'HUNGY PAW IS OPEN',
    add:[
     ["HUNGY PAW","A claw machine! The paw swings. Slide it, watch it and tap GRAB. What is lit always comes along, and a full paw glows gold on its way to the funnel.","hungypaw"],
@@ -2489,6 +2496,14 @@ const VERSIONS=[
    'Saved best scores and a daily streak',
    'Sound starts off, with a switch at the top']}];
 const VERSION=VERSIONS[0].v;
+/* KNOWN ISSUES of this version, in What's New. The only place for them: take a line out when it is fixed. With no line the fold is gone. [headline, text, 1 = only where the WORLD BOARD is] */
+const KNOWN=[
+ ['TEXT SIZE','Cards, rules, messages and SETTINGS get bigger. The home page, the other pages and the words inside most games do not yet.'],
+ ['HIGH CONTRAST','With a keyboard it can be hard to see which button you are on.'],
+ ['SWITCHES','If your switches only press Space and Enter, you can start a game but not go home yet. On a card, a switch for Esc takes you home.'],
+ ['BEATS AND DOTS','If all you have is a SURPRISE ME beat in BEAT MAKER or + 32 in RIPPLES, START OVER or BRING THIS GAME BACK may not keep it. Copy a backup code first.'],
+ ['LESS MOTION','In HUNGY PAW the toes can twitch once when you tap GRAB right after you move the paw.'],
+ ['WORLD BOARD','If two scores come in at the same moment, one can get lost there. Yours stays on your device.',1]];
 
 /* game clock that stops while paused */
 let PAUSED=false,pausedAt=0,pausedTotal=0,held=[],FZ=0;
@@ -6073,7 +6088,8 @@ function newsHTML(){
   const old=VERSIONS.slice(1),G=[];old.forEach((r,i)=>{const k=parseInt(r.v,10);let g=G.find(x=>x.k===k);if(!g)G.push(g={k,l:[]});g.l.push([r,i])});
   const one=r=>{const p=NWK.map(k=>r[k[0]]&&r[k[0]][0]).find(Boolean),t=r.lead||(r.items&&r.items[0])||(p&&p[0])||'';return t.length>70?t.slice(0,71).replace(/[\s,.:;]*\s\S*$/,''):t};
   const ov=G.map(g=>fold('vb-g'+g.k,'V'+g.k,(n=>n+(n===1?' VERSION':' VERSIONS'))(g.l.length),g.l.map(([r,i])=>fold('vb-'+i,'V'+r.v,one(r),body(r,5),4,'vbox vin'+(r.big?' nwbig':''),r.date)).join(''),3,'vin')).join('');
-  return cur+gv+(old.length?fold('vb-old','OLDER VERSIONS',old.length+' versions, from V'+old[0].v+' back to V'+old[old.length-1].v,ov,2,'board vbox'):'');
+  const kn=KNOWN.filter(x=>!x[2]||WORLD.on),kf=kn.length?fold('vb-known','KNOWN ISSUES',kn.length+(kn.length===1?' thing that does':' things that do')+' not work right yet',`<ul>${kn.map(x=>`<li class="nwp"><div><b>${esc(x[0])}</b> <span>${esc(x[1])}</span></div></li>`).join('')}</ul>`,2,'board vbox'):'';
+  return cur+kf+gv+(old.length?fold('vb-old','OLDER VERSIONS',old.length+' versions, from V'+old[0].v+' back to V'+old[old.length-1].v,ov,2,'board vbox'):'');
 }
 /* a tap opens or shuts, and the line you tapped stays where it is on the screen */
 document.getElementById('news').addEventListener('click',e=>{const q=e.target.closest('[data-play]');if(q){open(q.dataset.play);return}
@@ -6296,6 +6312,29 @@ function hdTix(){const e=$('hdtix');if(e&&!e.hidden){e.innerHTML=TIX+'<span>'+sa
 var homeAt=-1e9;
 /* a finger that went down while the load screen was up, or before it came, is not a tap: the click it sends when it lifts goes nowhere. bootUp 1 = the load screen is gone and no finger went down since. One click at most, so nobody is ever locked out */
 /* the page puts the focus on START, GO and so on by itself. nokey = nobody has used a key since the page opened or since the last tap or click, so those buttons show no ring. Key up counts too: a Tab that comes in from the browser's own bar has only that. In a box to type in, only Tab and the arrows count, because the keys on a touch screen are no keyboard */
+/* 11.7.1: a key never presses a button that nothing marks. While no ring shows, the first Enter, Space or Tab only brings the ring (and the button into view); the next press works. A key that is held stays that one press.
+   The focus is set again, so a screen reader says the button once more. Not for the buttons on the field of a running round, and not on the warning card, which always marks its buttons */
+{const c=document.documentElement.classList;let ringK='';
+window.addEventListener('keydown',e=>{const t=e.target,k=e.key;if(e.repeat){if(k===ringK&&k!=='Tab')e.preventDefault();return}ringK='';
+  if(!c.contains('nokey')||(k!=='Enter'&&k!==' '&&k!=='Tab')||e.ctrlKey||e.metaKey||e.altKey||!t||t.tagName!=='BUTTON'||t.closest('#hgwarn')||(G.live&&!PAUSED&&t.closest('#stage')&&!t.closest('[role=dialog]')))return;
+  ringK=k;e.preventDefault();t.blur();t.focus()},true);
+window.addEventListener('keyup',e=>{if(e.key===ringK){ringK='';e.preventDefault()}},true)}
+/* a card that comes up after a round (NEW HIGH SCORE, the end card, GO between two stages): a player who uses keys gets the focus and the ring on its big button. For taps and clicks nothing changes.
+   For EN ms, and for as long as a key from before is held, no Enter or Space presses a button on that card. Typed letters and Enter on NEW HIGH SCORE work as before.
+   enP = Space or Enter was used in the round. Then a player may still be tapping it, so the ring stays hidden (nor), and the first press after the wait only shows it. The next one presses. Not for GO between two stages */
+const EN=800,keyOn=()=>!document.documentElement.classList.contains('nokey');let enAt=-1e9,enK=null,enP=0,enF=0;
+const enR=v=>{enF=v;document.documentElement.classList.toggle('nor',!!v)};
+window.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' '){if(!/^Arrow/.test(e.key))enR(0)}else if(!e.repeat){enK=performance.now();if(G.live&&!PAUSED)enP=1}},true);
+window.addEventListener('keyup',()=>setTimeout(()=>{enK=null},0),true);window.addEventListener('pointerdown',()=>{enK=null;enR(0)},true);window.addEventListener('blur',e=>{if(e.target===window)enK=null},true);
+$('card').addEventListener('click',e=>{const w=performance.now()-enAt<EN||enK!==null&&enK<enAt+EN;if(!e.detail&&(w||enF&&enK!==null)){e.stopImmediatePropagation();e.preventDefault();if(!w){enR(0);const b=document.activeElement;b.blur();b.focus()}}else{enR(0);enP=0}},true);
+function endGo(id,say){const f=enP&&id!=='gobtn';enP=0;enR(0);if(!keyOn()||FROZEN)return;enAt=performance.now();const b=$(id),c=$('card');if(!b||!$('tmodal').hidden||$('sets')||$('sover'))return;
+  if(say)keySay(b,b.parentNode,say);enR(f);b.focus({preventScroll:true});const d=b.getBoundingClientRect().bottom+8-c.getBoundingClientRect().bottom;if(d>0)c.scrollTop+=d}
+/* one line that tells the keys, on the screen and with the button for a screen reader. Only for a player who uses keys */
+function keySay(b,box,say){const p=document.createElement('p');p.id='khint';p.className='khint';p.textContent='KEYS: Enter '+say+'. Tab shows more buttons. Esc goes home.';box.appendChild(p);b.setAttribute('aria-describedby','khint')}
+/* a toy has no card */
+function toyKeys(){if(!keyOn())return;const t='Esc goes home.',l=document.createElement('div');toast(t.toUpperCase(),2500);l.className='stagebar tylive';l.setAttribute('role','status');$('stage').appendChild(l);setTimeout(()=>{l.textContent=t},60)}
+/* a start card that was opened with a key has the focus on PLAY, not on the arrow home. After a tap or a click all stays as it was */
+function keyGo(){const g=$('gobtn'),a=document.activeElement;if(g&&!document.documentElement.classList.contains('nokey')&&(!a||a===document.body||a===$('back'))){keySay(g,$('scw')||g.parentNode,'plays');g.focus({preventScroll:true})}}
 {const c=document.documentElement.classList,key=e=>{const t=e.target,w=t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'&&!/^(range|checkbox|radio)$/.test(t.type));if(!w||/^(Tab|Arrow)/.test(e.key))c.remove('nokey')};c.add('nokey');window.addEventListener('keydown',key,true);window.addEventListener('keyup',key,true);window.addEventListener('pointerdown',()=>c.add('nokey'),true)}
 var bootUp=0;window.addEventListener('pointerdown',()=>{bootUp=0},true);
 window.addEventListener('click',e=>{if(bootUp&&e.detail){bootUp=0;e.stopImmediatePropagation();e.preventDefault()}},true);
@@ -6944,7 +6983,7 @@ function open(id){csPeek=csOf(id);if(/^tabletennis./.test(id)){tableTennisChoose
   if(m.run)return requestAnimationFrame(()=>{fit();startRun(m)});
   requestAnimationFrame(()=>{
     fit();
-    if(m.noscore){tcSay(id,$('stage'));hud(m.hud||'WAVES','0','',' ');G.live=true;GAMES[id]({});return}
+    if(m.noscore){tcSay(id,$('stage'));hud(m.hud||'WAVES','0','',' ');G.live=true;GAMES[id]({});toyKeys();return}
     if(id==='tabletennis'){hud('','','','');startCard(m,()=>tableTennisStartRound());return}
     if(id==='hungypaw'){hungyPaw.opening();hud('SCORE','0','HI',topScore(m));startCard(m,()=>hungyPaw.begin());return}
     hud(m.hud,m.low?'<span style="font-size:12px">AT THE END</span>':'0','HI',topScore(m));
@@ -7032,7 +7071,7 @@ function idleSaw(e){if(!idleS||!G.live)return;const at=s=>e.target&&e.target.clo
 function idleCard(m,again){const c=$('card'),h=!!m.hungy;c.hidden=false;c.classList.remove('init');keyHandler=null;
   c.innerHTML=`<svg class="mini" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG('')}</svg><h2>${h?'TAP TO JUMP!':'YOUR TURN!'}</h2><p role="status">${h?'Aminal ran alone this time. Try again?':'Nobody played this round. Try again?'}</p><p>Play along and you get tickets.</p>
    <div class="btns"><button class="go" id="again">${h?'RUN AGAIN':'PLAY AGAIN'}</button><button class="alt" id="other">${h?'MENU':'OTHER GAMES'}</button></div>`;
-  $('again').addEventListener('click',again);$('other').addEventListener('click',()=>{stopAll();show('menu')});blip(520,.15,'triangle')}
+  $('again').addEventListener('click',again);$('other').addEventListener('click',()=>{stopAll();show('menu')});blip(520,.15,'triangle');endGo('again','goes on')}
 function finish(m,score,label){
   if(FROZEN||genMoved()||pageBehind())return;
   if(idleS){idleBack();clearStage();rnd=Math.random;$('pause').hidden=true;if(playStart){const d=(now()-playStart)/1000;gstat(m.id).time+=d;ST.time+=d;playStart=0}store();return idleCard(m,()=>open(m.id))}
@@ -7062,7 +7101,7 @@ function results(m,score,label,hl){
   keyHandler=null;
   if(hl===0){jingle()}else blip(520,.15,'triangle');
   if(rec){const q=$('nrl');if(q)setTimeout(()=>q.classList.remove('on'),1600);setTimeout(()=>bigCheer('NEW RECORD!'),120)}
-  holCard('end',m,c)
+  holCard('end',m,c);endGo('again','goes on')
 }
 const CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 /* a card that has just come up: a second tap was not meant for it. Taps in its first 0.4 s do nothing, and neither does a key that is still held from before. A new key press counts at once, and so does a click without a finger */
@@ -7082,7 +7121,7 @@ function initials(m,score,label){$('card').classList.add('init');upNew();
   c.innerHTML=`<p>${esc(label)}</p><h2>NEW HIGH SCORE</h2><div class="score">${esc(fmt(m,score))}</div><div class="note" role="status">RANK ${rank+1}. TYPE 3 LETTERS, THEN PRESS ENTER</div>
    <div class="slots" id="slots"></div>
    <div class="keys" id="keys">${CHARS.split('').map(ch=>`<button class="key" data-k="${ch}">${ch}</button>`).join('')}
-   <button class="key wide" data-k="DEL">DEL</button><button class="key wide ok" data-k="OK">ENTER</button></div>`;
+   <button class="key wide" data-k="DEL">DEL</button><button class="key wide ok" id="kok" data-k="OK">ENTER</button></div>`;
   const draw=()=>{$('slots').innerHTML=[0,1,2].map(i=>`<div class="slot ${i===name.length?'cur':''}">${esc(name[i]||'_')}</div>`).join('')};
   const press=k=>{
     if(kept&&k.length===1)name=[];kept=false;
@@ -7096,7 +7135,7 @@ function initials(m,score,label){$('card').classList.add('init');upNew();
   };
   $('keys').addEventListener('click',e=>{if(upEarly(e))return;const b=e.target.closest('.key');if(b)press(b.dataset.k)});
   keyHandler=e=>{if(upEarly(e))return;const k=e.key.toUpperCase();if(k.length===1&&CHARS.includes(k))press(k);else if(e.key==='Backspace')press('DEL');else if(e.key==='Enter')press('OK')};
-  draw();jingle();
+  draw();jingle();endGo('kok')
 }
 
 /* ---------- arcade run and daily challenge ---------- */
@@ -7153,7 +7192,7 @@ function stageSpec(){
 }
 function runHud(sp,count=0){hud('LV '+arc.level+(sp.boss?' BOSS':''),hearts(arc.lives),'GOAL',`${count}/${sp.goal}`)}
 function interstitial(){
-  clearStage();$('pause').hidden=true;
+  clearStage();keyHandler=null;$('pause').hidden=true;
   const sp=stageSpec(),gm=MID(sp.id),c=$('card');c.hidden=false;
   $('title').textContent=arc.m.name;runHud(sp);
   c.classList.remove('init');
@@ -7169,6 +7208,7 @@ function interstitial(){
       onTick:st=>{$('hv2').textContent=`${Math.min(st.count,sp.goal)}/${sp.goal}`},
       onEnd:(st,cleared,left)=>stageEnd(sp,cleared,left)});
   });
+  arc.level===1&&!arc.stage?keyGo():endGo('gobtn');
 }
 function stageEnd(sp,cleared,left){
   $('pause').hidden=true;
@@ -11147,7 +11187,7 @@ function startHungy(m){
         const prevBest=ST.hungyBest|0;batching=true;try{save.tix+=earn;
         ST.hungyBest=Math.max(prevBest,r.dist);ST.hungyTix=(ST.hungyTix|0)+earn;ST.hungyRuns=(ST.hungyRuns|0)+1;ST.snacks=(ST.snacks|0)+(r.snacks|0);ST.hBest=Math.max(ST.hBest|0,r.secs|0);ST.hBestSnacks=Math.max(ST.hBestSnacks|0,r.snacks|0);
         const gs=gstat('hungy');gs.plays++;if(playStart){const d=(now()-playStart)/1000;gs.time+=d;ST.time+=d;playStart=now()}
-        polish('hungy',r.secs|0);markPlayed();goalPlay('hungy');store();clearStage();trAfter()}finally{batching=false;flushGame()}
+        polish('hungy',r.secs|0);markPlayed();goalPlay('hungy');store();clearStage();keyHandler=null;trAfter()}finally{batching=false;flushGame()}
         const best=r.dist>prevBest;
         c.hidden=false;c.classList.remove('init');
         c.innerHTML=`<svg class="mini" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${mascSVG(best?'happy':'')}</svg>
@@ -11160,7 +11200,7 @@ function startHungy(m){
         $('again').addEventListener('click',()=>{c.hidden=true;go()});
         $('other').addEventListener('click',()=>{stopAll();show('menu')});
         if(best&&r.dist>50)setTimeout(()=>bigCheer('BEST RUN!'),120);else jingle();
-        checkBadges();
+        checkBadges();endGo('again','goes on');
       }});
   };
   hud('METERS','0','TICKETS','0');
@@ -13929,7 +13969,7 @@ const bk=()=>{const a=save.paw;return isMap(a)&&typeof a.round==='string'?{...a,
 const owned=()=>C.PRIZES.filter(w=>C.owned(bk()).includes(w)||save.own[keyOf(w)]);
 const peek=()=>{try{return JSON.parse(book().round)}catch(e){return null}};
 const newer=()=>{const r=peek(),m=r&&/^paw(\d+)/.exec(r.v);return !!m&&+m[1]>parseInt(C.V.slice(3))};
-const kept=()=>{const r=peek();return seen()>0||!!r&&r.grabs>0},waits=()=>{if(newer())return null;const r=peek();return r&&r.grabs>0&&C.load(bk(),today()).round||null};
+const kept=()=>{const r=peek();return seen()>0||!!r&&typeof r==='object'},waits=()=>{if(newer())return null;const r=peek();return r&&r.grabs>0&&C.load(bk(),today()).round||null};
 const fresh=()=>!(FROZEN||genMoved()||pageBehind());
 let openSay='',last=null,oldLook=null;
 function opening(){
@@ -14176,7 +14216,7 @@ const nice=()=>{teach.turn=false;teach.watch=true;li('Nice!','Nice!',step);sound
 const start=i=>{
 step=i;const s=LEARN[i],then=()=>later(()=>s.ok?demo():mine(),500);teach.watch=true;teach.turn=false;set();li('Watch!','Watch!',i);
 if(s.help){
-panel(helpers(C.HELP),Object.fromEntries(C.HELP.map(h=>['hph-'+h,()=>{if(!teach.turn)return;teach.turn=false;sound('win');li('Nice!','Nice! Now the game starts.',i);later(()=>timers.push(setTimeout(liEnd,0)),700)}])));
+panel(helpers(C.HELP),Object.fromEntries(C.HELP.map(h=>['hph-'+h,()=>{if(!teach.turn)return;teach.turn=false;sound('win');li('Nice!','Nice! Now the game starts.',i);later(liEnd,700)}])));
 let n=0;const mark=()=>{C.HELP.forEach((h,j)=>{const q=$('hph-'+h);if(q)q.classList.toggle('see',j===n)});if(n++<3)later(mark,450);else mine()};return mark()}
 if(reduceMo())later(()=>{put(s.to);look();then()},600);else{teach.goTo=s.to;teach.then=then}};
 teach={watch:true,turn:false,goTo:null,
@@ -14376,7 +14416,7 @@ function scWayUp(){const s=$('scway');if(!s||!$('sc'))return;const h=scWay(curId
 addEventListener('resize',()=>{scWayUp();setTimeout(scWayUp,350)});
 function startCard(m,go,wait){
   const c=$('card'),g=SCG[m.id]||[m.tip,'B',''],held=m.id==='mash'&&maHeld();c.hidden=false;c.classList.remove('init');
-  c.innerHTML=`<div class="sc" id="sc" data-g="${m.id}"><div class="scw" id="scw"><div class="scp" aria-hidden="true">${m.icon}</div><h2>${m.name}</h2>${verNote(m)}<p class="scl">${esc(g[0])}</p>${scHol(m.id)}${scSaved(m)}<p class="scg"><span id="scway">${scWay(m.id)}</span>${g[2]?`<span>${g[2]==='MUSIC'?musIcon(true):sndIcon(true)}BETTER WITH ${g[2]}</span>`:''}</p>${m.id==='tabletennis'?tableTennisBestLine():scBest(m)}${m.id==='hungy'?`<p class="scwarn">${esc(HGWARN)}</p>`:''}</div>
+  c.innerHTML=`<div class="sc" id="sc" role="group" aria-label="${esc(m.name)}" data-g="${m.id}"><div class="scw" id="scw"><div class="scp" aria-hidden="true">${m.icon}</div><h2>${m.name}</h2>${verNote(m)}<p class="scl">${esc(g[0])}</p>${scHol(m.id)}${scSaved(m)}<p class="scg"><span id="scway">${scWay(m.id)}</span>${g[2]?`<span>${g[2]==='MUSIC'?musIcon(true):sndIcon(true)}BETTER WITH ${g[2]}</span>`:''}</p>${m.id==='tabletennis'?tableTennisBestLine():scBest(m)}${m.id==='hungy'?`<p class="scwarn">${esc(HGWARN)}</p>`:''}</div>
    <div class="scf" id="scf">${scRows(m)}${abCard(m)}<div class="sct"><button type="button" class="sco" id="schow" aria-haspopup="dialog"><span>HOW TO PLAY</span></button></div><div class="btns gobar${LIG[m.id]?' two':''}"><button class="go" id="gobtn">${held?'KEEP GOING':m.id==='hungypaw'&&hungyPaw.waits()?'CARRY ON':'PLAY'}</button>${LIG[m.id]?'<button type="button" class="alt" id="sclearn">LEARN IT</button>':''}</div></div></div>`;
   scAt=performance.now();uiSync();scWayUp();
   scOn('schow',()=>scHow(m));scOn('scteam',()=>scTeam(m));scOn('sctrk',scTrack);
@@ -14389,7 +14429,7 @@ function startCard(m,go,wait){
   scOn('mnew',()=>{const h=maHeld();if(h&&h.g.score)return maCash(h.g);delete save.mashGo;store();start()});
   m.cardExtra&&m.cardExtra($('scf'));
   $('gobtn').addEventListener('click',e=>{if(wait&&wait(e))return;start()});
-  tcSay(m.id,c);holCard('start',m,c)
+  tcSay(m.id,c);holCard('start',m,c);keyGo()
 }
 /* a page over the start card: HOW TO PLAY, YOUR TEAM, PICK A TRACK. DONE, Escape and the back button of the browser close it */
 function scOpen(title,html,wire){scShut(1);const a=document.activeElement,d=document.createElement('div');d.id='scpan';d.className='scpan';d.dataset.from=a&&a.id||'';
@@ -14577,7 +14617,7 @@ function liStart(m,go){const id=m.id,s=JSON.stringify(idleK.map(k=>save[k]??null
   $('lix').addEventListener('click',()=>liEnd());
   GAMES[id]({arcade:false,diff:0,hol:null,learn:1,tick(){},done(){},fail(){},over(){},miss(){},life:()=>false});plDeaf()}
 /* the practice is over, by the last step or by SKIP: straight into the game. Its own first lines and the see-through buttons stay away this time, never two lessons at once */
-function liEnd(){const L=LI;if(!L)return;clearStage();save.lid={...(isMap(save.lid)?save.lid:{}),[L.id]:1};if(abFirst(L.id)){const r=abRec(L.id)||[0,0,0];abRecSet(L.id,[r[0],r[1],1])}store();liJust=L.id;try{L.go()}finally{liJust=''}}
+function liEnd(){const L=LI;if(!L)return;clearStage();$('card').hidden=true;save.lid={...(isMap(save.lid)?save.lid:{}),[L.id]:1};if(abFirst(L.id)){const r=abRec(L.id)||[0,0,0];abRecSet(L.id,[r[0],r[1],1])}store();liJust=L.id;try{L.go()}finally{liJust=''}}
 /* the stage is cleared, for any reason */
 function liDrop(){if(!LI)return;const s=LI.s;LI=null;liStop=0;$('play').classList.remove('lisd');rnd=Math.random;idleS=s;idleBack();store()}
 const liFirst=id=>save.tut===1&&!!LIG[id]&&!(isMap(save.lid)&&save.lid[id]);
