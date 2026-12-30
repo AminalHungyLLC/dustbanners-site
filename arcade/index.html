@@ -1499,6 +1499,19 @@ body:has(#play.on) .tpop.soway{opacity:0}
  #menu>*{grid-column:1/-1}#menu>.hero{grid-column:1;grid-row:1/5;max-width:none;align-self:start}
  #menu>#savehint{grid-column:2;grid-row:1}#menu>#holact{grid-column:2;grid-row:2;margin-top:14px;max-width:none}#menu>.topbar{grid-column:2;grid-row:3;margin-top:14px}#menu>.streak{grid-column:2;grid-row:4}
 }
+/* ---- 11.7.3: the party sign on the home page. Calm: nothing in it moves. It grows with TEXT SIZE */
+#partysign{flex:0 0 auto;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;background:var(--panel2);border:3px solid var(--gold);border-radius:10px;color:var(--ink)}
+#partysign[hidden]{display:none}
+.pstx{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.pstx p{margin:0;overflow-wrap:break-word;font:800 min(calc(15px*var(--tz)),6vw)/1.3 Nunito,system-ui,sans-serif}
+.pstx .psn{font:min(calc(14px*var(--tz)),5vw)/1.4 var(--px);color:var(--gold)}.pstx .psd{font:min(calc(12px*var(--tz)),4.6vw)/1.4 var(--px);color:var(--teal)}
+#psx{width:44px;height:44px;min-width:0;padding:0;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:800 24px/1 Nunito,system-ui,sans-serif}
+#psadd{grid-column:1/-1;width:100%;min-height:48px;margin-top:9px;padding:6px 8px;border-radius:8px;background:var(--gold);color:#2a1712;font:min(calc(11px*var(--tz)),4.3vw)/1.5 var(--px)}
+@media (orientation:landscape) and (max-height:500px){
+ #menu #partysign{order:3;flex:0 0 100%;padding:6px 10px;align-items:center;grid-template-columns:minmax(0,1fr) auto 44px}
+ .pstx{flex-flow:row wrap;justify-content:flex-start;align-items:baseline;gap:3px 14px}
+ #psadd{grid-column:2;grid-row:1;width:auto;max-width:36vw;margin:0;padding:4px 12px}#psx{grid-column:3;grid-row:1}
+}
 /* ---- 11.5: AMINAL HUNGY on a phone held sideways. The class hgrun is there only while a run is up ---- */
 @media (orientation:landscape) and (max-height:500px){
  #app:has(#play.on.hgrun){--hgw:min(calc(100% - 232px),calc((100vh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*1.7143));--hgl:calc(50% - var(--hgw)/2 - 104px)}
@@ -1774,6 +1787,7 @@ body:has(#play.on) .tpop.soway{opacity:0}
         <button class="startbig" id="startbtn" aria-label="Start a random game">START RANDOM GAME</button>
         <button class="big-btn chest-btn" id="chestbtn">FREE BOX</button>
       </div>
+      <div id="partysign" role="region" aria-label="PARTY SIGN" hidden></div>
       <div class="h6 h6four h6set">
         <button class="set-btn" id="snd2" aria-pressed="false">SOUND<b>OFF</b></button>
         <button class="set-btn" id="musbtn" aria-pressed="false">MUSIC<b>OFF</b></button>
@@ -1989,6 +2003,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* version history: add each new version at the top of this list */
 const VERSIONS=[
+ {v:'11.7.3',date:'DEC 30, 2026',lead:'THE PARTY SIGN',
+   add:[
+    ["THE PARTY SIGN","Some parties now have a sign on the home page. It says the days and how long to wait, because it helps to know when a party starts. You can close it.",""],
+    ["ADD TO MY CALENDAR","A button on the sign makes a calendar file, because a calendar can remind you when the party starts. The file is made on your device, and nothing is sent.",""]],
+   fixed:[
+    ["WORDS FADE OUT ONCE","In six games, the words after a try faded out and then flashed once more. After a strike in BOWLING, the big sun did too. Now they fade out once, because a flash should not surprise you.",""]]},
  {v:'11.7.2',date:'DEC 27, 2026',lead:'SMALL REPAIRS',
    fixed:[
     ["HOLIDAYS START ON TIME","If you left a game open overnight, a holiday could be missing, or stay a day too long. Now every new round looks at the date first, because nobody should miss a party.",""],
@@ -2509,6 +2529,7 @@ const KNOWN=[
  ['SWITCHES','If your switches only press Space and Enter, you can start a game but not go home yet. On a card, a switch for Esc takes you home.'],
  ['BEATS AND DOTS','If all you have is a SURPRISE ME beat in BEAT MAKER or + 32 in RIPPLES, START OVER or BRING THIS GAME BACK may not keep it. Copy a backup code first.'],
  ['LESS MOTION','In HUNGY PAW the toes can twitch once when you tap GRAB right after you move the paw.'],
+ ['CALENDAR','ADD TO MY CALENDAR makes a file that you open yourself. No file? Open the arcade in your web browser. Some calendars drop the reminder. From an Apple home screen icon, the button is not there.',1],
  ['WORLD BOARD','If two scores come in at the same moment, one can get lost there. Yours stays on your device.',1]];
 
 /* game clock that stops while paused */
@@ -3595,15 +3616,43 @@ const holW=id=>HOLS.find(w=>w.h.id===id)||null;
 function holSync(how){
   if((how===1||how===3)&&!$('menu').classList.contains('on'))return;
   const l=holAll(),s=l.map(w=>w.h.id+' '+w.y+' '+w.day).join('|'),nw=s!==holSig;
-  if(how>2&&!nw)return;
+  if(how>2&&!nw)return psDraw();
   /* the days have changed: first what was reached on the old ones, then the new ones */
   if(nw){if(HOLS.length)holCheck();holSig=s;HOLS=l;holHush();holShow(l[0]||null)}
   /* the device closed the page in a run on the last night: the same when it is opened again within a week */
   if(how===2){for(let i=1;i<8;i++){HOLS=holAll(new Date(Date.now()-i*864e5)).filter(w=>!l.some(x=>x.h===w.h&&x.y===w.y));holCheck()}HOLS=l}
   if(l.length){l.forEach(holGive);holCheck();holRing()}
   codeHol();
-  if(nw&&(how===1||how===3))drawMenu()}
+  if(nw&&(how===1||how===3))drawMenu();
+  psDraw()}
 setInterval(()=>{if(!document.hidden&&!FROZEN)holSync(3)},60000);
+/* ===== 11.7.3: THE PARTY SIGN. From 7 days before a party that may be named until its last day: name, days left, weekdays, and a button that makes a calendar file here in the page. Nothing is sent.
+   PS_OPEN = the ONLY parties it may name; every other one stays a surprise. The dates come from HOLIDAYS. Closing it is kept under a key of its own, never in the saved game, so an older page is not touched by it */
+const PS_OPEN=['newyear','hats'],PS_DAYS=7,PS_KEY=KEY+'.sign';
+var psSig='',psShut='',psUp='';
+/* the next one: {h, y, a first day, b last day, n today}, the days as numbers, or null */
+function psNext(d){d=d||new Date();const Y=d.getFullYear(),n=holNum(Y,d.getMonth()+1,d.getDate());let w=null;
+  PS_OPEN.forEach(id=>{const h=HOLIDAYS.find(x=>x.id===id);if(!h)return;for(let y=Y-1;y<=Y+1;y++){const p=holSpan(h,y);if(p&&n<=p.b&&p.a-n<=PS_DAYS&&(!w||p.a<w.a))w={h,y,a:p.a,b:p.b,n}}});return w}
+const psId=w=>w.h.id+' '+w.y,psOff=w=>psShut===psId(w)||lsGet(PS_KEY)===psId(w);
+const psLeft=w=>w.n<w.a?w.a-w.n===1?'TOMORROW':'IN '+(w.a-w.n)+' DAYS':w.n===w.b?'LAST DAY':'TODAY';
+const psWeek=w=>{const f=n=>['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'][new Date(n*864e5).getUTCDay()];return w.a===w.b?f(w.a):f(w.a)+(w.b-w.a===1?' AND ':' TO ')+f(w.b)};
+/* all goals of this party done: its prize is not waiting any more */
+const psGot=w=>w.n>=w.a&&!!holW(w.h.id)&&!!holSt(w.h.id).a;
+/* no button where a file cannot be saved: the claude.ai page and any other frame, and the home screen icon of an Apple device. Only before the party: on its days the reminder would be late */
+const psCan=w=>{if(!WORLD.on||w.n>=w.a||navigator.standalone===true)return false;try{return !(window.parent&&window.parent!==window)}catch(e){return false}};
+function psDraw(){holTry(()=>{const e=$('partysign'),w=psNext(),on=!!w&&!psOff(w),can=on&&psCan(w),sig=on?[psId(w),w.n,can,psGot(w)].join('|'):'';if(sig===psSig)return;psSig=sig;psUp=on?psId(w):'';
+  const a=document.activeElement,was=a&&(a.id==='psadd'||a.id==='psx')?a.id:'';e.hidden=!on;
+  e.innerHTML=on?`<div class="pstx"><p class="psn">${esc(w.h.name)}</p><p class="psd">${psLeft(w)}</p><p>${psWeek(w)}</p><p>${psGot(w)?'YOU HAVE THE PRIZE':'A PRIZE IS WAITING'}</p></div><button type="button" id="psx" aria-label="CLOSE THE PARTY SIGN">\u00d7</button>${can?`<button type="button" id="psadd" aria-label="ADD TO MY CALENDAR: ${esc(w.h.name)}">ADD TO MY CALENDAR</button>`:''}`:'';
+  if(was)(on&&$(was)||$('startbtn')).focus({preventScroll:true})})}
+/* one event for the whole days of the party, with a reminder at 9 in the morning of the first one. The same party has the same UID each time */
+function psIcs(w){const d=n=>new Date(n*864e5).toISOString().slice(0,10).replace(/-/g,''),s=new Date().toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+  return ['BEGIN:VCALENDAR','VERSION:2.0',"PRODID:-//AminalHungy LLC//Aminal's Arcade//EN",'CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+w.h.id+'-'+w.y+'@dustbanners.com','DTSTAMP:'+s,'DTSTART;VALUE=DATE:'+d(w.a),'DTEND;VALUE=DATE:'+d(w.b+1),'SUMMARY:'+w.h.name+" in Aminal's Arcade",'DESCRIPTION:A prize is waiting.','URL:'+WORLD.page,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+w.h.name+' starts today','TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
+/* both buttons are for the party that stands on the sign. Just after midnight that can be another one than the next */
+function psAdd(){const w=psNext();if(!w||psId(w)!==psUp||!psCan(w))return psDraw();
+  try{const u=URL.createObjectURL(new Blob([psIcs(w)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=w.h.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.ics';a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);banner('NOW OPEN THE FILE TO ADD THE PARTY');banner('NO FILE? OPEN THE ARCADE IN YOUR WEB BROWSER')}
+  catch(e){banner('THIS BROWSER COULD NOT MAKE THE FILE')}}
+function psClose(){if(psUp){psShut=psUp;try{localStorage.setItem(PS_KEY,psShut)}catch(e){}}psDraw();$('startbtn').focus({preventScroll:true})}
+$('partysign').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='psx')psClose();else if(b.id==='psadd')psAdd()});
 /* puts the picture of w up, or takes the last one down */
 function holShow(w){
   const was=HOL,a=$('app'),h=w?w.h:null,c=h&&h.scene||{};HOL=h;HOLW=w;
@@ -6736,7 +6785,7 @@ function wipeGame(){
   if(lsGet(KEY)!==s)return false;
   /* every game stays for its 7 days. A new game nobody played yet is not kept next to them */
   if((hasPlay()||!oldRead().length)&&!oldPut([{t:oldT(l),s},...l]))return false;
-  const g=newGen();FROZEN=true;try{localStorage.removeItem(KEY);localStorage.removeItem(GOODK);if(save.less===1||save.txt||save.wnever===1)localStorage.setItem(KEEPK,JSON.stringify({less:save.less,txt:save.txt,never:save.wnever}));else localStorage.removeItem(KEEPK)}catch(e){}if(!g)newGen();soReload();return true}
+  const g=newGen();FROZEN=true;try{localStorage.removeItem(KEY);localStorage.removeItem(GOODK);localStorage.removeItem(PS_KEY);if(save.less===1||save.txt||save.wnever===1)localStorage.setItem(KEEPK,JSON.stringify({less:save.less,txt:save.txt,never:save.wnever}));else localStorage.removeItem(KEEPK)}catch(e){}if(!g)newGen();soReload();return true}
 /* no two copies share a time, so each one can be found again */
 function oldT(l){let t=Date.now();while(l.some(e=>e.t===t))t++;return t}
 /* was the day streak alive when this game was put away? Then the last play day was that day or the day before */
@@ -7438,7 +7487,7 @@ function snap(o){
     cx.font="13px 'Press Start 2P', monospace";cx.fillStyle='#b9a9b8';
     if(G.live)cx.fillText('TAP ANYWHERE',W/2,ty+th+60);
     if(streak>1){cx.fillStyle='#3fd0c0';cx.fillText('STREAK x'+streak,W/2,ty-th-40)}
-    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.min(1,msgT*2);cx.fillStyle='#ffc23d';cx.font="18px 'Press Start 2P', monospace";cx.fillText(msg,W/2,ty-th-80);cx.globalAlpha=1}
+    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.max(0,Math.min(1,msgT*2));cx.fillStyle='#ffc23d';cx.font="18px 'Press Start 2P', monospace";cx.fillText(msg,W/2,ty-th-80);cx.globalAlpha=1}
     flash=Math.max(0,flash-dt);raf=requestAnimationFrame(frame);
   }
   cv.onpointerdown=()=>{
@@ -7915,7 +7964,7 @@ function stack(o){
     cx.textAlign='center';
     if(say){cx.font="9px 'Press Start 2P', monospace";cx.fillStyle='#b9a9b8';cx.fillText(say,W/2,56)}
     cx.font="14px 'Press Start 2P', monospace";
-    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.min(1,msgT*2);cx.fillStyle='#ffc23d';cx.fillText(msg,W/2,82);cx.globalAlpha=1}
+    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.max(0,Math.min(1,msgT*2));cx.fillStyle='#ffc23d';cx.fillText(msg,W/2,82);cx.globalAlpha=1}
     if(G.live&&!count&&!over){cx.fillStyle='#b9a9b8';cx.font="13px 'Press Start 2P', monospace";cx.fillText('TAP TO DROP',W/2,H*.3);cx.fillText('ON THE BEAT',W/2,H*.3+22)}
     raf=requestAnimationFrame(frame);
   }
@@ -8007,7 +8056,7 @@ function rhythm(o){
     if(say){cx.font="8px 'Press Start 2P', monospace";cx.fillStyle='#b9a9b8';const w=say.split(' '),h=Math.ceil(w.length/2);[w.slice(0,h).join(' '),w.slice(h).join(' ')].forEach((l,i)=>cx.fillText(l,sx,by+112+i*13))}
     cx.font="14px 'Press Start 2P', monospace";
     if(combo>2){cx.fillStyle='#3fd0c0';cx.fillText('COMBO x'+combo,W/2,ly+44)}
-    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.min(1,msgT*3);cx.fillStyle=msg==='PERFECT'?'#ffc23d':msg==='GOOD'?'#3fd0c0':'#ff5a3c';cx.fillText(msg,W/2,ly-30);cx.globalAlpha=1}
+    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.max(0,Math.min(1,msgT*3));cx.fillStyle=msg==='PERFECT'?'#ffc23d':msg==='GOOD'?'#3fd0c0':'#ff5a3c';cx.fillText(msg,W/2,ly-30);cx.globalAlpha=1}
     if(G.live&&q.p.k<0){cx.fillStyle='#ffc23d';cx.font="30px 'Press Start 2P', monospace";cx.fillText(be<0?CI:-q.p.k/2,W/2,H*.3+60);
       cx.fillStyle='#f6ede4';cx.font="12px 'Press Start 2P', monospace";cx.fillText('TAP AS NOTES HIT',W/2,H*.3-24);cx.fillText('THE TEAL LINE',W/2,H*.3-4)}
     raf=requestAnimationFrame(frame);
@@ -8353,7 +8402,7 @@ function rope(o){
     cx.fillStyle='#3fd0c0';cx.beginPath();cx.moveTo(cup.x-cup.w/2,cy);cx.lineTo(cup.x+cup.w/2,cy);cx.lineTo(cup.x+cup.w/2-8,cy+30);cx.lineTo(cup.x-cup.w/2+8,cy+30);cx.closePath();cx.fill();
     cx.fillStyle='#0b8e86';cx.fillRect(cup.x-cup.w/2,cy-3,cup.w,5);
     cx.textAlign='center';cx.font="14px 'Press Start 2P', monospace";
-    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.min(1,msgT*2);cx.fillStyle='#ffc23d';cx.fillText(msg,W/2,H*.55);cx.globalAlpha=1}
+    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.max(0,Math.min(1,msgT*2));cx.fillStyle='#ffc23d';cx.fillText(msg,W/2,H*.55);cx.globalAlpha=1}
     if(G.live&&!count&&!ball&&!cut){cx.fillStyle='#b9a9b8';cx.font="12px 'Press Start 2P', monospace";cx.fillText('TAP TO CUT THE ROPE',W/2,H*.62)}
     raf=requestAnimationFrame(frame);
   }
@@ -8415,7 +8464,7 @@ function lander8(o){frame=onField(frame);setup=onField(setup);
     cx.textAlign='left';cx.font="11px 'Press Start 2P', monospace";cx.fillStyle='#b9a9b8';cx.fillText('FUEL',10,22);cx.fillStyle='#2a2132';cx.fillRect(60,12,80,10);cx.fillStyle=fuel>25?'#3fd0c0':'#ff5a3c';cx.fillRect(60,12,80*fuel/100,10);
     const sp=Math.round(vy);cx.fillStyle=sp>75?'#ff5a3c':sp>35?'#ffc23d':'#3fd0c0';cx.fillText('SPEED '+Math.max(0,sp),10,42);
     cx.textAlign='center';cx.font="14px 'Press Start 2P', monospace";
-    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.min(1,msgT*2);cx.fillStyle='#ffc23d';cx.fillText(msg,W/2,H*.4);cx.globalAlpha=1}
+    if(msgT>0){msgT-=dt;cx.globalAlpha=Math.max(0,Math.min(1,msgT*2));cx.fillStyle='#ffc23d';cx.fillText(msg,W/2,H*.4);cx.globalAlpha=1}
     if(G.live&&!started){cx.fillStyle='#f6ede4';cx.font="12px 'Press Start 2P', monospace";cx.fillText('HOLD TO FIRE',W/2,H*.4);cx.fillText('LAND UNDER SPEED 75',W/2,H*.4+22)}
     raf=requestAnimationFrame(frame);
   }
@@ -9660,7 +9709,7 @@ function bowl(o){
     sportText(msg,msgT,H*.5);if(msgT>0)msgT-=dt;
     if(G.live&&!rolls)hint(['SWIPE UP TO ROLL','SWIPE AT AN ANGLE','TO CURVE'],H*.48);
     if(!o.arcade)board();
-    if(strikeT>0){strikeT-=dt;const k=1.8-strikeT,cxp=W/2,cyp=H*.42;cx.save();cx.translate(cxp,cyp);cx.rotate(reduceMo()?0:k*1.2);for(let i=0;i<12;i++){cx.globalAlpha=Math.min(.35,strikeT*.4);cx.fillStyle=i%2?'#ffc23d':'#ff5a3c';cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,Math.max(W,H),i*Math.PI/6,(i+.5)*Math.PI/6);cx.closePath();cx.fill()}cx.restore();cx.globalAlpha=Math.min(1,strikeT*2);
+    if(strikeT>0){strikeT-=dt;const k=1.8-strikeT,cxp=W/2,cyp=H*.42;cx.save();cx.translate(cxp,cyp);cx.rotate(reduceMo()?0:k*1.2);for(let i=0;i<12;i++){cx.globalAlpha=Math.max(0,Math.min(.35,strikeT*.4));cx.fillStyle=i%2?'#ffc23d':'#ff5a3c';cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,Math.max(W,H),i*Math.PI/6,(i+.5)*Math.PI/6);cx.closePath();cx.fill()}cx.restore();cx.globalAlpha=Math.max(0,Math.min(1,strikeT*2));
       const sc=reduceMo()?1:1+Math.max(0,.6-k)*.5+Math.sin(k*10)*.05,fs=Math.min(34,Math.floor(W/(msg.length+1.5)));cx.save();cx.translate(cxp,cyp);cx.scale(sc,sc);cx.textAlign='center';cx.font=fs+"px 'Press Start 2P', monospace";cx.fillStyle=OUT;cx.fillText(msg,3,3);cx.fillStyle=reduceMo()||Math.floor(k*5)%2?'#ffc23d':'#fff3c4';cx.fillText(msg,0,0);cx.font="12px 'Press Start 2P', monospace";cx.fillStyle='#fff3c4';cx.fillText('ALL 10 PINS!',0,30);cx.restore();cx.globalAlpha=1}
     raf=requestAnimationFrame(frame);
   }
